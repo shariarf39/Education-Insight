@@ -15,7 +15,7 @@
             </select></div>
         <div class="md:col-span-1"><label for="sfrom" class="sr-only">From</label><input id="sfrom" type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="input min-h-[44px]"></div>
         <div class="md:col-span-1"><label for="sto" class="sr-only">To</label><input id="sto" type="date" name="to" value="{{ $filters['to'] ?? '' }}" class="input min-h-[44px]"></div>
-        <button class="btn-primary md:col-span-2"><x-icon name="search"/>{{ t('খুঁজুন', 'Search') }}</button>
+        <button class="btn-primary md:col-span-2"><x-ui-icon name="search"/>{{ t('খুঁজুন', 'Search') }}</button>
     </form>
 
     @if ($posts)

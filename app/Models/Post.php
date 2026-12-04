@@ -235,7 +235,11 @@ class Post extends Model implements HasMedia
 
     public function path(): string
     {
-        return parse_url($this->url('bn'), PHP_URL_PATH);
+        // Path relative to the application root (so redirects work in sub-folder installs too).
+        $path = (string) parse_url($this->url('bn'), PHP_URL_PATH);
+        $base = rtrim((string) parse_url(url('/'), PHP_URL_PATH), '/');
+
+        return $base !== '' && str_starts_with($path, $base.'/') ? substr($path, strlen($base)) : $path;
     }
 
     public function imageUrl(string $conversion = 'medium'): string

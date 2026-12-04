@@ -44,7 +44,7 @@ class NoticeResource extends Resource
     {
         return $table->defaultSort('notice_date', 'desc')->columns([
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->limit(70)->weight('semibold'),
-            Tables\Columns\TextColumn::make('notice_type')->badge()->formatStateUsing(fn ($s) => Notice::TYPES[$s] ?? $s),
+            Tables\Columns\TextColumn::make('notice_type')->badge()->formatStateUsing(fn ($state) => Notice::TYPES[$state] ?? $state),
             Tables\Columns\TextColumn::make('organisation')->toggleable(),
             Tables\Columns\TextColumn::make('notice_date')->date('d M Y')->sortable(),
             Tables\Columns\ToggleColumn::make('is_active'),

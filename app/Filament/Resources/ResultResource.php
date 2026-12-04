@@ -45,7 +45,7 @@ class ResultResource extends Resource
     {
         return $table->defaultSort('result_date', 'desc')->columns([
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->limit(60)->weight('semibold'),
-            Tables\Columns\TextColumn::make('exam')->badge()->formatStateUsing(fn ($s) => Result::EXAMS[$s] ?? $s),
+            Tables\Columns\TextColumn::make('exam')->badge()->formatStateUsing(fn ($state) => Result::EXAMS[$state] ?? $state),
             Tables\Columns\TextColumn::make('year'),
             Tables\Columns\TextColumn::make('pass_rate')->suffix('%'),
             Tables\Columns\TextColumn::make('result_date')->date('d M Y')->sortable(),

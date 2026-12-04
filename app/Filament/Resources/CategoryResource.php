@@ -34,8 +34,10 @@ class CategoryResource extends Resource
                     ->live(onBlur: true)->afterStateUpdated(fn (Set $set, $state, string $operation) => $operation === 'create' ? $set('slug', Bangla::slug((string) $state, true)) : null),
                 Forms\Components\TextInput::make('name_en')->label('Name (English)')->maxLength(120),
                 Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->maxLength(120)
-                    ->rule('regex:/^[\p{L}\p{N}\p{M}-]+$/u')->helperText('Used in URLs, e.g. /exam-results'),
-                Forms\Components\Select::make('parent_id')->label('Parent category')->relationship('parent', 'name_bn', fn (Builder $q, ?Category $record) => $q->when($record, fn ($q) => $q->whereKeyNot($record->id)))
+                    ->rule('regex:/^[\p{L}\p{N}\p{M}-]+$/u')
+                    ->notIn(['en', 'search', 'archive', 'tag', 'reporter', 'videos', 'photos', 'epaper', 'polls', 'notices', 'results', 'jobs', 'routines', 'education-calendar', 'p', 'feed', 'offline', 'account', 'login', 'register', 'profile', 'auth', 'ajax', 'go', 'share-card', config('portal.admin_path')])
+                    ->helperText('Used in URLs, e.g. /exam-results. Reserved words (jobs, results, notices…) are not allowed.'),
+                Forms\Components\Select::make('parent_id')->label('Parent category')->relationship('parent', 'name_bn', fn (Builder $query, ?Category $record) => $query->when($record, fn ($query) => $query->whereKeyNot($record->id)))
                     ->searchable()->preload()->placeholder('— Top level —'),
                 Forms\Components\Textarea::make('description_bn')->label('Description (Bangla)')->rows(2),
                 Forms\Components\Textarea::make('description_en')->label('Description (English)')->rows(2),
@@ -59,7 +61,7 @@ class CategoryResource extends Resource
         return $table
             ->reorderable('order')
             ->defaultSort('order')
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('parent')->withCount('posts'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('parent')->withCount('posts'))
             ->columns([
                 Tables\Columns\ColorColumn::make('color')->label(''),
                 Tables\Columns\TextColumn::make('name_bn')->label('Name')->searchable(['name_bn', 'name_en', 'slug'])->weight('semibold')

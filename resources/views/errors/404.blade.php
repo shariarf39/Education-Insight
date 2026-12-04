@@ -8,7 +8,7 @@
     <form action="{{ lroute('search') }}" class="mx-auto mt-6 flex max-w-md gap-2">
         <label for="nf-q" class="sr-only">Search</label>
         <input id="nf-q" name="q" type="search" class="input min-h-[44px]" placeholder="{{ t('খবর খুঁজুন…', 'Search news…') }}">
-        <button class="btn-primary"><x-icon name="search"/></button>
+        <button class="btn-primary"><x-ui-icon name="search"/></button>
     </form>
     <a href="{{ lroute('home') }}" class="btn-ghost mt-4">{{ t('প্রচ্ছদে ফিরুন', 'Back to home') }}</a>
 </div>

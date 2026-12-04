@@ -38,7 +38,7 @@
         </dl>
 
         <div class="mt-5 flex flex-wrap gap-2">
-            @if ($pdf)<a href="{{ $pdf }}" target="_blank" rel="noopener" class="btn-primary"><x-icon name="download"/>{{ t('পিডিএফ ডাউনলোড', 'Download PDF') }}</a>@endif
+            @if ($pdf)<a href="{{ $pdf }}" target="_blank" rel="noopener" class="btn-primary"><x-ui-icon name="download"/>{{ t('পিডিএফ ডাউনলোড', 'Download PDF') }}</a>@endif
             @if ($item->official_link)<a href="{{ $item->official_link }}" target="_blank" rel="noopener nofollow" class="btn-ghost ring-1 ring-ink-200">{{ t('অফিশিয়াল লিংক', 'Official link') }} ↗</a>@endif
             @if ($kind === 'job' && $item->apply_link)<a href="{{ $item->apply_link }}" target="_blank" rel="noopener nofollow" class="btn bg-teal text-white">{{ t('আবেদন করুন', 'Apply') }} ↗</a>@endif
         </div>

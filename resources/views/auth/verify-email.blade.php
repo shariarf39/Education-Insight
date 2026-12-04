@@ -1,31 +1,20 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-    </div>
+<x-guest-layout :title="t('ইমেইল যাচাই', 'Verify email')">
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-teal/10 text-teal"><x-ui-icon name="mail" class="h-7 w-7"/></div>
+    <h1 class="mt-4 text-2xl font-bold text-ink dark:text-white">{{ t('ইমেইল যাচাই করুন', 'Verify your email') }}</h1>
+    <p class="mt-2 text-sm text-ink-500">{{ t('নিবন্ধনের জন্য ধন্যবাদ! আপনার ইমেইলে পাঠানো লিংকে ক্লিক করে ঠিকানাটি যাচাই করুন। ইমেইল না পেলে আবার পাঠাতে পারেন।', 'Thanks for signing up! Please click the link we emailed you. Didn\'t get it? We can send another.') }}</p>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
+        <div class="mt-4 rounded-lg bg-teal/10 p-3 text-sm font-medium text-teal">{{ t('নতুন যাচাই লিংক পাঠানো হয়েছে।', 'A new verification link has been sent.') }}</div>
     @endif
 
-    <div class="mt-4 flex items-center justify-between">
+    <div class="mt-6 flex items-center justify-between gap-3">
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
-
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
-            </div>
+            <x-primary-button>{{ t('আবার পাঠান', 'Resend email') }}</x-primary-button>
         </form>
-
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
-            </button>
+            <button type="submit" class="min-h-[44px] text-sm font-semibold text-ink-500 hover:text-brand">{{ t('লগআউট', 'Log out') }}</button>
         </form>
     </div>
 </x-guest-layout>

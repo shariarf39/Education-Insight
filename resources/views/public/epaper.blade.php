@@ -15,7 +15,7 @@
                 @foreach ($dates as $d)<option value="{{ $d->toDateString() }}" @selected($epaper && $epaper->date->eq($d))>{{ local_date($d) }}</option>@endforeach
             </select>
             @if ($epaper && ($pdf = $epaper->getFirstMediaUrl('pdf')))
-                <a href="{{ $pdf }}" class="btn-primary" target="_blank" rel="noopener"><x-icon name="download"/>PDF</a>
+                <a href="{{ $pdf }}" class="btn-primary" target="_blank" rel="noopener"><x-ui-icon name="download"/>PDF</a>
             @endif
         </div>
     </div>
@@ -34,9 +34,9 @@
             </div>
             <div class="order-1 lg:order-2 lg:col-span-10">
                 <div class="mb-3 flex items-center justify-between">
-                    <button class="btn-ghost ring-1 ring-ink-200" @click="page = Math.max(0, page - 1)" :disabled="page === 0"><x-icon name="chevron-left"/>{{ t('আগের', 'Prev') }}</button>
+                    <button class="btn-ghost ring-1 ring-ink-200" @click="page = Math.max(0, page - 1)" :disabled="page === 0"><x-ui-icon name="chevron-left"/>{{ t('আগের', 'Prev') }}</button>
                     <span class="text-sm">{{ t('পৃষ্ঠা', 'Page') }} <span x-text="page + 1"></span> / {{ $pages->count() }}</span>
-                    <button class="btn-ghost ring-1 ring-ink-200" @click="page = Math.min(total - 1, page + 1)" :disabled="page === total - 1">{{ t('পরের', 'Next') }}<x-icon name="chevron-right"/></button>
+                    <button class="btn-ghost ring-1 ring-ink-200" @click="page = Math.min(total - 1, page + 1)" :disabled="page === total - 1">{{ t('পরের', 'Next') }}<x-ui-icon name="chevron-right"/></button>
                 </div>
                 <div class="overflow-auto rounded-xl bg-white p-2 ring-1 ring-ink-200 dark:bg-slate-900" :class="zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'" @click="zoom = !zoom">
                     @foreach ($pages as $i => $p)

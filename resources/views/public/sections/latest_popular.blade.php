@@ -33,8 +33,8 @@
         <aside class="lg:col-span-4" x-data="{ tab: 'today' }">
             <div class="card p-5">
                 <div class="mb-3 flex gap-1 rounded-lg bg-ink-50 p-1 dark:bg-slate-800" role="tablist">
-                    <button role="tab" class="flex-1 rounded-md py-2 text-sm font-semibold" :class="tab === 'today' ? 'bg-white shadow text-brand dark:bg-slate-900' : 'text-ink-500'" @click="tab = 'today'" :aria-selected="tab === 'today'">{{ t('আজ সর্বাধিক পঠিত', 'Most read today') }}</button>
-                    <button role="tab" class="flex-1 rounded-md py-2 text-sm font-semibold" :class="tab === 'week' ? 'bg-white shadow text-brand dark:bg-slate-900' : 'text-ink-500'" @click="tab = 'week'" :aria-selected="tab === 'week'">{{ t('এই সপ্তাহে', 'This week') }}</button>
+                    <button role="tab" class="flex-1 rounded-md py-2 text-sm font-semibold" :class="tab === 'today' ? 'bg-white shadow text-brand dark:bg-slate-900 dark:text-sky-300' : 'text-ink-500'" @click="tab = 'today'" :aria-selected="tab === 'today'">{{ t('আজ সর্বাধিক পঠিত', 'Most read today') }}</button>
+                    <button role="tab" class="flex-1 rounded-md py-2 text-sm font-semibold" :class="tab === 'week' ? 'bg-white shadow text-brand dark:bg-slate-900 dark:text-sky-300' : 'text-ink-500'" @click="tab = 'week'" :aria-selected="tab === 'week'">{{ t('এই সপ্তাহে', 'This week') }}</button>
                 </div>
                 @foreach (['today' => $data['popular_today'], 'week' => $data['popular_week']] as $key => $list)
                     <ol x-show="tab === '{{ $key }}'" @if($key === 'week') x-cloak @endif class="divide-y divide-ink-200 dark:divide-slate-800">

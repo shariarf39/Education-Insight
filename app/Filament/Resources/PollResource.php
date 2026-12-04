@@ -40,7 +40,7 @@ class PollResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn ($q) => $q->with('options'))
+            ->modifyQueryUsing(fn ($query) => $query->with('options'))
             ->columns([
                 Tables\Columns\TextColumn::make('question_bn')->label('Question')->searchable()->weight('semibold')->wrap(),
                 Tables\Columns\TextColumn::make('total_votes')->label('Votes')->numeric()->sortable(),

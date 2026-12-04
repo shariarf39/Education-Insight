@@ -81,6 +81,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('search', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
         RateLimiter::for('login', fn (Request $r) => Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()));
 
+        // Sub-folder installs: fix Livewire's root-relative script/update URLs (runs after Livewire injects them).
+        Event::listen(\Illuminate\Foundation\Http\Events\RequestHandled::class,
+            fn ($e) => \App\Http\Middleware\SubfolderLivewireFix::fix($e->request, $e->response));
+
         Event::listen(Login::class, function (Login $event) {
             if ($event->user instanceof User) {
                 $event->user->forceFill(['last_login_at' => now(), 'last_login_ip' => request()->ip()])->saveQuietly();

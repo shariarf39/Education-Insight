@@ -3,9 +3,9 @@
         <ul class="flex flex-wrap items-center gap-1">
             <li>
                 @if ($paginator->onFirstPage())
-                    <span class="icon-btn cursor-not-allowed opacity-40" aria-disabled="true"><x-icon name="chevron-left"/></span>
+                    <span class="icon-btn cursor-not-allowed opacity-40" aria-disabled="true"><x-ui-icon name="chevron-left"/></span>
                 @else
-                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="icon-btn ring-1 ring-ink-200 dark:ring-slate-700" aria-label="Previous"><x-icon name="chevron-left"/></a>
+                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="icon-btn ring-1 ring-ink-200 dark:ring-slate-700" aria-label="Previous"><x-ui-icon name="chevron-left"/></a>
                 @endif
             </li>
             @foreach ($elements as $element)
@@ -26,9 +26,9 @@
             @endforeach
             <li>
                 @if ($paginator->hasMorePages())
-                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="icon-btn ring-1 ring-ink-200 dark:ring-slate-700" aria-label="Next"><x-icon name="chevron-right"/></a>
+                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="icon-btn ring-1 ring-ink-200 dark:ring-slate-700" aria-label="Next"><x-ui-icon name="chevron-right"/></a>
                 @else
-                    <span class="icon-btn cursor-not-allowed opacity-40" aria-disabled="true"><x-icon name="chevron-right"/></span>
+                    <span class="icon-btn cursor-not-allowed opacity-40" aria-disabled="true"><x-ui-icon name="chevron-right"/></span>
                 @endif
             </li>
         </ul>

@@ -42,7 +42,7 @@ class EpaperResource extends Resource
             Tables\Columns\TextColumn::make('title'),
             Tables\Columns\TextColumn::make('pages_count')->label('Pages')->state(fn (Epaper $r) => $r->getMedia('pages')->count()),
             Tables\Columns\ToggleColumn::make('is_published'),
-        ])->modifyQueryUsing(fn ($q) => $q->with('media'))
+        ])->modifyQueryUsing(fn ($query) => $query->with('media'))
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()]);
     }
 

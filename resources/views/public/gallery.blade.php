@@ -23,11 +23,11 @@
     </div>
 
     <div x-show="index !== null" x-cloak class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true">
-        <button @click="close()" class="icon-btn absolute right-4 top-4 text-white hover:bg-white/10" aria-label="Close"><x-icon name="x" class="h-7 w-7"/></button>
-        <button @click="prev()" class="icon-btn absolute left-2 top-1/2 text-white hover:bg-white/10" aria-label="Previous"><x-icon name="chevron-left" class="h-8 w-8"/></button>
+        <button @click="close()" class="icon-btn absolute right-4 top-4 text-white hover:bg-white/10" aria-label="Close"><x-ui-icon name="x" class="h-7 w-7"/></button>
+        <button @click="prev()" class="icon-btn absolute left-2 top-1/2 text-white hover:bg-white/10" aria-label="Previous"><x-ui-icon name="chevron-left" class="h-8 w-8"/></button>
         <img :src="index !== null ? images[index].src : ''" alt="" class="max-h-[80vh] max-w-full rounded">
         <p class="mt-3 text-center text-white/80" x-text="index !== null ? images[index].caption : ''"></p>
-        <button @click="next()" class="icon-btn absolute right-2 top-1/2 text-white hover:bg-white/10" aria-label="Next"><x-icon name="chevron-right" class="h-8 w-8"/></button>
+        <button @click="next()" class="icon-btn absolute right-2 top-1/2 text-white hover:bg-white/10" aria-label="Next"><x-ui-icon name="chevron-right" class="h-8 w-8"/></button>
     </div>
 
     @if ($more->isNotEmpty())

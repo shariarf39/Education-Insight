@@ -110,6 +110,8 @@ return [
         ],
         'custom_attributes' => [
             ['a', 'target', 'Enum#_blank,_self,_target,_top'],
+            ['iframe', 'allowfullscreen', 'Text'],
+            ['iframe', 'allow', 'Text'],
         ],
         'custom_elements' => [
             ['u', 'Inline', 'Inline', 'Common'],

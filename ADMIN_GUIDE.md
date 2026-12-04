@@ -1,0 +1,116 @@
+# Admin User Guide — Education Insight 24/7
+
+Admin panel: `https://your-site/ei-panel` (your administrator may have changed this address).
+Log in with your email and password. If two-factor authentication (2FA) is on, enter the 6-digit code from your authenticator app.
+
+---
+
+## 1. Publishing a news story
+
+1. Click **+ Write news** in the top bar, or go to **News → All news → Write news**.
+2. **বাংলা tab**
+   - *Shoulder*: the small red line above the headline (optional).
+   - *Headline*: required. The URL slug fills in automatically. Turn on **English (transliterated) slug** for a Latin URL.
+   - *Summary*: shown on cards and in Google results.
+   - *Body*: use the toolbar for headings, lists, tables, quotes, images, links and **Media** embeds. To embed YouTube, Facebook or X content, paste the post URL into the media dialog.
+3. **English tab** (optional): fill in an English headline and body to publish the story on the English site (`/en/...`) as well.
+4. **Media tab**
+   - Upload the featured image. Use the crop tool to adjust it.
+   - Write **alt text**. It is required for accessibility.
+   - Add a caption and photo credit.
+   - *Featured video*: paste a YouTube URL to show a video instead of the image.
+   - *Attachments*: upload PDFs (notices, circulars, results). Readers can download them from the article.
+5. **SEO tab**: leave it blank and the headline and summary are used automatically.
+6. Right-hand panel
+   - **Primary category** (required). It decides the URL and the label on the story.
+   - Add more categories, tags (create new ones on the fly) and reporters (bylines).
+   - **Flags**:
+     - *Breaking*: adds the story to the red ticker for 24 hours.
+     - *Lead*: the big story on the homepage.
+     - *Featured*: the four stories next to the lead.
+     - *Trending*, *Live blog*, *Hide from homepage*, *Allow comments* and *Sponsored* do what their names say.
+7. Click **Create**.
+
+### Workflow and statuses
+
+| Status | Who | Meaning |
+|---|---|---|
+| Draft | everyone | Work in progress, not public |
+| Pending Review | Reporter → **Submit for review** | Waiting for an editor |
+| Approved | Editor / Sub-editor → **Approve** | Checked, ready to publish |
+| Scheduled | Editor → **Publish** with a date | Goes live automatically at that time |
+| Published | Editor → **Publish** | Live on the site |
+| Archived | Editor | Removed from listings, kept in the database |
+
+- **Send back** returns a story to the reporter with notes, shown in *Editor notes*.
+- Reporters and contributors can edit only their own stories, and only while they are Draft or Pending.
+- **Preview** opens the story as readers will see it, even before publishing.
+- **Autosave**: while you edit, a draft revision is stored every 30 seconds. Click **Save** to apply your changes.
+- **Revision history** (below the form): click *Compare* to see changes highlighted, or *Restore* to go back to an earlier version.
+- **Editing lock**: if a colleague has the story open, you'll see "X is editing this post". Coordinate with them before saving.
+- **Duplicate** copies a story as a new draft.
+- Changing the slug or category of a published story creates a 301 redirect from the old URL automatically.
+
+### Live blog (result day, exam day)
+
+Turn on the **Live blog** flag and save. A **Live blog updates** table appears under the form. Click **Add update** for each new entry, and pin important ones. Readers' pages refresh every 30 seconds.
+
+## 2. Editing the homepage
+
+Go to **Homepage & Menus → Homepage builder**.
+
+- **Drag rows** to reorder sections. Changes appear on the site immediately.
+- **New section**: pick a type (Lead block, Latest + Most read, Category block, Exam & Result Corner, Jobs, Notice board, Routines, Videos, Photo gallery, Opinion, Poll + Calendar, Newsletter, Ad slot).
+  - For a *Category block*, choose the category, the number of stories and a layout: Grid, List, 1 big + list, or Carousel.
+  - *Show an ad after this section* inserts an ad slot below the section.
+- Turn a section off with the **Active** switch instead of deleting it.
+
+**Breaking ticker**: go to **Homepage & Menus → Breaking ticker**. Add text, an optional link to a story or URL, and an expiry time.
+
+**Menus**: go to **Homepage & Menus → Menu builder → Main menu → Manage items**.
+- Add categories, pages or custom links. Choose a *Parent item* to create drop-downs.
+- Turn on **Mega menu** for a category to show its sub-categories and latest stories.
+- Drag items to reorder them.
+
+## 3. Managing ads
+
+1. **Monetisation → Ad positions** lists the slots on the site: header leaderboard, mobile header, sidebar, in-article, between sections and sticky mobile.
+2. **Monetisation → Ad manager → New ad**
+   - Choose the **position**.
+   - **Type**: *Image banner* (upload an image and set a click URL) or *AdSense / HTML code* (paste the ad code).
+   - **Device**: all, desktop only or mobile only.
+   - **Start and end dates**: the ad stops automatically after the end date.
+   - **Priority**: when several ads share a position, they rotate.
+3. The table shows **impressions** (counted only when the ad is actually visible), **clicks** and **CTR**.
+4. Set your AdSense publisher ID once in **Settings → Integrations**.
+5. The in-article ad appears after paragraph N. Change N in **Settings → Content**.
+
+## 4. Education modules
+
+- **Notices**: official notices (ministry, boards, UGC, DSHE…) with PDF. They appear on the Notice board.
+- **Results**: exam, year, pass rate, GPA-5 count and official link. They appear in the Exam & Result Corner. Edit the official result-site buttons in **Settings → Content**.
+- **Job circulars**: organisation, vacancies, deadline (with a countdown badge on the site), apply link and PDF.
+- **Routines**: upload class and exam routine PDFs.
+- **Education calendar**: exam, admission, result and holiday dates.
+
+## 5. Other daily tasks
+
+- **Comments** (News → Comments): approve or mark spam one by one or in bulk, and **Block IP** for abusers. Set blocked words and auto-approval in Settings → Comments.
+- **Polls**: create a question with 2–8 options and an optional end date. View the results bar chart.
+- **Photo galleries / Videos / E-paper** (Media group): upload photos, paste YouTube links, or upload daily e-paper page images and a PDF.
+- **Media library**: every uploaded file. Search, filter by usage or *missing alt text*, edit alt text, and copy WebP URLs.
+- **Newsletter**: export subscribers to CSV, or **Send digest now**. The digest is queued and includes the top stories.
+- **Push notifications**: pick a story, write the message and click **Send**. OneSignal must be configured.
+- **Pages (CMS)**: About, Policies, Contact (with form), Advertise (rate card from Settings) and Team.
+
+## 6. Administration
+
+- **Users & reporters**: create staff accounts, assign roles, and fill in the reporter profile (photo, designation, bio, social links). That profile builds the byline and the `/reporter/...` page.
+- **Roles & permissions**: tick boxes in the permission matrix to customise what each role can do.
+- **Settings**: site name, logos, colours, contact details, social links, analytics IDs, comments mode, pagination style and **maintenance mode**. Use **Clear cache** if something looks out of date.
+- **SEO tools**: default meta tags, robots.txt, and links to the sitemaps and RSS.
+- **Redirects (301)**: add manual redirects for old URLs.
+- **Reports & analytics**: views per story, category and reporter for any date range. Export to CSV.
+- **Activity log / Login history**: see who changed what, and every login.
+- **Backups**: run a database or full backup, then download or delete backup files. A backup also runs every night.
+- **My 2FA security**: every editor and admin should turn this on.

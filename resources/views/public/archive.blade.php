@@ -8,7 +8,7 @@
             <p class="mt-1 text-ink-500">{{ local_date($day) }}</p>
         </div>
         <form x-data class="flex flex-wrap items-center gap-2" @submit.prevent="window.location = '{{ rtrim(lroute('archive'), '/') }}/' + $refs.d.value + ($refs.c.value ? '?category=' + $refs.c.value : '')">
-            <a href="{{ lroute('archive', $day->copy()->subDay()->toDateString()) }}" class="icon-btn ring-1 ring-ink-200" aria-label="Previous day"><x-icon name="chevron-left"/></a>
+            <a href="{{ lroute('archive', $day->copy()->subDay()->toDateString()) }}" class="icon-btn ring-1 ring-ink-200" aria-label="Previous day"><x-ui-icon name="chevron-left"/></a>
             <label for="ad" class="sr-only">Date</label>
             <input id="ad" x-ref="d" type="date" value="{{ $day->toDateString() }}" max="{{ today()->toDateString() }}" class="input min-h-[44px] w-auto">
             <label for="ac" class="sr-only">Category</label>
@@ -16,7 +16,7 @@
                 @foreach ($categories as $c)<option value="{{ $c->id }}" @selected(request('category') == $c->id)>{{ $c->name }}</option>@endforeach
             </select>
             <button class="btn-primary">{{ t('দেখুন', 'Go') }}</button>
-            @if ($day->lt(today()))<a href="{{ lroute('archive', $day->copy()->addDay()->toDateString()) }}" class="icon-btn ring-1 ring-ink-200" aria-label="Next day"><x-icon name="chevron-right"/></a>@endif
+            @if ($day->lt(today()))<a href="{{ lroute('archive', $day->copy()->addDay()->toDateString()) }}" class="icon-btn ring-1 ring-ink-200" aria-label="Next day"><x-ui-icon name="chevron-right"/></a>@endif
         </form>
     </div>
 

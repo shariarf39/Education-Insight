@@ -8,9 +8,9 @@
     @if ($page->template === 'contact')
         <div class="mt-10 grid gap-8 md:grid-cols-5">
             <div class="space-y-3 md:col-span-2">
-                <p class="flex gap-2"><x-icon name="map-pin" class="shrink-0"/>{{ setting('address') }}</p>
-                <p class="flex gap-2"><x-icon name="phone" class="shrink-0"/>{{ bn(setting('phone')) }}</p>
-                <p class="flex gap-2"><x-icon name="mail" class="shrink-0"/>{{ setting('email') }}</p>
+                <p class="flex gap-2"><x-ui-icon name="map-pin" class="shrink-0"/>{{ setting('address') }}</p>
+                <p class="flex gap-2"><x-ui-icon name="phone" class="shrink-0"/>{{ bn(setting('phone')) }}</p>
+                <p class="flex gap-2"><x-ui-icon name="mail" class="shrink-0"/>{{ setting('email') }}</p>
             </div>
             <form method="post" action="{{ route('contact.submit') }}" class="card space-y-3 p-5 md:col-span-3">
                 @csrf

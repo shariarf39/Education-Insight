@@ -30,9 +30,10 @@ export default {
         },
         extend: {
             colors: {
-                brand: { DEFAULT: v('primary'), 50: '#EEF4FC', 100: '#D6E4F7', 600: v('primary'), 700: '#082E61', 900: '#051D3D' },
+                brand: { DEFAULT: v('primary'), 50: '#EEF2F9', 100: '#D5DEEE', 600: v('primary'), 700: '#0A1F45', 900: '#06142E' },
                 accent: { DEFAULT: v('accent') },
                 teal: { DEFAULT: v('secondary') },
+                gold: { DEFAULT: v('gold'), light: '#E3C77A' },
                 ink: { DEFAULT: '#0F172A', 700: '#334155', 500: '#64748B', 200: '#E2E8F0', 50: '#F8FAFC' },
             },
             fontFamily: {

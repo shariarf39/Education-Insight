@@ -41,8 +41,9 @@ class ShareCardService
 
         // Dark gradient for legibility.
         for ($y = 0; $y < self::H; $y++) {
-            $alpha = (int) max(0, 127 - (127 * min(1, ($y - 150) / 380)));
-            imagefilledrectangle($img, 0, $y, self::W, $y, imagecolorallocatealpha($img, 5, 15, 35, max(15, $alpha)));
+            $t = max(0, min(1, ($y - 150) / 380));
+            $alpha = (int) max(15, min(127, 127 - 127 * $t));
+            imagefilledrectangle($img, 0, $y, self::W, $y, imagecolorallocatealpha($img, 5, 15, 35, $alpha));
         }
 
         $font = resource_path('fonts/HindSiliguri-Bold.ttf');

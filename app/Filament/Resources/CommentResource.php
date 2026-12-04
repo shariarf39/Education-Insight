@@ -44,7 +44,7 @@ class CommentResource extends Resource
     {
         return $table
             ->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn ($q) => $q->with('post:id,title_bn,slug,primary_category_id'))
+            ->modifyQueryUsing(fn ($query) => $query->with('post:id,title_bn,slug,primary_category_id'))
             ->columns([
                 Tables\Columns\TextColumn::make('name')->searchable()->description(fn (Comment $r) => $r->email),
                 Tables\Columns\TextColumn::make('body')->limit(90)->wrap()->searchable(),

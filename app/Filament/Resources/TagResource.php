@@ -40,7 +40,7 @@ class TagResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->withCount('posts'))
+            ->modifyQueryUsing(fn ($query) => $query->withCount('posts'))
             ->defaultSort('posts_count', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('name_bn')->label('Tag')->searchable(['name_bn', 'name_en', 'slug'])->weight('semibold'),

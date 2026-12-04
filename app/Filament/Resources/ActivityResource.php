@@ -33,7 +33,7 @@ class ActivityResource extends Resource
         return $infolist->schema([
             Infolists\Components\TextEntry::make('causer.name')->label('User'),
             Infolists\Components\TextEntry::make('event'),
-            Infolists\Components\TextEntry::make('subject_type')->formatStateUsing(fn ($s) => class_basename($s)),
+            Infolists\Components\TextEntry::make('subject_type')->formatStateUsing(fn ($state) => class_basename($state)),
             Infolists\Components\TextEntry::make('subject_id'),
             Infolists\Components\TextEntry::make('created_at')->dateTime(),
             Infolists\Components\KeyValueEntry::make('properties.old')->label('Before')->columnSpanFull(),
@@ -44,19 +44,20 @@ class ActivityResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn ($q) => $q->with('causer'))
+            ->modifyQueryUsing(fn ($query) => $query->with('causer'))
             ->columns([
                 Tables\Columns\TextColumn::make('created_at')->dateTime('d M Y, h:i:s A')->sortable(),
                 Tables\Columns\TextColumn::make('causer.name')->label('User')->placeholder('System'),
-                Tables\Columns\TextColumn::make('event')->badge()->color(fn ($s) => ['created' => 'success', 'updated' => 'info', 'deleted' => 'danger'][$s] ?? 'gray'),
-                Tables\Columns\TextColumn::make('subject_type')->label('Record')->formatStateUsing(fn ($s, $record) => class_basename($s).' #'.$record->subject_id),
+                Tables\Columns\TextColumn::make('event')->badge()->color(fn ($state) => ['created' => 'success', 'updated' => 'info', 'deleted' => 'danger'][$state] ?? 'gray'),
+                Tables\Columns\TextColumn::make('subject_type')->label('Record')->formatStateUsing(fn ($state, $record) => class_basename($state).' #'.$record->subject_id),
                 Tables\Columns\TextColumn::make('description')->limit(40),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('event')->options(['created' => 'Created', 'updated' => 'Updated', 'deleted' => 'Deleted']),
                 Tables\Filters\SelectFilter::make('subject_type')->label('Record type')
                     ->options(fn () => Activity::distinct()->pluck('subject_type')->filter()->mapWithKeys(fn ($t) => [$t => class_basename($t)])),
-                Tables\Filters\SelectFilter::make('causer_id')->label('User')->relationship('causer', 'name'),
+                Tables\Filters\SelectFilter::make('causer_id')->label('User')->searchable()
+                    ->options(fn () => \App\Models\User::where('type', 'staff')->pluck('name', 'id')),
             ])
             ->actions([Tables\Actions\ViewAction::make()]);
     }

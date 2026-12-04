@@ -32,8 +32,8 @@ class PushNotificationResource extends Resource
             Forms\Components\Placeholder::make('status_info')->hiddenLabel()->columnSpanFull()
                 ->content(fn () => app(PushService::class)->isConfigured() ? 'OneSignal is configured.' : '⚠ OneSignal is not configured. Set ONESIGNAL_APP_ID and ONESIGNAL_REST_API_KEY in .env.'),
             Forms\Components\Select::make('post_id')->label('Story (optional)')->searchable()->live()
-                ->getSearchResultsUsing(fn (string $s) => Post::published()->where('title_bn', 'like', "%{$s}%")->latest('published_at')->limit(20)->pluck('title_bn', 'id'))
-                ->getOptionLabelUsing(fn ($v) => Post::find($v)?->title_bn)
+                ->getSearchResultsUsing(fn (string $search) => Post::published()->where('title_bn', 'like', "%{$search}%")->latest('published_at')->limit(20)->pluck('title_bn', 'id'))
+                ->getOptionLabelUsing(fn ($value) => Post::find($value)?->title_bn)
                 ->afterStateUpdated(function (Set $set, $state) {
                     if ($post = Post::find($state)) {
                         $set('message', $post->title_bn);
@@ -51,7 +51,7 @@ class PushNotificationResource extends Resource
         return $table->defaultSort('created_at', 'desc')->columns([
             Tables\Columns\TextColumn::make('title')->weight('semibold'),
             Tables\Columns\TextColumn::make('message')->limit(60),
-            Tables\Columns\TextColumn::make('status')->badge()->color(fn ($s) => ['sent' => 'success', 'failed' => 'danger'][$s] ?? 'gray'),
+            Tables\Columns\TextColumn::make('status')->badge()->color(fn ($state) => ['sent' => 'success', 'failed' => 'danger'][$state] ?? 'gray'),
             Tables\Columns\TextColumn::make('sent_at')->dateTime('d M, h:i A')->placeholder('—'),
             Tables\Columns\TextColumn::make('user.name')->label('By'),
         ])->actions([

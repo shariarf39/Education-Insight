@@ -8,7 +8,7 @@
                     <img src="{{ $loop->first ? ($gallery->getFirstMediaUrl('photos', 'large') ?: $gallery->coverUrl()) : $gallery->coverUrl() }}" alt="{{ $gallery->title }}" class="img-cover" loading="lazy">
                 </div>
                 <span class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></span>
-                <span class="absolute left-3 top-3 badge bg-black/60 text-white"><x-icon name="photo" class="h-3.5 w-3.5"/>{{ bn($gallery->getMedia('photos')->count()) }}</span>
+                <span class="absolute left-3 top-3 badge bg-black/60 text-white"><x-ui-icon name="photo" class="h-3.5 w-3.5"/>{{ bn($gallery->getMedia('photos')->count()) }}</span>
                 <h3 class="absolute inset-x-0 bottom-0 p-3 font-semibold leading-snug text-white {{ $loop->first ? 'md:text-xl' : 'text-sm' }}">{{ $gallery->title }}</h3>
             </a>
         @endforeach

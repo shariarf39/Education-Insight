@@ -29,8 +29,8 @@
                 <div x-ref="track" class="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none]">
                     @foreach ($posts as $post)<div class="w-72 shrink-0 snap-start"><x-post-card :post="$post" variant="overlay"/></div>@endforeach
                 </div>
-                <button @click="scroll(-1)" class="icon-btn absolute -left-3 top-1/3 hidden bg-white shadow md:inline-flex dark:bg-slate-800" aria-label="Previous"><x-icon name="chevron-left"/></button>
-                <button @click="scroll(1)" class="icon-btn absolute -right-3 top-1/3 hidden bg-white shadow md:inline-flex dark:bg-slate-800" aria-label="Next"><x-icon name="chevron-right"/></button>
+                <button @click="scroll(-1)" class="icon-btn absolute -left-3 top-1/3 hidden bg-white shadow md:inline-flex dark:bg-slate-800" aria-label="Previous"><x-ui-icon name="chevron-left"/></button>
+                <button @click="scroll(1)" class="icon-btn absolute -right-3 top-1/3 hidden bg-white shadow md:inline-flex dark:bg-slate-800" aria-label="Next"><x-ui-icon name="chevron-right"/></button>
             </div>
             @break
         @default

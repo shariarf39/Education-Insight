@@ -59,6 +59,18 @@ if (! function_exists('lroute')) {
     }
 }
 
+if (! function_exists('site_url')) {
+    /** Turns a root-relative path ("/results") into a full URL that respects sub-folder installs. */
+    function site_url(?string $path): ?string
+    {
+        if ($path === null || $path === '' || $path === '#') {
+            return $path;
+        }
+
+        return str_starts_with($path, '/') && ! str_starts_with($path, '//') ? url($path) : $path;
+    }
+}
+
 if (! function_exists('storage_url')) {
     function storage_url(?string $path): ?string
     {

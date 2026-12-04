@@ -23,10 +23,10 @@ class ListPosts extends ListRecords
         $tabs = ['all' => Tab::make('All')];
         foreach ([Post::STATUS_DRAFT, Post::STATUS_PENDING, Post::STATUS_APPROVED, Post::STATUS_SCHEDULED, Post::STATUS_PUBLISHED, Post::STATUS_ARCHIVED] as $status) {
             $tabs[$status] = Tab::make(Post::STATUSES[$status])
-                ->modifyQueryUsing(fn (Builder $q) => $q->where('status', $status)->whereNull('deleted_at'))
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status', $status)->whereNull('deleted_at'))
                 ->badge(fn () => PostResource::getEloquentQuery()->where('status', $status)->whereNull('deleted_at')->count() ?: null);
         }
-        $tabs['trash'] = Tab::make('Trash')->icon('heroicon-o-trash')->modifyQueryUsing(fn (Builder $q) => $q->onlyTrashed());
+        $tabs['trash'] = Tab::make('Trash')->icon('heroicon-o-trash')->modifyQueryUsing(fn (Builder $query) => $query->onlyTrashed());
 
         return $tabs;
     }

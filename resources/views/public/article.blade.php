@@ -56,7 +56,7 @@
                         @endforelse
                     </div>
                     <div class="text-xs leading-relaxed text-ink-500">
-                        @if ($post->location)<p class="flex items-center gap-1"><x-icon name="map-pin" class="h-3.5 w-3.5"/>{{ $post->location }}</p>@endif
+                        @if ($post->location)<p class="flex items-center gap-1"><x-ui-icon name="map-pin" class="h-3.5 w-3.5"/>{{ $post->location }}</p>@endif
                         <p>{{ t('প্রকাশ', 'Published') }}: <time datetime="{{ $post->published_at?->toIso8601String() }}">{{ local_date($post->published_at, true) }}</time></p>
                         @if ($post->updated_at && $post->published_at && $post->updated_at->gt($post->published_at->copy()->addMinutes(5)))
                             <p>{{ t('আপডেট', 'Updated') }}: <time datetime="{{ $post->updated_at->toIso8601String() }}">{{ local_date($post->updated_at, true) }}</time></p>
@@ -70,17 +70,17 @@
                     <div class="flex items-center gap-1">
                         <button @click="smaller()" class="icon-btn" aria-label="{{ t('লেখা ছোট করুন', 'Decrease font size') }}"><span class="text-sm font-bold">অ-</span></button>
                         <button @click="bigger()" class="icon-btn" aria-label="{{ t('লেখা বড় করুন', 'Increase font size') }}"><span class="text-lg font-bold">অ+</span></button>
-                        <button @click="listen()" class="icon-btn" :class="speaking && 'bg-brand text-white hover:bg-brand'" aria-label="{{ t('খবরটি শুনুন', 'Listen to article') }}"><x-icon name="volume"/></button>
-                        <button @click="print()" class="icon-btn" aria-label="{{ t('প্রিন্ট', 'Print') }}"><x-icon name="printer"/></button>
-                        <button @click="toggleBookmark()" class="icon-btn" :class="bookmarked && 'text-accent'" aria-label="{{ t('বুকমার্ক', 'Bookmark') }}"><x-icon name="bookmark" ::fill="bookmarked ? 'currentColor' : 'none'"/></button>
+                        <button @click="listen()" class="icon-btn" :class="speaking && 'bg-brand text-white hover:bg-brand'" aria-label="{{ t('খবরটি শুনুন', 'Listen to article') }}"><x-ui-icon name="volume"/></button>
+                        <button @click="print()" class="icon-btn" aria-label="{{ t('প্রিন্ট', 'Print') }}"><x-ui-icon name="printer"/></button>
+                        <button @click="toggleBookmark()" class="icon-btn" :class="bookmarked && 'text-accent'" aria-label="{{ t('বুকমার্ক', 'Bookmark') }}"><x-ui-icon name="bookmark" ::fill="bookmarked ? 'currentColor' : 'none'"/></button>
                     </div>
                     <div class="flex items-center gap-1">
                         @foreach (['facebook' => 'bg-[#1877F2]', 'messenger' => 'bg-[#0084FF]', 'whatsapp' => 'bg-[#25D366]', 'x' => 'bg-black', 'linkedin' => 'bg-[#0A66C2]', 'telegram' => 'bg-[#229ED9]'] as $net => $bg)
                             <button @click="share('{{ $net }}')" class="inline-flex h-10 w-10 items-center justify-center rounded-full text-white {{ $bg }} transition hover:opacity-85" aria-label="Share on {{ ucfirst($net) }}">
-                                <x-icon :name="$net === 'x' ? 'x-social' : $net" class="h-4 w-4"/>
+                                <x-ui-icon :name="$net === 'x' ? 'x-social' : $net" class="h-4 w-4"/>
                             </button>
                         @endforeach
-                        <button @click="copy()" class="icon-btn" aria-label="{{ t('লিংক কপি', 'Copy link') }}"><x-icon name="link"/></button>
+                        <button @click="copy()" class="icon-btn" aria-label="{{ t('লিংক কপি', 'Copy link') }}"><x-ui-icon name="link"/></button>
                         <span x-show="copied" x-cloak class="text-xs text-teal" role="status">{{ t('কপি হয়েছে', 'Copied') }}</span>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
                     <ul class="space-y-2">
                         @foreach ($attachments as $file)
                             <li><a href="{{ $file->getUrl() }}" target="_blank" rel="noopener" class="flex min-h-[44px] items-center gap-3 rounded-lg bg-white px-3 ring-1 ring-ink-200 hover:ring-brand dark:bg-slate-800 dark:ring-slate-700">
-                                <x-icon name="download" class="text-accent"/><span class="flex-1 font-medium">{{ $file->getCustomProperty('title') ?: $file->name }}</span><span class="text-xs text-ink-500">{{ $file->human_readable_size }}</span>
+                                <x-ui-icon name="download" class="text-accent"/><span class="flex-1 font-medium">{{ $file->getCustomProperty('title') ?: $file->name }}</span><span class="text-xs text-ink-500">{{ $file->human_readable_size }}</span>
                             </a></li>
                         @endforeach
                     </ul>

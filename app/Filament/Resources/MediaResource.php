@@ -65,10 +65,10 @@ class MediaResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('model_type')->label('Used by')->options(fn () => Media::distinct()->pluck('model_type')->mapWithKeys(fn ($t) => [$t => class_basename($t)])),
                 Tables\Filters\SelectFilter::make('collection_name')->label('Collection')->options(fn () => Media::distinct()->pluck('collection_name', 'collection_name')),
-                Tables\Filters\Filter::make('images')->query(fn (Builder $q) => $q->where('mime_type', 'like', 'image/%')),
-                Tables\Filters\Filter::make('missing_alt')->label('Missing alt text')->query(fn (Builder $q) => $q->where('mime_type', 'like', 'image/%')->where(fn ($q) => $q->whereNull('custom_properties->alt')->orWhere('custom_properties->alt', ''))),
+                Tables\Filters\Filter::make('images')->query(fn (Builder $query) => $query->where('mime_type', 'like', 'image/%')),
+                Tables\Filters\Filter::make('missing_alt')->label('Missing alt text')->query(fn (Builder $query) => $query->where('mime_type', 'like', 'image/%')->where(fn ($query) => $query->whereNull('custom_properties->alt')->orWhere('custom_properties->alt', ''))),
                 Tables\Filters\SelectFilter::make('folder')->options(fn () => array_combine(self::folders(), self::folders()))
-                    ->query(fn (Builder $q, array $data) => $data['value'] ? $q->where('custom_properties->folder', $data['value']) : $q),
+                    ->query(fn (Builder $query, array $data) => $data['value'] ? $query->where('custom_properties->folder', $data['value']) : $query),
             ])
             ->actions([
                 Tables\Actions\Action::make('copy')->label('URL')->icon('heroicon-o-link')->iconButton()

@@ -10,7 +10,7 @@
             @if ($reporter->bio)<p class="mt-3 max-w-2xl text-ink-500">{{ $reporter->bio }}</p>@endif
             <div class="mt-3 flex justify-center gap-2 md:justify-start">
                 @foreach ((array) $reporter->social_links as $network => $url)
-                    @if ($url)<a href="{{ $url }}" target="_blank" rel="noopener me" class="icon-btn ring-1 ring-ink-200" aria-label="{{ ucfirst($network) }}"><x-icon :name="$network === 'twitter' ? 'x-social' : $network"/></a>@endif
+                    @if ($url)<a href="{{ $url }}" target="_blank" rel="noopener me" class="icon-btn ring-1 ring-ink-200" aria-label="{{ ucfirst($network) }}"><x-ui-icon :name="$network === 'twitter' ? 'x-social' : $network"/></a>@endif
                 @endforeach
             </div>
             <p class="mt-3 text-sm text-ink-500">{{ t('প্রকাশিত খবর', 'Published stories') }}: {{ bn($posts->total()) }}</p>

@@ -39,7 +39,7 @@ class ItemsRelationManager extends RelationManager
             Forms\Components\TextInput::make('url')->label('URL')->placeholder('/results or https://…')
                 ->visible(fn (Get $get) => $get('type') === 'url')->required(fn (Get $get) => $get('type') === 'url'),
             Forms\Components\Select::make('parent_id')->label('Parent item')
-                ->options(fn (?MenuItem $record) => $this->getOwnerRecord()->items()->when($record, fn ($q) => $q->whereKeyNot($record->id))->pluck('title_bn', 'id'))
+                ->options(fn (?MenuItem $record) => $this->getOwnerRecord()->items()->when($record, fn ($query) => $query->whereKeyNot($record->id))->pluck('title_bn', 'id'))
                 ->placeholder('— Top level —'),
             Forms\Components\Toggle::make('mega')->label('Mega menu (show sub-categories & latest posts)')->visible(fn (Get $get) => $get('type') === 'category'),
             Forms\Components\Toggle::make('new_tab')->label('Open in new tab'),
@@ -51,7 +51,7 @@ class ItemsRelationManager extends RelationManager
         return $table
             ->reorderable('order')
             ->defaultSort('order')
-            ->modifyQueryUsing(fn ($q) => $q->with(['parent', 'category', 'page']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['parent', 'category', 'page']))
             ->columns([
                 Tables\Columns\TextColumn::make('title_bn')->label('Label')->weight('semibold')
                     ->formatStateUsing(fn ($state, MenuItem $r) => ($r->parent_id ? '↳ ' : '').$state),

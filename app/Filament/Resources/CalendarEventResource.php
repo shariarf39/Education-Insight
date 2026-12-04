@@ -41,12 +41,12 @@ class CalendarEventResource extends Resource
         return $table->defaultSort('starts_on')->columns([
             Tables\Columns\TextColumn::make('starts_on')->date('d M Y')->sortable(),
             Tables\Columns\TextColumn::make('title_bn')->label('Event')->searchable()->weight('semibold'),
-            Tables\Columns\TextColumn::make('event_type')->badge()->formatStateUsing(fn ($s) => CalendarEvent::TYPES[$s] ?? $s),
+            Tables\Columns\TextColumn::make('event_type')->badge()->formatStateUsing(fn ($state) => CalendarEvent::TYPES[$state] ?? $state),
             Tables\Columns\TextColumn::make('ends_on')->date('d M Y'),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->filters([
             Tables\Filters\SelectFilter::make('event_type')->options(CalendarEvent::TYPES),
-            Tables\Filters\Filter::make('upcoming')->query(fn ($q) => $q->where('starts_on', '>=', today()))->default(),
+            Tables\Filters\Filter::make('upcoming')->query(fn ($query) => $query->where('starts_on', '>=', today()))->default(),
         ])->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])
             ->bulkActions([Tables\Actions\DeleteBulkAction::make()]);
     }

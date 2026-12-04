@@ -42,7 +42,7 @@ class EditPost extends EditRecord
             $service->lock($this->record, auth()->user());
         }
 
-        $normalise = fn (array $a) => array_map(fn ($v) => (string) $v, $a);
+        $normalise = fn (array $a) => array_map(fn ($value) => (string) $value, $a);
         $fields = $normalise(collect($this->form->getRawState())->only(Post::REVISION_FIELDS)->all());
         $current = $normalise(collect($this->record->only(Post::REVISION_FIELDS))->only(array_keys($fields))->all());
         if ($fields == $current) {

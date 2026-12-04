@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        $primary = rescue(fn () => setting('color_primary', '#0B3C7D'), '#0B3C7D', false);
+        $primary = rescue(fn () => setting('color_primary', '#0E2A5C'), '#0E2A5C', false);
 
         return $panel
             ->default()
@@ -40,14 +40,15 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->profile(isSimple: false)
             ->brandName('Education Insight 24/7')
-            ->brandLogo(asset('images/logo.svg'))
-            ->darkModeBrandLogo(asset('images/logo-dark.svg'))
-            ->brandLogoHeight('2.6rem')
-            ->favicon(asset('favicon.svg'))
+            ->brandLogo(fn () => asset('images/logo-header.png'))
+            ->darkModeBrandLogo(fn () => asset('images/logo-header.png'))
+            ->brandLogoHeight('3rem')
+            ->favicon(fn () => asset('images/favicon.png'))
             ->colors([
                 'primary' => Color::hex($primary),
-                'danger' => Color::hex('#E11D2E'),
-                'success' => Color::hex('#0F9D8A'),
+                'danger' => Color::hex('#D7263D'),
+                'success' => Color::hex('#1B7A3A'),
+                'warning' => Color::hex('#B8913A'),
                 'gray' => Color::Slate,
             ])
             ->font('Hind Siliguri')
@@ -69,7 +70,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationItems([
                 NavigationItem::make('View website')
-                    ->url('/', shouldOpenInNewTab: true)
+                    ->url(fn () => url('/'), shouldOpenInNewTab: true)
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->sort(100),
             ])

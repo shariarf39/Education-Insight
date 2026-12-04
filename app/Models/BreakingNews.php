@@ -42,6 +42,6 @@ class BreakingNews extends Model
 
     public function link(): ?string
     {
-        return $this->post?->url() ?? $this->url;
+        return $this->post?->url() ?? site_url($this->url);
     }
 }

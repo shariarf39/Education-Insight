@@ -8,7 +8,7 @@
             <a href="{{ $video->url() }}" class="group">
                 <div class="relative aspect-video overflow-hidden rounded-xl bg-ink-200 dark:bg-slate-800">
                     <img src="{{ $video->thumbnail() }}" alt="{{ $video->title }}" class="img-cover" loading="lazy" width="480" height="360">
-                    <span class="absolute inset-0 flex items-center justify-center"><span class="rounded-full bg-accent p-3 text-white shadow-lg transition group-hover:scale-110"><x-icon name="play"/></span></span>
+                    <span class="absolute inset-0 flex items-center justify-center"><span class="rounded-full bg-accent p-3 text-white shadow-lg transition group-hover:scale-110"><x-ui-icon name="play"/></span></span>
                 </div>
                 <h2 class="mt-3 line-clamp-2 text-lg font-semibold leading-snug group-hover:text-brand">{{ $video->title }}</h2>
                 <p class="text-xs text-ink-500">{{ ago($video->published_at) }}</p>

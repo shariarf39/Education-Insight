@@ -3,8 +3,8 @@
     $seo ??= \App\Support\Seo::make();
     $locale = app()->getLocale();
     $hex = fn ($h) => implode(' ', sscanf($h ?: '#000000', '#%02x%02x%02x'));
-    $logo = setting('logo') ? storage_url(setting('logo')) : asset('images/logo.svg');
-    $logoDark = setting('logo_dark') ? storage_url(setting('logo_dark')) : asset('images/logo-dark.svg');
+    $logo = setting('logo') ? storage_url(setting('logo')) : asset('images/logo-header.png');
+    $logoDark = setting('logo_dark') ? storage_url(setting('logo_dark')) : $logo;
     $altUrlBn = $seo->alternates['bn'] ?? route('home');
     $altUrlEn = $seo->alternates['en'] ?? route('en.home');
     $socials = collect(['facebook', 'youtube', 'twitter', 'linkedin', 'instagram', 'telegram'])
@@ -16,6 +16,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="base-url" content="{{ url('/') }}">
     <title>{{ $seo->fullTitle() }}</title>
     <meta name="description" content="{{ $seo->metaDescription() }}">
     @if ($seo->keywords)<meta name="keywords" content="{{ $seo->keywords }}">@endif
@@ -43,7 +44,7 @@
     <meta name="twitter:description" content="{{ $seo->metaDescription() }}">
     <meta name="twitter:image" content="{{ $seo->imageUrl() }}">
 
-    <link rel="icon" href="{{ setting('favicon') ? storage_url(setting('favicon')) : asset('favicon.svg') }}">
+    <link rel="icon" href="{{ setting('favicon') ? storage_url(setting('favicon')) : asset('images/favicon.png') }}">
     <link rel="manifest" href="{{ route('pwa.manifest') }}">
     <meta name="theme-color" content="{{ setting('color_primary') }}">
     <link rel="alternate" type="application/rss+xml" title="{{ site_name() }}" href="{{ route('feed') }}">
@@ -55,7 +56,7 @@
             if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
         })();
     </script>
-    <style>:root{--c-primary:{{ $hex(setting('color_primary')) }};--c-accent:{{ $hex(setting('color_accent')) }};--c-secondary:{{ $hex(setting('color_secondary')) }};}</style>
+    <style>:root{--c-primary:{{ $hex(setting('color_primary')) }};--c-accent:{{ $hex(setting('color_accent')) }};--c-secondary:{{ $hex(setting('color_secondary')) }};--c-gold:{{ $hex(setting('color_gold', '#B8913A')) }};}</style>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -83,20 +84,20 @@
 
 <div x-data="siteHeader" @keydown.escape.window="searchOpen = false; mobileOpen = false">
     {{-- ======= Top bar ======= --}}
-    <div class="hidden bg-brand-900 text-[13px] text-white/90 md:block dark:bg-black">
+    <div class="hidden border-b-2 border-gold bg-brand-900 text-[13px] text-white/90 md:block dark:bg-black">
         <div class="container flex h-10 items-center justify-between gap-4">
             <div class="flex items-center gap-4 overflow-hidden whitespace-nowrap">
-                <span class="flex items-center gap-1.5"><x-icon name="calendar" class="h-4 w-4 opacity-70"/>{{ $dates['en'] }}</span>
+                <span class="flex items-center gap-1.5"><x-ui-icon name="calendar" class="h-4 w-4 opacity-70"/>{{ $dates['en'] }}</span>
                 <span class="hidden opacity-80 lg:inline">|</span>
                 <span class="hidden lg:inline">{{ $dates['bangla'] }}</span>
                 <span class="hidden opacity-80 lg:inline">|</span>
                 <span class="hidden lg:inline">{{ $dates['hijri'] }}</span>
-                <span class="hidden items-center gap-1.5 xl:flex" x-data="clock"><x-icon name="clock" class="h-4 w-4 opacity-70"/><span x-text="time"></span></span>
+                <span class="hidden items-center gap-1.5 xl:flex" x-data="clock"><x-ui-icon name="clock" class="h-4 w-4 opacity-70"/><span x-text="time"></span></span>
             </div>
             <div class="flex items-center gap-1">
                 @foreach ($socials as $network => $url)
                     <a href="{{ $url }}" target="_blank" rel="noopener" class="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/10" aria-label="{{ ucfirst($network) }}">
-                        <x-icon :name="$network === 'twitter' ? 'x-social' : $network" class="h-4 w-4"/>
+                        <x-ui-icon :name="$network === 'twitter' ? 'x-social' : $network" class="h-4 w-4"/>
                     </a>
                 @endforeach
                 @if (setting('epaper_enabled') === '1')
@@ -116,9 +117,10 @@
     <div class="border-b border-ink-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div class="container flex items-center justify-between gap-6 py-4">
             <a href="{{ lroute('home') }}" class="shrink-0" aria-label="{{ site_name() }}">
-                <img src="{{ $logo }}" alt="{{ site_name() }}" class="h-12 w-auto dark:hidden md:h-14" width="260" height="56">
-                <img src="{{ $logoDark }}" alt="{{ site_name() }}" class="hidden h-12 w-auto dark:block md:h-14" width="260" height="56">
-                <span class="mt-0.5 hidden text-xs text-ink-500 sm:block">{{ is_bn() ? setting('tagline_bn') : setting('tagline_en') }}</span>
+                <span class="inline-block rounded-xl dark:bg-white dark:px-3 dark:py-1.5">
+                    <img src="{{ $logo }}" alt="{{ site_name() }}" class="h-14 w-auto md:h-[72px]" width="340" height="88">
+                </span>
+                <span class="mt-1 hidden text-xs font-medium text-gold sm:block">{{ is_bn() ? setting('tagline_bn') : setting('tagline_en') }}</span>
             </a>
             <x-ad position="header_leaderboard" class="hidden max-w-[728px] flex-1 md:flex"/>
         </div>
@@ -128,8 +130,8 @@
     {{-- ======= Main navigation (sticky, compacts on scroll) ======= --}}
     <nav class="sticky top-0 z-40 border-b border-ink-200 bg-white/95 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95" aria-label="{{ t('প্রধান মেনু', 'Main menu') }}">
         <div class="container flex items-center gap-2" :class="compact ? 'h-12' : 'h-14'">
-            <button class="icon-btn lg:hidden" @click="mobileOpen = true" aria-label="{{ t('মেনু', 'Menu') }}"><x-icon name="menu"/></button>
-            <a href="{{ lroute('home') }}" class="icon-btn hidden text-brand lg:inline-flex" aria-label="{{ t('প্রচ্ছদ', 'Home') }}"><x-icon name="home"/></a>
+            <button class="icon-btn lg:hidden" @click="mobileOpen = true" aria-label="{{ t('মেনু', 'Menu') }}"><x-ui-icon name="menu"/></button>
+            <a href="{{ lroute('home') }}" class="icon-btn hidden text-brand lg:inline-flex" aria-label="{{ t('প্রচ্ছদ', 'Home') }}"><x-ui-icon name="home"/></a>
             <a href="{{ lroute('home') }}" x-show="compact" x-cloak class="font-bold text-brand lg:hidden">{{ site_name() }}</a>
 
             <ul class="hidden flex-1 items-center lg:flex">
@@ -139,7 +141,7 @@
                         <a href="{{ $item->link() }}" @if($item->new_tab) target="_blank" rel="noopener" @endif
                            class="flex h-14 items-center gap-1 px-3 text-[15px] font-semibold text-ink-700 transition hover:text-brand dark:text-slate-200 dark:hover:text-sky-300"
                            :class="compact ? '!h-12' : ''">
-                            {{ $item->title }} @if($hasChildren)<x-icon name="chevron-down" class="h-3.5 w-3.5 opacity-60"/>@endif
+                            {{ $item->title }} @if($hasChildren)<x-ui-icon name="chevron-down" class="h-3.5 w-3.5 opacity-60"/>@endif
                         </a>
                         @if ($item->mega && $item->category)
                             <div class="invisible absolute inset-x-0 top-full z-50 border-t-2 border-brand bg-white opacity-0 shadow-xl transition group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100 dark:bg-slate-900">
@@ -164,7 +166,7 @@
                                 @foreach ($item->children as $child)
                                     <li class="group/sub relative">
                                         <a href="{{ $child->link() }}" class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-ink-50 hover:text-brand dark:hover:bg-slate-800">
-                                            {{ $child->title }} @if($child->children->isNotEmpty())<x-icon name="chevron-right" class="h-3.5 w-3.5"/>@endif
+                                            {{ $child->title }} @if($child->children->isNotEmpty())<x-ui-icon name="chevron-right" class="h-3.5 w-3.5"/>@endif
                                         </a>
                                         @if ($child->children->isNotEmpty())
                                             <ul class="invisible absolute left-full top-0 min-w-[200px] rounded-lg bg-white py-2 opacity-0 shadow-xl transition group-hover/sub:visible group-hover/sub:opacity-100 dark:bg-slate-900">
@@ -182,9 +184,9 @@
             </ul>
 
             <div class="ml-auto flex items-center">
-                <button class="icon-btn" @click="searchOpen = true; $nextTick(() => $refs.searchInput.focus())" aria-label="{{ t('অনুসন্ধান', 'Search') }}"><x-icon name="search"/></button>
+                <button class="icon-btn" @click="searchOpen = true; $nextTick(() => $refs.searchInput.focus())" aria-label="{{ t('অনুসন্ধান', 'Search') }}"><x-ui-icon name="search"/></button>
                 <button class="icon-btn" @click="$store.theme.toggle()" :aria-label="$store.theme.dark ? 'Light mode' : 'Dark mode'">
-                    <x-icon name="moon" x-show="!$store.theme.dark"/><x-icon name="sun" x-show="$store.theme.dark" x-cloak/>
+                    <x-ui-icon name="moon" x-show="!$store.theme.dark"/><x-ui-icon name="sun" x-show="$store.theme.dark" x-cloak/>
                 </button>
                 <a href="{{ $locale === 'bn' ? $altUrlEn : $altUrlBn }}" class="icon-btn font-en text-xs font-bold md:hidden" aria-label="Switch language">{{ $locale === 'bn' ? 'EN' : 'বা' }}</a>
             </div>
@@ -193,7 +195,7 @@
         {{-- Breaking news ticker --}}
         @if ($breaking->isNotEmpty())
             <div class="flex h-10 items-stretch overflow-hidden border-t border-accent/20 bg-white dark:bg-slate-900" role="region" aria-label="{{ t('ব্রেকিং নিউজ', 'Breaking news') }}">
-                <span class="z-10 flex shrink-0 items-center gap-1.5 bg-accent px-3 text-sm font-bold text-white md:px-5"><x-icon name="bolt" class="h-4 w-4 animate-pulse"/>{{ t('ব্রেকিং', 'Breaking') }}</span>
+                <span class="z-10 flex shrink-0 items-center gap-1.5 bg-accent px-3 text-sm font-bold text-white md:px-5"><x-ui-icon name="bolt" class="h-4 w-4 animate-pulse"/>{{ t('ব্রেকিং', 'Breaking') }}</span>
                 <div class="group relative flex-1 overflow-hidden">
                     <div class="flex w-max animate-ticker items-center group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]" style="--ticker-duration: {{ max(25, $breaking->count() * 12) }}s">
                         @foreach ([1, 2] as $loopCopy)
@@ -215,8 +217,8 @@
         <aside class="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col overflow-y-auto bg-white shadow-xl dark:bg-slate-900"
                x-show="mobileOpen" x-transition:enter="transition duration-200" x-transition:enter-start="-translate-x-full" x-transition:leave="transition duration-150" x-transition:leave-end="-translate-x-full">
             <div class="flex items-center justify-between border-b p-4 dark:border-slate-800">
-                <img src="{{ $logo }}" alt="{{ site_name() }}" class="h-9 dark:hidden"><img src="{{ $logoDark }}" alt="" class="hidden h-9 dark:block">
-                <button class="icon-btn" @click="mobileOpen = false" aria-label="Close"><x-icon name="x"/></button>
+                <span class="rounded-lg dark:bg-white dark:px-2 dark:py-1"><img src="{{ $logo }}" alt="{{ site_name() }}" class="h-10 w-auto"></span>
+                <button class="icon-btn" @click="mobileOpen = false" aria-label="Close"><x-ui-icon name="x"/></button>
             </div>
             <div class="space-y-1 border-b p-4 text-xs text-ink-500 dark:border-slate-800">
                 <p>{{ $dates['en'] }}</p><p>{{ $dates['bangla'] }}</p><p>{{ $dates['hijri'] }}</p>
@@ -227,7 +229,7 @@
                         <div class="flex items-center">
                             <a href="{{ $item->link() }}" class="flex min-h-[44px] flex-1 items-center rounded-lg px-3 font-semibold hover:bg-ink-50 dark:hover:bg-slate-800">{{ $item->title }}</a>
                             @if ($item->children->isNotEmpty())
-                                <button class="icon-btn" @click="open = !open" :aria-expanded="open" aria-label="Expand"><x-icon name="chevron-down" class="h-4 w-4 transition" ::class="open && 'rotate-180'"/></button>
+                                <button class="icon-btn" @click="open = !open" :aria-expanded="open" aria-label="Expand"><x-ui-icon name="chevron-down" class="h-4 w-4 transition" ::class="open && 'rotate-180'"/></button>
                             @endif
                         </div>
                         @if ($item->children->isNotEmpty())
@@ -250,11 +252,11 @@
     {{-- ======= Full-screen search overlay ======= --}}
     <div x-show="searchOpen" x-cloak x-transition.opacity class="fixed inset-0 z-50 bg-ink/95 backdrop-blur dark:bg-black/95" role="dialog" aria-modal="true" aria-label="{{ t('অনুসন্ধান', 'Search') }}">
         <div class="container max-w-3xl pt-16 md:pt-24" x-data="searchOverlay('{{ route('search.suggest') }}')" @click.outside="searchOpen = false">
-            <button class="icon-btn absolute right-4 top-4 text-white hover:bg-white/10" @click="searchOpen = false" aria-label="Close"><x-icon name="x" class="h-7 w-7"/></button>
+            <button class="icon-btn absolute right-4 top-4 text-white hover:bg-white/10" @click="searchOpen = false" aria-label="Close"><x-ui-icon name="x" class="h-7 w-7"/></button>
             <form action="{{ lroute('search') }}" method="get" role="search">
                 <label for="site-search" class="sr-only">{{ t('খুঁজুন', 'Search') }}</label>
                 <div class="flex items-center border-b-2 border-white/40 focus-within:border-white">
-                    <x-icon name="search" class="h-7 w-7 text-white/60"/>
+                    <x-ui-icon name="search" class="h-7 w-7 text-white/60"/>
                     <input id="site-search" x-ref="searchInput" x-model="q" @input="fetch()" name="q" type="search" autocomplete="off"
                            placeholder="{{ t('খবর খুঁজুন…', 'Search news…') }}" class="w-full border-0 bg-transparent px-4 py-4 text-2xl text-white placeholder-white/50 focus:ring-0 md:text-3xl">
                 </div>
@@ -278,14 +280,14 @@
 </main>
 
 {{-- ======= Footer ======= --}}
-<footer class="mt-12 bg-brand-900 text-white/80 dark:bg-black">
+<footer class="mt-12 border-t-4 border-gold bg-brand-900 text-white/80 dark:bg-black">
     <div class="container grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-4">
-            <img src="{{ $logoDark }}" alt="{{ site_name() }}" class="h-12 w-auto" loading="lazy">
+            <span class="inline-block rounded-xl bg-white px-3 py-2"><img src="{{ $logoDark }}" alt="{{ site_name() }}" class="h-14 w-auto" loading="lazy"></span>
             <p class="mt-4 text-sm leading-relaxed">{{ is_bn() ? setting('about_bn') : setting('about_en') }}</p>
             <div class="mt-5 flex flex-wrap gap-2">
                 @foreach ($socials as $network => $url)
-                    <a href="{{ $url }}" target="_blank" rel="noopener" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="{{ ucfirst($network) }}"><x-icon :name="$network === 'twitter' ? 'x-social' : $network" class="h-5 w-5"/></a>
+                    <a href="{{ $url }}" target="_blank" rel="noopener" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="{{ ucfirst($network) }}"><x-ui-icon :name="$network === 'twitter' ? 'x-social' : $network" class="h-5 w-5"/></a>
                 @endforeach
             </div>
         </div>
@@ -304,9 +306,9 @@
             <ul class="space-y-2 text-sm">
                 <li>{{ setting('editor_name') }}</li>
                 <li>{{ setting('publisher_name') }}</li>
-                <li class="flex gap-2"><x-icon name="map-pin" class="h-4 w-4 shrink-0 translate-y-0.5"/>{{ setting('address') }}</li>
-                <li class="flex gap-2"><x-icon name="phone" class="h-4 w-4 shrink-0 translate-y-0.5"/><a href="tel:{{ preg_replace('/[^+\d]/', '', setting('phone')) }}">{{ bn(setting('phone')) }}</a></li>
-                <li class="flex gap-2"><x-icon name="mail" class="h-4 w-4 shrink-0 translate-y-0.5"/><a href="mailto:{{ setting('email') }}" class="font-en">{{ setting('email') }}</a></li>
+                <li class="flex gap-2"><x-ui-icon name="map-pin" class="h-4 w-4 shrink-0 translate-y-0.5"/>{{ setting('address') }}</li>
+                <li class="flex gap-2"><x-ui-icon name="phone" class="h-4 w-4 shrink-0 translate-y-0.5"/><a href="tel:{{ preg_replace('/[^+\d]/', '', setting('phone')) }}">{{ bn(setting('phone')) }}</a></li>
+                <li class="flex gap-2"><x-ui-icon name="mail" class="h-4 w-4 shrink-0 translate-y-0.5"/><a href="mailto:{{ setting('email') }}" class="font-en">{{ setting('email') }}</a></li>
             </ul>
             @if (setting('app_android') || setting('app_ios'))
                 <div class="mt-4 flex gap-2">

@@ -1,0 +1,18 @@
+# Serve the Laravel app from /public while keeping "public" out of the URL:
+#   http://localhost/Client_project/Education_Insight/  →  public/index.php
+# Everything outside /public (.env, vendor, storage, source code) is never served directly.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+
+# Block direct access to sensitive files even if rewriting is bypassed
+<FilesMatch "^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|.*\.md)$">
+    Require all denied
+</FilesMatch>

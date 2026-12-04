@@ -43,7 +43,7 @@ class UserResource extends Resource
                     ->helperText(fn (string $operation) => $operation === 'edit' ? 'Leave blank to keep the current password.' : null),
                 Forms\Components\Select::make('type')->options(['staff' => 'Staff (admin panel access)', 'reader' => 'Reader'])->default('staff')->required(),
                 Forms\Components\Select::make('roles')->multiple()->preload()
-                    ->relationship('roles', 'name', fn (Builder $q) => auth()->user()->hasRole('Super Admin') ? $q : $q->where('name', '!=', 'Super Admin'))
+                    ->relationship('roles', 'name', fn (Builder $query) => auth()->user()->hasRole('Super Admin') ? $query : $query->where('name', '!=', 'Super Admin'))
                     ->visible(fn () => auth()->user()->can('update_role')),
                 Forms\Components\Toggle::make('is_active')->default(true)->inline(false),
             ]),
@@ -63,13 +63,13 @@ class UserResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with(['roles', 'media']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['roles', 'media']))
             ->defaultSort('created_at', 'desc')
             ->columns([
                 Tables\Columns\ImageColumn::make('avatar')->state(fn (User $r) => $r->avatarUrl())->circular()->label(''),
                 Tables\Columns\TextColumn::make('name')->searchable(['name', 'name_en', 'email'])->weight('semibold')->description(fn (User $r) => $r->email),
                 Tables\Columns\TextColumn::make('roles.name')->badge(),
-                Tables\Columns\TextColumn::make('type')->badge()->color(fn ($s) => $s === 'staff' ? 'primary' : 'gray'),
+                Tables\Columns\TextColumn::make('type')->badge()->color(fn ($state) => $state === 'staff' ? 'primary' : 'gray'),
                 Tables\Columns\IconColumn::make('is_reporter')->boolean()->label('Reporter'),
                 Tables\Columns\IconColumn::make('2fa')->label('2FA')->state(fn (User $r) => $r->hasTwoFactorEnabled())->boolean(),
                 Tables\Columns\TextColumn::make('last_login_at')->since()->sortable()->placeholder('Never'),

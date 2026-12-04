@@ -1,36 +1,16 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+{{-- Breeze's authenticated pages (e.g. profile) rendered inside the public site layout. --}}
+@extends('layouts.public', ['seo' => \App\Support\Seo::make(['title' => t('প্রোফাইল', 'Profile'), 'noindex' => true])])
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
-
-            <!-- Page Heading -->
+@section('content')
+    <div class="container mt-8 max-w-4xl">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
             @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
+                <div class="[&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-ink dark:[&_h2]:text-white">{{ $header }}</div>
             @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+            <a href="{{ route('dashboard') }}" class="btn-ghost ring-1 ring-ink-200 dark:ring-slate-700"><x-ui-icon name="chevron-left" class="h-4 w-4"/>{{ t('আমার অ্যাকাউন্ট', 'My account') }}</a>
         </div>
-    </body>
-</html>
+        <div class="[&_.bg-white]:rounded-2xl [&_.bg-white]:ring-1 [&_.bg-white]:ring-ink-200/70 dark:[&_.bg-white]:bg-slate-900 dark:[&_.bg-white]:ring-slate-800 [&_.max-w-7xl]:max-w-none [&_.max-w-7xl]:px-0 [&_.py-12]:py-0">
+            {{ $slot }}
+        </div>
+    </div>
+@endsection

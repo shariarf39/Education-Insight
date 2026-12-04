@@ -17,9 +17,10 @@
 
 @layer base {
     :root {
-        --c-primary: 11 60 125;
-        --c-accent: 225 29 46;
-        --c-secondary: 15 157 138;
+        --c-primary: 14 42 92;
+        --c-accent: 215 38 61;
+        --c-secondary: 27 122 58;
+        --c-gold: 184 145 58;
     }
     html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
     html[lang="en"] body { @apply font-en; }
@@ -31,8 +32,8 @@
 @layer components {
     .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-ink-200/70 dark:bg-slate-900 dark:ring-slate-800; }
     .section-title { @apply relative flex items-center gap-3 text-xl font-bold text-ink dark:text-white; }
-    .section-title::before { content: ''; @apply inline-block h-6 w-1.5 rounded-full bg-brand; }
-    .headline-link { @apply transition-colors hover:text-brand dark:hover:text-sky-300; }
+    .section-title::before { content: ''; @apply inline-block h-6 w-1.5 rounded-full bg-gradient-to-b from-teal to-gold; }
+    .headline-link { @apply transition-colors hover:text-teal dark:hover:text-gold; }
     .badge { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-semibold; }
     .badge-live { @apply badge bg-accent text-white; }
     .badge-teal { @apply badge bg-teal/10 text-teal; }

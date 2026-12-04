@@ -94,15 +94,46 @@ class Category extends Model implements HasMedia
         return $ids;
     }
 
+    protected static ?array $slugMap = null;
+
+    /** id => [slug, parent_id] for every category, cached (avoids N+1 when building URLs). */
+    public static function slugMap(): array
+    {
+        return static::$slugMap ??= \App\Services\ContentCache::remember('category_slug_map', 3600,
+            fn () => static::withTrashed()->get(['id', 'slug', 'parent_id'])->mapWithKeys(fn ($c) => [$c->id => [$c->slug, $c->parent_id]])->all());
+    }
+
+    public static function flushSlugMap(): void
+    {
+        static::$slugMap = null;
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => static::flushSlugMap());
+    }
+
+    public function parentSlug(): ?string
+    {
+        if (! $this->parent_id) {
+            return null;
+        }
+        if ($this->relationLoaded('parent')) {
+            return $this->parent?->slug;
+        }
+
+        return static::slugMap()[$this->parent_id][0] ?? null;
+    }
+
     public function path(): string
     {
-        return $this->parent ? $this->parent->slug.'/'.$this->slug : $this->slug;
+        return ($p = $this->parentSlug()) ? $p.'/'.$this->slug : $this->slug;
     }
 
     public function url(): string
     {
-        return $this->parent
-            ? lroute('subcategory', [$this->parent->slug, $this->slug])
+        return ($p = $this->parentSlug())
+            ? lroute('subcategory', [$p, $this->slug])
             : lroute('category', $this->slug);
     }
 

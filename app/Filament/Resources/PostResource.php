@@ -156,7 +156,7 @@ class PostResource extends Resource
                             Forms\Components\TextInput::make('name_bn')->label('Tag (Bangla)')->required()->live(onBlur: true)->afterStateUpdated(fn (Set $set, $state) => $set('slug', Bangla::slug((string) $state))),
                             Forms\Components\TextInput::make('slug')->required()->unique('tags', 'slug'),
                         ]),
-                    Forms\Components\Select::make('reporters')->relationship('reporters', 'name', fn (Builder $q) => $q->where('type', 'staff'))
+                    Forms\Components\Select::make('reporters')->relationship('reporters', 'name', fn (Builder $query) => $query->where('type', 'staff'))
                         ->multiple()->preload()->searchable()->default(fn () => auth()->user()?->is_reporter ? [auth()->id()] : []),
                     Forms\Components\TextInput::make('location')->label('Dateline / location')->placeholder('ঢাকা'),
                 ]),
@@ -197,15 +197,15 @@ class PostResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('status')->options(Post::STATUSES)->multiple(),
                 Tables\Filters\SelectFilter::make('primary_category_id')->label('Category')->options(fn () => self::categoryOptions())->searchable(),
-                Tables\Filters\SelectFilter::make('author_id')->label('Author')->relationship('author', 'name', fn ($q) => $q->where('type', 'staff')),
+                Tables\Filters\SelectFilter::make('author_id')->label('Author')->relationship('author', 'name', fn ($query) => $query->where('type', 'staff')),
                 Tables\Filters\TernaryFilter::make('is_breaking')->label('Breaking'),
                 Tables\Filters\TernaryFilter::make('is_lead')->label('Lead'),
                 Tables\Filters\Filter::make('published_between')->form([
                     Forms\Components\DatePicker::make('from'),
                     Forms\Components\DatePicker::make('until'),
-                ])->query(fn (Builder $q, array $data) => $q
-                    ->when($data['from'], fn ($q, $d) => $q->whereDate('published_at', '>=', $d))
-                    ->when($data['until'], fn ($q, $d) => $q->whereDate('published_at', '<=', $d))),
+                ])->query(fn (Builder $query, array $data) => $query
+                    ->when($data['from'], fn ($query, $d) => $query->whereDate('published_at', '>=', $d))
+                    ->when($data['until'], fn ($query, $d) => $query->whereDate('published_at', '<=', $d))),
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
@@ -255,7 +255,7 @@ class PostResource extends Resource
         /** @var User $user */
         $user = auth()->user();
         if ($user && ! $user->can('edit_others_post')) {
-            $query->where(fn ($q) => $q->where('author_id', $user->id)
+            $query->where(fn ($query) => $query->where('author_id', $user->id)
                 ->orWhereHas('reporters', fn ($r) => $r->where('users.id', $user->id)));
         }
 

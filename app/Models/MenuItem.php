@@ -50,7 +50,7 @@ class MenuItem extends Model
             'category' => $this->category?->url() ?? '#',
             'page' => $this->page?->url() ?? '#',
             'home' => lroute('home'),
-            default => $this->url ?: '#',
+            default => site_url($this->url) ?: '#',
         };
     }
 }

@@ -1,6 +1,8 @@
-/* Education Insight 24/7 — service worker: offline page + cache-first static assets, network-first pages */
-const VERSION = 'ei-v1';
-const STATIC = ['/offline', '/favicon.svg', '/images/logo.svg', '/images/placeholder.svg'];
+/* Education Insight 24/7 — service worker: offline page, cache-first static assets, network-first pages.
+   Works at the domain root or in a sub-folder (base path is taken from the registration scope). */
+const VERSION = 'ei-v2';
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
+const STATIC = ['/offline', '/images/favicon.png', '/images/logo-header.png', '/images/placeholder.svg'].map((p) => BASE + p);
 
 self.addEventListener('install', (e) => {
     e.waitUntil(caches.open(VERSION).then((c) => c.addAll(STATIC)).then(() => self.skipWaiting()));
@@ -13,11 +15,12 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
     const req = e.request;
     const url = new URL(req.url);
-    if (req.method !== 'GET' || url.origin !== location.origin) return;
-    if (url.pathname.startsWith('/ei-panel') || url.pathname.startsWith('/livewire') || url.pathname.startsWith('/ajax')) return;
+    if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(BASE + '/')) return;
+    const path = url.pathname.slice(BASE.length);
+    // never cache the admin panel, Livewire or AJAX endpoints
+    if (/^\/(ei-panel|livewire|ajax|account|login|logout)/.test(path)) return;
 
-    // Static build assets & images: cache first
-    if (url.pathname.startsWith('/build/') || url.pathname.startsWith('/storage/') || url.pathname.startsWith('/images/')) {
+    if (/^\/(build|storage|images)\//.test(path)) {
         e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
             if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
             return res;
@@ -25,11 +28,10 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // HTML pages: network first, fall back to cache, then offline page
     if (req.headers.get('accept')?.includes('text/html')) {
         e.respondWith(fetch(req).then((res) => {
             if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
             return res;
-        }).catch(() => caches.match(req).then((hit) => hit || caches.match('/offline'))));
+        }).catch(() => caches.match(req).then((hit) => hit || caches.match(BASE + '/offline'))));
     }
 });

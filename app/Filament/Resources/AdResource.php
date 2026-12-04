@@ -47,7 +47,7 @@ class AdResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn ($q) => $q->with(['position', 'media']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['position', 'media']))
             ->columns([
                 Tables\Columns\SpatieMediaLibraryImageColumn::make('image')->collection('image')->label('')->height(40),
                 Tables\Columns\TextColumn::make('title')->searchable()->weight('semibold'),
@@ -62,7 +62,7 @@ class AdResource extends Resource
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('ad_position_id')->label('Position')->relationship('position', 'name'),
-                Tables\Filters\Filter::make('running')->query(fn ($q) => $q->running()),
+                Tables\Filters\Filter::make('running')->query(fn ($query) => $query->running()),
             ])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\ReplicateAction::make(), Tables\Actions\DeleteAction::make()])
             ->bulkActions([Tables\Actions\DeleteBulkAction::make()]);

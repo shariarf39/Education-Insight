@@ -65,7 +65,7 @@ class HomepageSectionResource extends Resource
             ])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\ReplicateAction::make()->excludeAttributes(['order']), Tables\Actions\DeleteAction::make()])
             ->headerActions([
-                Tables\Actions\Action::make('preview')->label('View homepage')->icon('heroicon-o-eye')->url('/', true)->color('gray'),
+                Tables\Actions\Action::make('preview')->label('View homepage')->icon('heroicon-o-eye')->url(fn () => url('/'), true)->color('gray'),
             ]);
     }
 

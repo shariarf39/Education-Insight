@@ -30,8 +30,8 @@
             <div class="mb-4 flex items-center justify-between">
                 <h2 class="section-title text-lg">{{ t('সর্বশেষ', 'Latest') }}</h2>
                 <div class="flex rounded-lg ring-1 ring-ink-200 dark:ring-slate-700" role="group" aria-label="View">
-                    <a href="{{ request()->fullUrlWithQuery(['view' => 'grid']) }}" class="icon-btn rounded-none rounded-l-lg {{ $layout === 'grid' ? 'bg-brand text-white hover:bg-brand' : '' }}" aria-label="Grid" aria-pressed="{{ $layout === 'grid' ? 'true' : 'false' }}"><x-icon name="grid"/></a>
-                    <a href="{{ request()->fullUrlWithQuery(['view' => 'list']) }}" class="icon-btn rounded-none rounded-r-lg {{ $layout === 'list' ? 'bg-brand text-white hover:bg-brand' : '' }}" aria-label="List" aria-pressed="{{ $layout === 'list' ? 'true' : 'false' }}"><x-icon name="list"/></a>
+                    <a href="{{ request()->fullUrlWithQuery(['view' => 'grid']) }}" class="icon-btn rounded-none rounded-l-lg {{ $layout === 'grid' ? 'bg-brand text-white hover:bg-brand' : '' }}" aria-label="Grid" aria-pressed="{{ $layout === 'grid' ? 'true' : 'false' }}"><x-ui-icon name="grid"/></a>
+                    <a href="{{ request()->fullUrlWithQuery(['view' => 'list']) }}" class="icon-btn rounded-none rounded-r-lg {{ $layout === 'list' ? 'bg-brand text-white hover:bg-brand' : '' }}" aria-label="List" aria-pressed="{{ $layout === 'list' ? 'true' : 'false' }}"><x-ui-icon name="list"/></a>
                 </div>
             </div>
 

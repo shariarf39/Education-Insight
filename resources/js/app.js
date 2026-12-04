@@ -2,6 +2,8 @@ import './bootstrap';
 import Alpine from 'alpinejs';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content;
+// Site base URL (works when installed in a sub-folder, e.g. /Client_project/Education_Insight)
+const base = (document.querySelector('meta[name="base-url"]')?.content || '').replace(/\/$/, '');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'bn';
 const bnDigits = (s) => (lang === 'bn' ? String(s).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(s));
 
@@ -111,7 +113,7 @@ Alpine.data('articleTools', (postId, bookmarkUrl, isBookmarked) => ({
         const key = `viewed_${postId}`;
         if (!sessionStorage.getItem(key)) {
             sessionStorage.setItem(key, '1');
-            fetch(`/ajax/view/${postId}`, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf() }, keepalive: true });
+            fetch(`${base}/ajax/view/${postId}`, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf() }, keepalive: true });
         }
     },
     apply() { document.documentElement.style.setProperty('--article-size', `${this.size}px`); localStorage.setItem('articleSize', this.size); },
@@ -136,7 +138,7 @@ Alpine.data('articleTools', (postId, bookmarkUrl, isBookmarked) => ({
         this.speaking = true;
     },
     async toggleBookmark() {
-        if (!bookmarkUrl) { window.location.href = '/login'; return; }
+        if (!bookmarkUrl) { window.location.href = `${base}/login`; return; }
         const res = await fetch(bookmarkUrl, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf(), Accept: 'application/json' } });
         if (res.ok) this.bookmarked = (await res.json()).bookmarked;
     },
@@ -234,7 +236,7 @@ const flushAds = () => {
     const body = new FormData();
     body.append('ids', [...seenAds].join(','));
     body.append('_token', csrf());
-    navigator.sendBeacon('/ajax/ad-impressions', body);
+    navigator.sendBeacon(`${base}/ajax/ad-impressions`, body);
     seenAds.clear();
 };
 const adObserver = new IntersectionObserver((entries) => {
@@ -248,5 +250,5 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- PWA ---------- */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).catch(() => {}));
 }

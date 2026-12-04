@@ -4,7 +4,7 @@
             <x-section-heading :title="tr_field($section, 'title') ?: t('পরীক্ষা ও ফলাফল কর্নার', 'Exam & Result Corner')" :url="lroute('results.index')" class="!border-teal/30"/>
             <div class="grid gap-6 lg:grid-cols-12">
                 <div class="lg:col-span-4">
-                    <h3 class="mb-3 flex items-center gap-2 font-bold text-teal"><x-icon name="graduation"/>{{ t('ফলাফল দেখুন', 'Check results') }}</h3>
+                    <h3 class="mb-3 flex items-center gap-2 font-bold text-teal"><x-ui-icon name="graduation"/>{{ t('ফলাফল দেখুন', 'Check results') }}</h3>
                     <div class="grid grid-cols-2 gap-2">
                         @foreach ($data['links'] as $link)
                             <a href="{{ $link['url'] }}" target="_blank" rel="noopener nofollow" class="flex min-h-[44px] items-center justify-center rounded-lg bg-white px-2 py-2 text-center text-sm font-semibold text-teal ring-1 ring-teal/30 transition hover:bg-teal hover:text-white dark:bg-slate-800">{{ $link['label'] }}</a>

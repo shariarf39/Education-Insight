@@ -33,7 +33,7 @@ class LoginHistoryResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn ($q) => $q->with('user'))
+            ->modifyQueryUsing(fn ($query) => $query->with('user'))
             ->columns([
                 Tables\Columns\TextColumn::make('created_at')->dateTime('d M Y, h:i:s A')->sortable(),
                 Tables\Columns\TextColumn::make('user.name')->searchable(),

@@ -48,7 +48,7 @@ class JobCircularResource extends Resource
     {
         return $table->defaultSort('deadline', 'asc')->columns([
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->limit(60)->weight('semibold')->description(fn (JobCircular $r) => $r->organisation),
-            Tables\Columns\TextColumn::make('job_type')->badge()->formatStateUsing(fn ($s) => JobCircular::TYPES[$s] ?? $s),
+            Tables\Columns\TextColumn::make('job_type')->badge()->formatStateUsing(fn ($state) => JobCircular::TYPES[$state] ?? $state),
             Tables\Columns\TextColumn::make('vacancies'),
             Tables\Columns\TextColumn::make('deadline')->date('d M Y')->sortable()
                 ->color(fn (JobCircular $r) => ($d = $r->daysLeft()) === null ? null : ($d < 0 ? 'gray' : ($d <= 3 ? 'danger' : 'success')))
@@ -56,7 +56,7 @@ class JobCircularResource extends Resource
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->filters([
             Tables\Filters\SelectFilter::make('job_type')->options(JobCircular::TYPES),
-            Tables\Filters\Filter::make('open')->label('Open only')->query(fn ($q) => $q->open())->default(),
+            Tables\Filters\Filter::make('open')->label('Open only')->query(fn ($query) => $query->open())->default(),
         ])->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])
             ->bulkActions([Tables\Actions\DeleteBulkAction::make()]);
     }

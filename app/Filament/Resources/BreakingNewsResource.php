@@ -29,7 +29,7 @@ class BreakingNewsResource extends Resource
             Forms\Components\TextInput::make('title_bn')->label('Text (Bangla)')->required()->maxLength(255)->columnSpanFull(),
             Forms\Components\TextInput::make('title_en')->label('Text (English)')->maxLength(255)->columnSpanFull(),
             Forms\Components\Select::make('post_id')->label('Link to a post')->searchable()
-                ->getSearchResultsUsing(fn (string $s) => Post::published()->where('title_bn', 'like', "%{$s}%")->latest('published_at')->limit(20)->pluck('title_bn', 'id'))
+                ->getSearchResultsUsing(fn (string $search) => Post::published()->where('title_bn', 'like', "%{$search}%")->latest('published_at')->limit(20)->pluck('title_bn', 'id'))
                 ->getOptionLabelUsing(fn ($value) => Post::find($value)?->title_bn),
             Forms\Components\TextInput::make('url')->label('…or a custom URL')->url(),
             Forms\Components\DateTimePicker::make('expires_at')->label('Expires at')->seconds(false)->native(false)->default(now()->addHours(12)),
