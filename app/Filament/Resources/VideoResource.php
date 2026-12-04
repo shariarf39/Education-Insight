@@ -14,6 +14,8 @@ use Filament\Tables\Table;
 
 class VideoResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Video::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-play-circle';

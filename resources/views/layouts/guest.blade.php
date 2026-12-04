@@ -16,7 +16,7 @@
     <script>
         (function () {
             var t = localStorage.getItem('theme');
-            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+            if (t === 'dark') document.documentElement.classList.add('dark'); // light by default; dark only when chosen
         })();
     </script>
     <style>:root{--c-primary:{{ $hex(setting('color_primary')) }};--c-accent:{{ $hex(setting('color_accent')) }};--c-secondary:{{ $hex(setting('color_secondary')) }};--c-gold:{{ $hex(setting('color_gold', '#B8913A')) }};}</style>

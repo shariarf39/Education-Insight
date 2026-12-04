@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Artisan;
  */
 class Settings extends Page implements HasForms
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-cog-6-tooth';
@@ -49,7 +50,7 @@ class Settings extends Page implements HasForms
     {
         return $form->statePath('data')->schema([
             Forms\Components\Tabs::make('Settings')->persistTabInQueryString()->tabs([
-                Forms\Components\Tabs\Tab::make('General')->icon('heroicon-o-building-office')->columns(2)->schema([
+                Forms\Components\Tabs\Tab::make(__('General'))->icon('heroicon-o-building-office')->columns(2)->schema([
                     Forms\Components\TextInput::make('site_name_bn')->label('Site name (Bangla)')->required(),
                     Forms\Components\TextInput::make('site_name_en')->label('Site name (English)')->required(),
                     Forms\Components\TextInput::make('tagline_bn')->label('Tagline (Bangla)'),
@@ -63,9 +64,9 @@ class Settings extends Page implements HasForms
                     Forms\Components\TextInput::make('email')->email(),
                     Forms\Components\TextInput::make('ads_email')->label('Advertising email')->email(),
                     Forms\Components\TextInput::make('hijri_adjust')->label('Hijri date adjustment (days)')->numeric()->minValue(-2)->maxValue(2)
-                        ->helperText('Bangladesh moon sighting is usually 1 day behind Umm al-Qura: use -1.'),
+                        ->helperText(__('Bangladesh moon sighting is usually 1 day behind Umm al-Qura: use -1.')),
                 ]),
-                Forms\Components\Tabs\Tab::make('Branding')->icon('heroicon-o-swatch')->columns(3)->schema([
+                Forms\Components\Tabs\Tab::make(__('Branding'))->icon('heroicon-o-swatch')->columns(3)->schema([
                     Forms\Components\FileUpload::make('logo')->label('Logo (light)')->image()->disk('public')->directory('branding'),
                     Forms\Components\FileUpload::make('logo_dark')->label('Logo (dark mode)')->image()->disk('public')->directory('branding'),
                     Forms\Components\FileUpload::make('favicon')->image()->disk('public')->directory('branding'),
@@ -73,7 +74,7 @@ class Settings extends Page implements HasForms
                     Forms\Components\ColorPicker::make('color_accent')->label('Accent (breaking / live)'),
                     Forms\Components\ColorPicker::make('color_secondary')->label('Secondary (education highlight)'),
                 ]),
-                Forms\Components\Tabs\Tab::make('Social & apps')->icon('heroicon-o-share')->columns(2)->schema([
+                Forms\Components\Tabs\Tab::make(__('Social & apps'))->icon('heroicon-o-share')->columns(2)->schema([
                     Forms\Components\TextInput::make('social_facebook')->url(),
                     Forms\Components\TextInput::make('social_youtube')->url(),
                     Forms\Components\TextInput::make('social_twitter')->label('X / Twitter')->url(),
@@ -83,7 +84,7 @@ class Settings extends Page implements HasForms
                     Forms\Components\TextInput::make('app_android')->label('Google Play URL')->url(),
                     Forms\Components\TextInput::make('app_ios')->label('App Store URL')->url(),
                 ]),
-                Forms\Components\Tabs\Tab::make('Content')->icon('heroicon-o-newspaper')->columns(2)->schema([
+                Forms\Components\Tabs\Tab::make(__('Content'))->icon('heroicon-o-newspaper')->columns(2)->schema([
                     Forms\Components\Select::make('pagination_style')->options(['numbered' => 'Numbered pagination', 'infinite' => 'Infinite scroll']),
                     Forms\Components\TextInput::make('posts_per_page')->numeric()->minValue(6)->maxValue(48),
                     Forms\Components\TextInput::make('in_article_ad_after')->label('In-article ad after paragraph #')->numeric()->minValue(1),
@@ -94,12 +95,12 @@ class Settings extends Page implements HasForms
                         ->columns(2)->reorderable()->collapsible(),
                     Forms\Components\RichEditor::make('advertise_rate_card')->label('Advertise page: rate card')->columnSpanFull(),
                 ]),
-                Forms\Components\Tabs\Tab::make('Comments')->icon('heroicon-o-chat-bubble-left-right')->schema([
+                Forms\Components\Tabs\Tab::make(__('Comments'))->icon('heroicon-o-chat-bubble-left-right')->schema([
                     Forms\Components\Radio::make('comments_mode')->options(['native' => 'Native comments with moderation', 'facebook' => 'Facebook comments', 'off' => 'Disabled']),
                     Forms\Components\Toggle::make('comments_auto_approve')->label('Auto-approve new comments'),
                     Forms\Components\Textarea::make('comment_blocked_words')->label('Blocked words (comma separated, matching comments go to spam)')->rows(3),
                 ]),
-                Forms\Components\Tabs\Tab::make('Integrations')->icon('heroicon-o-puzzle-piece')->columns(2)->schema([
+                Forms\Components\Tabs\Tab::make(__('Integrations'))->icon('heroicon-o-puzzle-piece')->columns(2)->schema([
                     Forms\Components\TextInput::make('google_analytics_id')->label('Google Analytics 4 ID')->placeholder('G-XXXXXXX'),
                     Forms\Components\TextInput::make('gtm_id')->label('Google Tag Manager ID')->placeholder('GTM-XXXXXX'),
                     Forms\Components\TextInput::make('adsense_publisher_id')->label('AdSense publisher ID')->placeholder('ca-pub-XXXXXXXX'),
@@ -107,7 +108,7 @@ class Settings extends Page implements HasForms
                     Forms\Components\Placeholder::make('env_note')->hiddenLabel()->columnSpanFull()
                         ->content('Secrets (OneSignal, Turnstile, Google login, mail) are configured in the .env file, never in the database.'),
                 ]),
-                Forms\Components\Tabs\Tab::make('Maintenance')->icon('heroicon-o-wrench-screwdriver')->schema([
+                Forms\Components\Tabs\Tab::make(__('Maintenance'))->icon('heroicon-o-wrench-screwdriver')->schema([
                     Forms\Components\Toggle::make('maintenance_mode')->label('Maintenance mode (public site shows a maintenance page; staff can still browse)'),
                     Forms\Components\Placeholder::make('tz')->label('Timezone')->content(config('app.timezone')),
                 ]),
@@ -125,7 +126,7 @@ class Settings extends Page implements HasForms
         }
         app(SettingService::class)->set($data);
         ContentCache::bump();
-        Notification::make()->success()->title('Settings saved')->send();
+        Notification::make()->success()->title(__('Settings saved'))->send();
     }
 
     protected function getHeaderActions(): array
@@ -139,7 +140,7 @@ class Settings extends Page implements HasForms
                     app(SettingService::class)->flush();
                     Artisan::call('cache:clear');
                     Artisan::call('view:clear');
-                    Notification::make()->success()->title('All caches cleared')->send();
+                    Notification::make()->success()->title(__('All caches cleared'))->send();
                 }),
         ];
     }

@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class JobCircularResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     use EducationFields;
 
     protected static ?string $model = JobCircular::class;
@@ -35,7 +37,7 @@ class JobCircularResource extends Resource
             Forms\Components\Select::make('job_type')->options(JobCircular::TYPES)->required()->default('govt'),
             Forms\Components\TextInput::make('vacancies')->numeric()->minValue(1),
             Forms\Components\DatePicker::make('application_start')->native(false),
-            Forms\Components\DatePicker::make('deadline')->native(false)->helperText('Shown as a countdown badge on the site.'),
+            Forms\Components\DatePicker::make('deadline')->native(false)->helperText(__('Shown as a countdown badge on the site.')),
             Forms\Components\TextInput::make('official_link')->url(),
             Forms\Components\TextInput::make('apply_link')->url(),
             Forms\Components\Toggle::make('is_active')->default(true)->inline(false),

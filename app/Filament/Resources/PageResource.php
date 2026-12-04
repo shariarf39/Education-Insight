@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class PageResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Page::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
@@ -39,9 +41,9 @@ class PageResource extends Resource
                 Forms\Components\TextInput::make('order')->numeric()->default(0),
             ]),
             Forms\Components\Tabs::make()->tabs([
-                Forms\Components\Tabs\Tab::make('বাংলা')->schema([TinyEditor::make('body_bn')->hiddenLabel()->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')->minHeight(400)]),
-                Forms\Components\Tabs\Tab::make('English')->schema([TinyEditor::make('body_en')->hiddenLabel()->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')->minHeight(400)]),
-                Forms\Components\Tabs\Tab::make('SEO')->schema([
+                Forms\Components\Tabs\Tab::make(__('বাংলা'))->schema([TinyEditor::make('body_bn')->hiddenLabel()->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')->minHeight(400)]),
+                Forms\Components\Tabs\Tab::make(__('English'))->schema([TinyEditor::make('body_en')->hiddenLabel()->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')->minHeight(400)]),
+                Forms\Components\Tabs\Tab::make(__('SEO'))->schema([
                     Forms\Components\TextInput::make('seo_title')->maxLength(70),
                     Forms\Components\Textarea::make('seo_description')->maxLength(160),
                 ]),

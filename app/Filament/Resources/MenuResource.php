@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class MenuResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Menu::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-bars-3';

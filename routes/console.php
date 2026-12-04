@@ -29,3 +29,7 @@ Schedule::command('backup:clean')->daily()->at('01:00');
 Schedule::command('backup:run')->daily()->at('01:30');
 Schedule::command('activitylog:clean')->weekly();
 Schedule::command('queue:prune-failed --hours=168')->daily();
+
+// Heartbeat shown on the admin dashboard ("Scheduler: Running").
+Schedule::call(fn () => \Illuminate\Support\Facades\Cache::forever('scheduler_heartbeat', now()->toIso8601String()))
+    ->everyMinute()->name('scheduler-heartbeat');

@@ -15,6 +15,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SubscriberResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Subscriber::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-envelope';
@@ -64,7 +66,7 @@ class SubscriberResource extends Resource
                     ])
                     ->action(function (array $data) {
                         SendNewsletterDigest::dispatch($data['subject'], (int) $data['days'], (int) $data['limit']);
-                        Notification::make()->success()->title('Digest queued')->body('Emails are sent by the queue worker.')->send();
+                        Notification::make()->success()->title(__('Digest queued'))->body(__('Emails are sent by the queue worker.'))->send();
                     }),
             ])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])

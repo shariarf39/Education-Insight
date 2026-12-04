@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class AdPositionResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = AdPosition::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-view-columns';
@@ -27,7 +29,7 @@ class AdPositionResource extends Resource
         return $form->schema([
             Forms\Components\TextInput::make('name')->required(),
             Forms\Components\TextInput::make('key')->required()->unique(ignoreRecord: true)->alphaDash()
-                ->helperText('Used in templates: <x-ad position="key"/>'),
+                ->helperText(__('Used in templates: <x-ad position="key"/>')),
             Forms\Components\TextInput::make('size')->placeholder('728x90'),
             Forms\Components\TextInput::make('description'),
             Forms\Components\Toggle::make('is_active')->default(true),

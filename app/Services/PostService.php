@@ -90,16 +90,48 @@ class PostService
     public function submitForReview(Post $post): void
     {
         $post->update(['status' => Post::STATUS_PENDING]);
+
+        $editors = User::where('type', 'staff')->where('is_active', true)->where('id', '!=', auth()->id())->get()
+            ->filter(fn (User $u) => $u->can('approve_post'));
+        $this->notify($editors, $post, 'New post waiting for review', 'heroicon-o-inbox-arrow-down', 'warning', auth()->user()?->name);
     }
 
     public function approve(Post $post, User $editor, ?string $notes = null): void
     {
         $post->update(['status' => Post::STATUS_APPROVED, 'approved_by' => $editor->id, 'editor_notes' => $notes ?? $post->editor_notes]);
+        $this->notifyAuthor($post, $editor, 'Your post was approved', 'heroicon-o-check-badge', 'success', $notes);
     }
 
     public function reject(Post $post, User $editor, string $notes): void
     {
         $post->update(['status' => Post::STATUS_DRAFT, 'editor_notes' => $notes]);
+        $this->notifyAuthor($post, $editor, 'Your post was sent back', 'heroicon-o-arrow-uturn-left', 'danger', $notes);
+    }
+
+    /** Database notifications (bell icon in the admin panel). */
+    protected function notify(iterable $users, Post $post, string $title, string $icon, string $color, ?string $body = null): void
+    {
+        $users = collect($users)->filter();
+        if ($users->isEmpty()) {
+            return;
+        }
+        rescue(fn () => \Filament\Notifications\Notification::make()
+            ->title(__($title))
+            ->body(\Illuminate\Support\Str::limit($post->title_bn, 90).($body ? ' — '.$body : ''))
+            ->icon($icon)->iconColor($color)
+            ->actions([
+                \Filament\Notifications\Actions\Action::make('open')->label(__('Open post'))->button()->markAsRead()
+                    ->url(\App\Filament\Resources\PostResource::getUrl('edit', ['record' => $post], panel: 'admin')),
+            ])
+            ->sendToDatabase($users), report: false);
+    }
+
+    protected function notifyAuthor(Post $post, User $editor, string $title, string $icon, string $color, ?string $notes = null): void
+    {
+        $author = $post->author;
+        if ($author && $author->id !== $editor->id) {
+            $this->notify([$author], $post, $title, $icon, $color, $notes);
+        }
     }
 
     public function publish(Post $post, User $editor, ?Carbon $at = null): void
@@ -110,6 +142,9 @@ class PostService
             'published_at' => $at ?? ($post->published_at && $post->published_at->isPast() && $post->status === Post::STATUS_PUBLISHED ? $post->published_at : now()),
             'approved_by' => $post->approved_by ?? $editor->id,
         ]);
+        if (! $scheduled) {
+            $this->notifyAuthor($post, $editor, 'Your post was published', 'heroicon-o-rocket-launch', 'success');
+        }
     }
 
     public function archive(Post $post): void

@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class BlockedIpResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = BlockedIp::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-shield-exclamation';

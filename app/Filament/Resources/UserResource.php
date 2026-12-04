@@ -16,6 +16,8 @@ use Illuminate\Validation\Rules\Password;
 
 class UserResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = User::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
@@ -31,7 +33,7 @@ class UserResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Section::make('Account')->columns(2)->schema([
+            Forms\Components\Section::make(__('Account'))->columns(2)->schema([
                 Forms\Components\TextInput::make('name')->label('Name (Bangla)')->required(),
                 Forms\Components\TextInput::make('name_en')->label('Name (English)'),
                 Forms\Components\TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
@@ -47,12 +49,12 @@ class UserResource extends Resource
                     ->visible(fn () => auth()->user()->can('update_role')),
                 Forms\Components\Toggle::make('is_active')->default(true)->inline(false),
             ]),
-            Forms\Components\Section::make('Reporter profile')->columns(2)->schema([
+            Forms\Components\Section::make(__('Reporter profile'))->columns(2)->schema([
                 Forms\Components\Toggle::make('is_reporter')->label('Show as reporter / writer (byline, profile page)')->columnSpanFull(),
                 SpatieMediaLibraryFileUpload::make('avatar')->collection('avatar')->image()->avatar()->imageEditor()->circleCropper(),
                 Forms\Components\Group::make([
                     Forms\Components\TextInput::make('designation')->placeholder('নিজস্ব প্রতিবেদক'),
-                    Forms\Components\TextInput::make('slug')->helperText('Profile URL: /reporter/{slug}'),
+                    Forms\Components\TextInput::make('slug')->helperText(__('Profile URL: /reporter/{slug}')),
                 ]),
                 Forms\Components\Textarea::make('bio')->rows(3)->columnSpanFull(),
                 Forms\Components\KeyValue::make('social_links')->keyLabel('Network (facebook, twitter, linkedin)')->valueLabel('URL')->columnSpanFull(),
@@ -86,7 +88,7 @@ class UserResource extends Resource
                     ->visible(fn (User $r) => $r->hasTwoFactorEnabled() && auth()->user()->hasRole('Super Admin'))
                     ->action(function (User $r) {
                         $r->forceFill(['two_factor_secret' => null, 'two_factor_confirmed_at' => null])->save();
-                        Notification::make()->success()->title('2FA reset')->send();
+                        Notification::make()->success()->title(__('2FA reset'))->send();
                     }),
                 Tables\Actions\DeleteAction::make()->hidden(fn (User $r) => $r->id === auth()->id()),
             ]);

@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class CalendarEventResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = CalendarEvent::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';

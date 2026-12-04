@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class ContactMessageResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = ContactMessage::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-inbox';

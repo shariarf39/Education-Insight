@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CategoryResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Category::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-folder';
@@ -36,17 +38,17 @@ class CategoryResource extends Resource
                 Forms\Components\TextInput::make('slug')->required()->unique(ignoreRecord: true)->maxLength(120)
                     ->rule('regex:/^[\p{L}\p{N}\p{M}-]+$/u')
                     ->notIn(['en', 'search', 'archive', 'tag', 'reporter', 'videos', 'photos', 'epaper', 'polls', 'notices', 'results', 'jobs', 'routines', 'education-calendar', 'p', 'feed', 'offline', 'account', 'login', 'register', 'profile', 'auth', 'ajax', 'go', 'share-card', config('portal.admin_path')])
-                    ->helperText('Used in URLs, e.g. /exam-results. Reserved words (jobs, results, notices…) are not allowed.'),
+                    ->helperText(__('Used in URLs, e.g. /exam-results. Reserved words (jobs, results, notices…) are not allowed.')),
                 Forms\Components\Select::make('parent_id')->label('Parent category')->relationship('parent', 'name_bn', fn (Builder $query, ?Category $record) => $query->when($record, fn ($query) => $query->whereKeyNot($record->id)))
                     ->searchable()->preload()->placeholder('— Top level —'),
                 Forms\Components\Textarea::make('description_bn')->label('Description (Bangla)')->rows(2),
                 Forms\Components\Textarea::make('description_en')->label('Description (English)')->rows(2),
                 Forms\Components\ColorPicker::make('color'),
                 Forms\Components\TextInput::make('icon')->placeholder('heroicon or emoji'),
-                SpatieMediaLibraryFileUpload::make('thumbnail')->collection('thumbnail')->image()->imageEditor()->helperText('Shown in the mega-menu.'),
+                SpatieMediaLibraryFileUpload::make('thumbnail')->collection('thumbnail')->image()->imageEditor()->helperText(__('Shown in the mega-menu.')),
                 Forms\Components\TextInput::make('order')->numeric()->default(0),
             ]),
-            Forms\Components\Section::make('Visibility & SEO')->columns(3)->schema([
+            Forms\Components\Section::make(__('Visibility & SEO'))->columns(3)->schema([
                 Forms\Components\Toggle::make('is_active')->default(true),
                 Forms\Components\Toggle::make('show_in_menu')->default(true),
                 Forms\Components\Toggle::make('show_on_homepage')->default(true),

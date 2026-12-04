@@ -2,29 +2,31 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\TwoFactor;
 use App\Http\Middleware\EnsureTwoFactorVerified;
+use App\Http\Middleware\SetAdminLocale;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\MenuItem;
 use Filament\Navigation\NavigationGroup;
-use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\MaxWidth;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /**
- * Admin panel (Filament v3). Chosen over a hand-built Blade admin because it
- * delivers 25 CRUD modules, drag-and-drop ordering, tables with bulk actions,
- * charts and policy-based authorisation with far less code to maintain.
+ * Admin panel (Filament v3), branded for Education Insight 24/7:
+ * navy sidebar with gold accents, English / বাংলা switch, quick actions,
+ * newsroom dashboard and a branded login page.
  */
 class AdminPanelProvider extends PanelProvider
 {
@@ -49,34 +51,49 @@ class AdminPanelProvider extends PanelProvider
                 'danger' => Color::hex('#D7263D'),
                 'success' => Color::hex('#1B7A3A'),
                 'warning' => Color::hex('#B8913A'),
+                'info' => Color::hex('#1C78C8'),
                 'gray' => Color::Slate,
             ])
             ->font('Hind Siliguri')
             ->darkMode(true)
+            ->defaultThemeMode(\Filament\Enums\ThemeMode::Light)
             ->sidebarCollapsibleOnDesktop()
-            ->maxContentWidth('full')
+            ->sidebarWidth('17rem')
+            ->collapsedSidebarWidth('4.75rem')
+            ->maxContentWidth(MaxWidth::Full)
+            ->unsavedChangesAlerts()
             ->databaseNotifications()
+            ->databaseNotificationsPolling('30s')
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
+            ->globalSearchFieldKeyBindingSuffix()
             ->navigationGroups([
-                NavigationGroup::make('News')->icon('heroicon-o-newspaper'),
-                NavigationGroup::make('Homepage & Menus')->icon('heroicon-o-home'),
-                NavigationGroup::make('Education')->icon('heroicon-o-academic-cap'),
-                NavigationGroup::make('Media')->icon('heroicon-o-photo'),
-                NavigationGroup::make('Engagement')->icon('heroicon-o-chat-bubble-left-right'),
-                NavigationGroup::make('Monetisation')->icon('heroicon-o-currency-dollar'),
-                NavigationGroup::make('SEO')->icon('heroicon-o-magnifying-glass'),
-                NavigationGroup::make('Users')->icon('heroicon-o-users'),
-                NavigationGroup::make('System')->icon('heroicon-o-cog-6-tooth')->collapsed(),
+                NavigationGroup::make(fn () => __('News')),
+                NavigationGroup::make(fn () => __('Homepage & Menus')),
+                NavigationGroup::make(fn () => __('Education')),
+                NavigationGroup::make(fn () => __('Media')),
+                NavigationGroup::make(fn () => __('Engagement')),
+                NavigationGroup::make(fn () => __('Monetisation'))->collapsed(),
+                NavigationGroup::make(fn () => __('SEO'))->collapsed(),
+                NavigationGroup::make(fn () => __('Users'))->collapsed(),
+                NavigationGroup::make(fn () => __('System'))->collapsed(),
             ])
-            ->navigationItems([
-                NavigationItem::make('View website')
-                    ->url(fn () => url('/'), shouldOpenInNewTab: true)
-                    ->icon('heroicon-o-arrow-top-right-on-square')
-                    ->sort(100),
+            ->userMenuItems([
+                MenuItem::make()->label(fn () => __('View website'))->icon('heroicon-o-globe-alt')
+                    ->url(fn () => url('/'), shouldOpenInNewTab: true),
+                MenuItem::make()->label(fn () => __('My 2FA security'))->icon('heroicon-o-lock-closed')
+                    ->url(fn () => TwoFactor::getUrl()),
+                MenuItem::make()->label(fn () => app()->getLocale() === 'bn' ? 'English' : 'বাংলা')->icon('heroicon-o-language')
+                    ->url(fn () => route('admin.locale', app()->getLocale() === 'bn' ? 'en' : 'bn')),
             ])
-            ->renderHook(PanelsRenderHook::TOPBAR_START, fn () => Blade::render(
-                '<a href="{{ \App\Filament\Resources\PostResource::getUrl(\'create\') }}" class="hidden md:inline-flex items-center gap-1 rounded-lg bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary-500">+ Write news</a>'
-            ))
+            // Theme stylesheet (plain CSS, no build step needed)
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn () => '<link rel="stylesheet" href="'.asset('css/admin-theme.css').'?v='.@filemtime(public_path('css/admin-theme.css')).'">')
+            // Topbar: quick actions + language switch
+            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE, fn () => view('filament.hooks.topbar-actions'))
+            // Sidebar footer: help + version
+            ->renderHook(PanelsRenderHook::SIDEBAR_NAV_END, fn () => view('filament.hooks.sidebar-footer'))
+            // Branded login page
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn () => '<p class="ei-login-note">'.e(__('For reporters, editors and administrators only.')).'</p>')
+            ->renderHook(PanelsRenderHook::SIMPLE_PAGE_END, fn () => view('filament.hooks.login-footer'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
@@ -84,6 +101,7 @@ class AdminPanelProvider extends PanelProvider
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
+                SetAdminLocale::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 VerifyCsrfToken::class,

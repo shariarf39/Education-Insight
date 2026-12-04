@@ -15,6 +15,8 @@ use Filament\Tables\Table;
 
 class HomepageSectionResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = HomepageSection::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-squares-2x2';
@@ -29,12 +31,12 @@ class HomepageSectionResource extends Resource
     {
         return $form->schema([
             Forms\Components\Select::make('type')->options(HomepageSection::TYPES)->required()->live()->native(false),
-            Forms\Components\TextInput::make('title_bn')->label('Title (Bangla)')->helperText('Leave blank to use the default/category name.'),
+            Forms\Components\TextInput::make('title_bn')->label('Title (Bangla)')->helperText(__('Leave blank to use the default/category name.')),
             Forms\Components\TextInput::make('title_en')->label('Title (English)'),
             Forms\Components\Select::make('category_id')->label('Category')->options(fn () => PostResource::categoryOptions())->searchable()
                 ->required(fn (Get $get) => $get('type') === 'category')
                 ->visible(fn (Get $get) => in_array($get('type'), ['category', 'results', 'jobs'], true))
-                ->helperText('For Results/Jobs this adds related news next to the structured list.'),
+                ->helperText(__('For Results/Jobs this adds related news next to the structured list.')),
             Forms\Components\Select::make('layout')->options(HomepageSection::LAYOUTS)->default('grid')
                 ->visible(fn (Get $get) => $get('type') === 'category'),
             Forms\Components\TextInput::make('limit')->label('Number of items')->numeric()->minValue(1)->maxValue(30)->default(6)
@@ -53,7 +55,7 @@ class HomepageSectionResource extends Resource
         return $table
             ->reorderable('order')
             ->defaultSort('order')
-            ->description('Drag rows to reorder the homepage. Changes are live immediately (caches are refreshed automatically).')
+            ->description(__('Drag rows to reorder the homepage. Changes are live immediately (caches are refreshed automatically).'))
             ->columns([
                 Tables\Columns\TextColumn::make('order')->label('#'),
                 Tables\Columns\TextColumn::make('type')->formatStateUsing(fn ($state) => HomepageSection::TYPES[$state] ?? $state)->badge(),

@@ -16,6 +16,8 @@ use Spatie\Permission\Models\Role;
 /** Roles with an editable permission matrix. */
 class RoleResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Role::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-shield-check';
@@ -45,7 +47,7 @@ class RoleResource extends Resource
         return $form->schema([
             Forms\Components\TextInput::make('name')->required()->unique(ignoreRecord: true)
                 ->disabled(fn (?Role $record) => $record?->name === 'Super Admin'),
-            Forms\Components\Section::make('Permission matrix')->description('Super Admin always has every permission.')
+            Forms\Components\Section::make(__('Permission matrix'))->description(__('Super Admin always has every permission.'))
                 ->schema($sections)->columns(3),
         ]);
     }

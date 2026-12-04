@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class RoutineResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     use EducationFields;
 
     protected static ?string $model = Routine::class;

@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\DB;
 
 class TagResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Tag::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-hashtag';
@@ -63,7 +65,7 @@ class TagResource extends Resource
                                 $tag->delete();
                             }
                         });
-                        Notification::make()->success()->title('Tags merged')->send();
+                        Notification::make()->success()->title(__('Tags merged'))->send();
                     })->deselectRecordsAfterCompletion(),
                 Tables\Actions\DeleteBulkAction::make(),
             ]);

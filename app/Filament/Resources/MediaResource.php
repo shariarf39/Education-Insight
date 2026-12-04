@@ -20,6 +20,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  */
 class MediaResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Media::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-photo';

@@ -12,6 +12,8 @@ use Filament\Tables\Table;
 
 class RedirectResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Redirect::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-arrow-uturn-right';

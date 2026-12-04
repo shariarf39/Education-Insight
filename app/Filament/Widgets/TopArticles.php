@@ -10,7 +10,10 @@ use Illuminate\Support\Facades\DB;
 
 class TopArticles extends BaseWidget
 {
-    protected static ?string $heading = 'Top articles (last 7 days)';
+    public function getTableHeading(): ?string
+    {
+        return __('Top articles (last 7 days)');
+    }
 
     protected static ?int $sort = 4;
 

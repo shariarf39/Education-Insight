@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Collection;
 
 class CommentResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Comment::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-ellipsis';

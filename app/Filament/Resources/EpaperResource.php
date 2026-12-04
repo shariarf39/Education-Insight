@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class EpaperResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Epaper::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-book-open';

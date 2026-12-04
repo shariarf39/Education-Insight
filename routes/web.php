@@ -52,6 +52,14 @@ Route::post('newsletter', [NewsletterController::class, 'subscribe'])->middlewar
 Route::get('newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 Route::post('contact', [PageController::class, 'contact'])->middleware('throttle:forms')->name('contact.submit');
 
+// Admin panel language switch (English / বাংলা)
+Route::get(config('portal.admin_path').'/language/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, \App\Http\Middleware\SetAdminLocale::LOCALES, true), 404);
+    session(['admin_locale' => $locale]);
+
+    return redirect()->back(fallback: url(config('portal.admin_path')));
+})->name('admin.locale');
+
 // Reader accounts
 Route::get('auth/google', [SocialAuthController::class, 'redirect'])->name('auth.google');
 Route::get('auth/google/callback', [SocialAuthController::class, 'callback']);

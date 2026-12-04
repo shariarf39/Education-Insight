@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Database + media backups (spatie/laravel-backup), downloadable from the admin. */
 class Backups extends Page
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
     protected static ?string $navigationIcon = 'heroicon-o-circle-stack';
 
     protected static ?string $navigationGroup = 'System';
@@ -51,7 +52,7 @@ class Backups extends Page
     {
         abort_unless(static::canAccess() && str_starts_with($path, config('backup.backup.name').'/') && ! str_contains($path, '..'), 403);
         $this->disk()->delete($path);
-        Notification::make()->success()->title('Backup deleted')->send();
+        Notification::make()->success()->title(__('Backup deleted'))->send();
     }
 
     protected function getHeaderActions(): array
@@ -60,7 +61,7 @@ class Backups extends Page
             Action::make('runDb')->label('Back up database now')->icon('heroicon-o-circle-stack')->requiresConfirmation()
                 ->action(fn () => $this->run(['--only-db' => true])),
             Action::make('runFull')->label('Full backup (DB + media)')->icon('heroicon-o-archive-box-arrow-down')->color('gray')->requiresConfirmation()
-                ->modalDescription('May take several minutes for large media libraries. For big sites, rely on the nightly scheduled backup.')
+                ->modalDescription(__('May take several minutes for large media libraries. For big sites, rely on the nightly scheduled backup.'))
                 ->action(fn () => $this->run([])),
         ];
     }
@@ -70,7 +71,7 @@ class Backups extends Page
         @set_time_limit(600);
         $code = Artisan::call('backup:run', $options + ['--disable-notifications' => true]);
         $code === 0
-            ? Notification::make()->success()->title('Backup completed')->send()
-            : Notification::make()->danger()->title('Backup failed')->body(str(Artisan::output())->limit(500))->persistent()->send();
+            ? Notification::make()->success()->title(__('Backup completed'))->send()
+            : Notification::make()->danger()->title(__('Backup failed'))->body(str(Artisan::output())->limit(500))->persistent()->send();
     }
 }

@@ -10,6 +10,8 @@ use Filament\Tables\Table;
 
 class LoginHistoryResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = LoginHistory::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-finger-print';

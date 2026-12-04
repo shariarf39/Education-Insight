@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class ResultResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     use EducationFields;
 
     protected static ?string $model = Result::class;

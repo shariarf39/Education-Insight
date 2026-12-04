@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class PushNotificationResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = PushNotification::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-bell-alert';

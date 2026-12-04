@@ -38,14 +38,14 @@ class RevisionsRelationManager extends RelationManager
             ->actions([
                 Tables\Actions\Action::make('compare')->icon('heroicon-o-arrows-right-left')->modalWidth('5xl')
                     ->modalSubmitAction(false)->modalCancelActionLabel('Close')
-                    ->modalHeading('Compare with current version')
+                    ->modalHeading(__('Compare with current version'))
                     ->modalContent(fn (PostRevision $record) => new HtmlString($this->diffHtml($record, $this->getOwnerRecord()))),
                 Tables\Actions\Action::make('restore')->icon('heroicon-o-arrow-uturn-left')->color('warning')->requiresConfirmation()
-                    ->modalDescription('The current version will be saved as a revision first.')
+                    ->modalDescription(__('The current version will be saved as a revision first.'))
                     ->visible(fn () => auth()->user()->can('update', $this->getOwnerRecord()))
                     ->action(function (PostRevision $record) {
                         app(PostService::class)->restore($this->getOwnerRecord(), $record);
-                        Notification::make()->success()->title('Revision restored')->send();
+                        Notification::make()->success()->title(__('Revision restored'))->send();
                         $this->redirect(request()->header('Referer'));
                     }),
             ]);

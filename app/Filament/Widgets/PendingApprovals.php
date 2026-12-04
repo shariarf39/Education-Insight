@@ -10,7 +10,10 @@ use Filament\Widgets\TableWidget as BaseWidget;
 
 class PendingApprovals extends BaseWidget
 {
-    protected static ?string $heading = 'Waiting for review';
+    public function getTableHeading(): ?string
+    {
+        return __('Waiting for review');
+    }
 
     protected static ?int $sort = 5;
 
@@ -26,7 +29,7 @@ class PendingApprovals extends BaseWidget
         return $table
             ->query(Post::query()->where('status', Post::STATUS_PENDING)->with('author')->latest('updated_at'))
             ->paginated([5])
-            ->emptyStateHeading('Nothing waiting 🎉')
+            ->emptyStateHeading(__('Nothing waiting 🎉'))
             ->columns([
                 Tables\Columns\TextColumn::make('title_bn')->label('Headline')->limit(45)->weight('semibold')
                     ->url(fn (Post $r) => PostResource::getUrl('edit', ['record' => $r])),

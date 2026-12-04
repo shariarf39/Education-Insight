@@ -25,6 +25,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class PostResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Post::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-newspaper';
@@ -53,14 +55,14 @@ class PostResource extends Resource
     public static function allowedStatuses(): array
     {
         $user = auth()->user();
-        $statuses = [Post::STATUS_DRAFT => 'Draft', Post::STATUS_PENDING => 'Pending Review'];
+        $statuses = [Post::STATUS_DRAFT => __('Draft'), Post::STATUS_PENDING => __('Pending Review')];
         if ($user?->can('approve_post')) {
-            $statuses[Post::STATUS_APPROVED] = 'Approved';
+            $statuses[Post::STATUS_APPROVED] = __('Approved');
         }
         if ($user?->can('publish_post')) {
-            $statuses[Post::STATUS_SCHEDULED] = 'Scheduled';
-            $statuses[Post::STATUS_PUBLISHED] = 'Published';
-            $statuses[Post::STATUS_ARCHIVED] = 'Archived';
+            $statuses[Post::STATUS_SCHEDULED] = __('Scheduled');
+            $statuses[Post::STATUS_PUBLISHED] = __('Published');
+            $statuses[Post::STATUS_ARCHIVED] = __('Archived');
         }
 
         return $statuses;
@@ -71,7 +73,7 @@ class PostResource extends Resource
         return $form->schema([
             Forms\Components\Group::make([
                 Forms\Components\Tabs::make('Post')->persistTabInQueryString()->tabs([
-                    Forms\Components\Tabs\Tab::make('বাংলা')->icon('heroicon-o-language')->schema([
+                    Forms\Components\Tabs\Tab::make(__('বাংলা'))->icon('heroicon-o-language')->schema([
                         Forms\Components\TextInput::make('shoulder_bn')->label('Shoulder / sub-headline (কাঁধ শিরোনাম)')->maxLength(255),
                         Forms\Components\TextInput::make('title_bn')->label('Headline (শিরোনাম)')->required()->maxLength(255)
                             ->live(onBlur: true)
@@ -82,16 +84,16 @@ class PostResource extends Resource
                             }),
                         Forms\Components\Grid::make(3)->schema([
                             Forms\Components\TextInput::make('slug')->label('URL slug')->required()->maxLength(160)->columnSpan(2)
-                                ->helperText('Bangla slugs are allowed. Changing the slug of a published post creates a 301 redirect automatically.'),
+                                ->helperText(__('Bangla slugs are allowed. Changing the slug of a published post creates a 301 redirect automatically.')),
                             Forms\Components\Toggle::make('transliterate')->label('English (transliterated) slug')->dehydrated(false)->live()
                                 ->afterStateUpdated(fn (Set $set, Get $get, $state) => $set('slug', Bangla::slug((string) $get('title_bn'), (bool) $state)))
                                 ->inline(false),
                         ]),
-                        Forms\Components\Textarea::make('excerpt_bn')->label('Summary / excerpt')->rows(2)->maxLength(500),
+                        Forms\Components\Textarea::make('excerpt_bn')->label('Summary / excerpt')->rows(2)->maxLength(500)->live(onBlur: true),
                         TinyEditor::make('body_bn')->label('Body')->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')
                             ->minHeight(480)->required()->columnSpanFull(),
                     ]),
-                    Forms\Components\Tabs\Tab::make('English')->icon('heroicon-o-globe-alt')->schema([
+                    Forms\Components\Tabs\Tab::make(__('English'))->icon('heroicon-o-globe-alt')->schema([
                         Forms\Components\Placeholder::make('en_help')->hiddenLabel()
                             ->content('Optional. When an English title and body are provided, the story is also published at /en/... with hreflang links.'),
                         Forms\Components\TextInput::make('shoulder_en')->label('Shoulder')->maxLength(255),
@@ -101,11 +103,11 @@ class PostResource extends Resource
                         Forms\Components\Textarea::make('excerpt_en')->rows(2)->maxLength(500),
                         TinyEditor::make('body_en')->label('Body')->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')->minHeight(360),
                     ]),
-                    Forms\Components\Tabs\Tab::make('Media')->icon('heroicon-o-photo')->schema([
+                    Forms\Components\Tabs\Tab::make(__('Media'))->icon('heroicon-o-photo')->schema([
                         SpatieMediaLibraryFileUpload::make('featured')->label('Featured image')->collection('featured')
                             ->image()->imageEditor()->imageEditorAspectRatios(['16:9', '4:3', '1:1', null])->maxSize(8192)
                             ->customProperties(fn (Get $get) => ['alt' => $get('featured_alt')])
-                            ->helperText('Converted automatically to WebP in 400/800/1280px sizes.'),
+                            ->helperText(__('Converted automatically to WebP in 400/800/1280px sizes.')),
                         Forms\Components\TextInput::make('featured_alt')->label('Image alt text')->dehydrated(false)
                             ->requiredWith('featured')->maxLength(250)
                             ->afterStateHydrated(fn ($component, ?Post $record) => $component->state($record?->getFirstMedia('featured')?->getCustomProperty('alt'))),
@@ -114,15 +116,23 @@ class PostResource extends Resource
                             Forms\Components\TextInput::make('image_credit')->label('Photo credit')->maxLength(255),
                         ]),
                         Forms\Components\TextInput::make('featured_video_url')->label('Featured video (YouTube URL)')->url()->maxLength(255)
-                            ->helperText('If set, the video is shown instead of the image on the article page.'),
+                            ->helperText(__('If set, the video is shown instead of the image on the article page.')),
                         SpatieMediaLibraryFileUpload::make('attachments')->label('Attachments (PDF notices, circulars, results)')
                             ->collection('attachments')->multiple()->reorderable()->downloadable()->maxSize(20480)
                             ->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']),
                     ]),
-                    Forms\Components\Tabs\Tab::make('SEO')->icon('heroicon-o-magnifying-glass')->schema([
-                        Forms\Components\TextInput::make('seo_title')->maxLength(70)->helperText('Leave blank to use the headline.'),
-                        Forms\Components\Textarea::make('seo_description')->rows(2)->maxLength(160)->helperText('Leave blank to use the excerpt.'),
-                        Forms\Components\TextInput::make('seo_keywords')->maxLength(255)->helperText('Comma separated. Leave blank to use tags.'),
+                    Forms\Components\Tabs\Tab::make(__('SEO'))->icon('heroicon-o-magnifying-glass')->schema([
+                        Forms\Components\TextInput::make('seo_title')->maxLength(70)->helperText(__('Leave blank to use the headline.'))
+                            ->live(debounce: 400)->hint(fn (?string $state) => mb_strlen((string) $state).' / 70 '.__('characters')),
+                        Forms\Components\Textarea::make('seo_description')->rows(2)->maxLength(160)->helperText(__('Leave blank to use the excerpt.'))
+                            ->live(debounce: 400)->hint(fn (?string $state) => mb_strlen((string) $state).' / 160 '.__('characters')),
+                        Forms\Components\Placeholder::make('serp')->label(__('Google search preview'))
+                            ->content(fn (Get $get) => new \Illuminate\Support\HtmlString(view('filament.posts.serp-preview', [
+                                'title' => $get('seo_title') ?: $get('title_bn'),
+                                'description' => $get('seo_description') ?: ($get('excerpt_bn') ?: \Illuminate\Support\Str::limit(strip_tags((string) $get('body_bn')), 160)),
+                                'slug' => $get('slug'),
+                            ])->render())),
+                        Forms\Components\TextInput::make('seo_keywords')->maxLength(255)->helperText(__('Comma separated. Leave blank to use tags.')),
                         SpatieMediaLibraryFileUpload::make('og')->label('Social share image override (1200×630)')->collection('og')->image()->imageEditor()->imageEditorAspectRatios(['1.91:1']),
                     ]),
                 ])->columnSpanFull(),
@@ -130,17 +140,17 @@ class PostResource extends Resource
             ])->columnSpan(['lg' => 2]),
 
             Forms\Components\Group::make([
-                Forms\Components\Section::make('Publish')->schema([
+                Forms\Components\Section::make(__('Publish'))->schema([
                     Forms\Components\Select::make('status')->options(fn () => self::allowedStatuses())->default(Post::STATUS_DRAFT)->required()->native(false)->live(),
                     Forms\Components\DateTimePicker::make('published_at')->label(fn (Get $get) => $get('status') === Post::STATUS_SCHEDULED ? 'Publish at' : 'Published at')
                         ->seconds(false)->native(false)->timezone('Asia/Dhaka')
                         ->required(fn (Get $get) => $get('status') === Post::STATUS_SCHEDULED)
                         ->visible(fn (Get $get) => in_array($get('status'), [Post::STATUS_SCHEDULED, Post::STATUS_PUBLISHED, Post::STATUS_ARCHIVED], true)),
-                    Forms\Components\Textarea::make('editor_notes')->rows(2)->helperText('Internal notes between reporter and editor.'),
+                    Forms\Components\Textarea::make('editor_notes')->rows(2)->helperText(__('Internal notes between reporter and editor.')),
                     Forms\Components\Placeholder::make('meta')->hiddenLabel()->visibleOn('edit')
                         ->content(fn (?Post $record) => $record ? 'Author: '.($record->author?->name ?? '—').' · Views: '.number_format($record->views_count).' · Updated: '.$record->updated_at?->diffForHumans() : ''),
                 ]),
-                Forms\Components\Section::make('Classification')->schema([
+                Forms\Components\Section::make(__('Classification'))->schema([
                     Forms\Components\Select::make('primary_category_id')->label('Primary category')->required()->native(false)->searchable()->preload()
                         ->options(fn () => self::categoryOptions())->live()
                         ->afterStateUpdated(function (Set $set, Get $get, $state) {
@@ -150,7 +160,7 @@ class PostResource extends Resource
                             }
                         }),
                     Forms\Components\Select::make('categories')->relationship('categories', 'name_bn')->multiple()->preload()->searchable()
-                        ->helperText('The primary category is always included.'),
+                        ->helperText(__('The primary category is always included.')),
                     Forms\Components\Select::make('tags')->relationship('tags', 'name_bn')->multiple()->searchable()->preload()
                         ->createOptionForm([
                             Forms\Components\TextInput::make('name_bn')->label('Tag (Bangla)')->required()->live(onBlur: true)->afterStateUpdated(fn (Set $set, $state) => $set('slug', Bangla::slug((string) $state))),
@@ -160,13 +170,13 @@ class PostResource extends Resource
                         ->multiple()->preload()->searchable()->default(fn () => auth()->user()?->is_reporter ? [auth()->id()] : []),
                     Forms\Components\TextInput::make('location')->label('Dateline / location')->placeholder('ঢাকা'),
                 ]),
-                Forms\Components\Section::make('Flags')->columns(2)->schema(
-                    collect(Post::FLAGS)->map(fn ($label, $field) => Forms\Components\Toggle::make($field)->label($label)
+                Forms\Components\Section::make(__('Flags'))->columns(2)->schema(
+                    collect(Post::FLAGS)->map(fn ($label, $field) => Forms\Components\Toggle::make($field)->label(__($label))
                         ->default($field === 'allow_comments')
                         ->disabled(fn () => in_array($field, ['is_breaking', 'is_lead', 'is_featured'], true) && ! auth()->user()?->can('publish_post')))
                         ->values()->all()
                 ),
-            ])->columnSpan(['lg' => 1]),
+            ])->columnSpan(['lg' => 1])->extraAttributes(['class' => 'ei-sticky', 'style' => 'align-self: start']),
         ])->columns(3);
     }
 
@@ -185,7 +195,7 @@ class PostResource extends Resource
                 Tables\Columns\TextColumn::make('title_bn')->label('Headline')->searchable(['title_bn', 'title_en'])->limit(70)->weight('semibold')->wrap()
                     ->description(fn (Post $r) => collect([$r->is_breaking ? '⚡ Breaking' : null, $r->is_lead ? '★ Lead' : null, $r->is_live ? '● Live' : null, $r->locked_by && $r->locked_at?->gt(now()->subMinutes(2)) ? '🔒 '.$r->lockedBy?->name.' is editing' : null])->filter()->implode(' · ')),
                 Tables\Columns\TextColumn::make('primaryCategory.name_bn')->label('Category')->badge()->color('gray')->toggleable(),
-                Tables\Columns\TextColumn::make('status')->badge()->formatStateUsing(fn ($state) => Post::STATUSES[$state] ?? $state)
+                Tables\Columns\TextColumn::make('status')->badge()->formatStateUsing(fn ($state) => __(Post::STATUSES[$state] ?? $state))
                     ->color(fn ($state) => match ($state) {
                         'published' => 'success', 'pending' => 'warning', 'approved' => 'info', 'scheduled' => 'primary', 'archived' => 'gray', default => 'gray',
                     }),
@@ -195,7 +205,7 @@ class PostResource extends Resource
                 Tables\Columns\TextColumn::make('updated_at')->since()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('status')->options(Post::STATUSES)->multiple(),
+                Tables\Filters\SelectFilter::make('status')->options(collect(Post::STATUSES)->map(fn ($s) => __($s))->all())->multiple(),
                 Tables\Filters\SelectFilter::make('primary_category_id')->label('Category')->options(fn () => self::categoryOptions())->searchable(),
                 Tables\Filters\SelectFilter::make('author_id')->label('Author')->relationship('author', 'name', fn ($query) => $query->where('type', 'staff')),
                 Tables\Filters\TernaryFilter::make('is_breaking')->label('Breaking'),
@@ -217,7 +227,7 @@ class PostResource extends Resource
                         ->visible(fn () => auth()->user()->can('create_post'))
                         ->action(function (Post $r) {
                             $copy = app(PostService::class)->duplicate($r, auth()->user());
-                            Notification::make()->success()->title('Post duplicated')->send();
+                            Notification::make()->success()->title(__('Post duplicated'))->send();
 
                             return redirect(self::getUrl('edit', ['record' => $copy]));
                         }),

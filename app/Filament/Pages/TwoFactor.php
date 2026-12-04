@@ -13,6 +13,7 @@ use PragmaRX\Google2FA\Google2FA;
 /** Let each admin user enable TOTP two-factor authentication (Google Authenticator, Authy…). */
 class TwoFactor extends Page
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
     protected static ?string $navigationIcon = 'heroicon-o-lock-closed';
 
     protected static ?string $navigationGroup = 'Users';
@@ -56,12 +57,12 @@ class TwoFactor extends Page
         session()->put('2fa_passed', true);
         $this->pendingSecret = null;
         $this->code = '';
-        Notification::make()->success()->title('Two-factor authentication enabled')->send();
+        Notification::make()->success()->title(__('Two-factor authentication enabled'))->send();
     }
 
     public function disable(): void
     {
         auth()->user()->forceFill(['two_factor_secret' => null, 'two_factor_confirmed_at' => null])->save();
-        Notification::make()->warning()->title('Two-factor authentication disabled')->send();
+        Notification::make()->warning()->title(__('Two-factor authentication disabled'))->send();
     }
 }

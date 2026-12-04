@@ -52,6 +52,10 @@ class AdminPanelSmokeTest extends TestCase
 
         $this->actingAs($this->staff('Editor'))
             ->get(\App\Filament\Resources\PostResource::getUrl('edit', ['record' => $post]))
+            ->assertOk()->assertSee('সংশোধনের ইতিহাস'); // admin defaults to Bangla
+
+        $this->withSession(['admin_locale' => 'en'])
+            ->get(\App\Filament\Resources\PostResource::getUrl('edit', ['record' => $post]))
             ->assertOk()->assertSee('Revision history');
     }
 }

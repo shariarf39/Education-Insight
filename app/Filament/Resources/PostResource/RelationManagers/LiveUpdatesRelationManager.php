@@ -40,7 +40,7 @@ class LiveUpdatesRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->description('Entries appear on the article page and auto-refresh for readers every 30 seconds.')
+            ->description(__('Entries appear on the article page and auto-refresh for readers every 30 seconds.'))
             ->columns([
                 Tables\Columns\IconColumn::make('is_pinned')->boolean()->label('Pinned'),
                 Tables\Columns\TextColumn::make('created_at')->dateTime('h:i A, d M'),

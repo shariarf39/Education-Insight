@@ -13,6 +13,8 @@ use Spatie\Activitylog\Models\Activity;
 /** Audit log of all admin actions (read-only). */
 class ActivityResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Activity::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-check';

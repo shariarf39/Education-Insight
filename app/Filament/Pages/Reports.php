@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Views per post / category / reporter over a date range, exportable to CSV. */
 class Reports extends Page
 {
+    use \App\Filament\Concerns\TranslatesPageLabels;
     protected static ?string $navigationIcon = 'heroicon-o-presentation-chart-line';
 
     protected static ?string $navigationGroup = 'System';

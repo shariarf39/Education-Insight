@@ -27,7 +27,7 @@ class EditPost extends EditRecord
             $this->lockedByName = $other->name;
             Notification::make()->warning()->persistent()
                 ->title("{$other->name} is editing this post")
-                ->body('Saving now may overwrite their changes. Coordinate before saving.')
+                ->body(__('Saving now may overwrite their changes. Coordinate before saving.'))
                 ->send();
         } else {
             $service->lock($this->record, auth()->user());
@@ -72,7 +72,7 @@ class EditPost extends EditRecord
                 ->action(function () use ($service) {
                     $this->save(false);
                     $service->submitForReview($this->record);
-                    Notification::make()->success()->title('Submitted for review')->send();
+                    Notification::make()->success()->title(__('Submitted for review'))->send();
                     $this->refreshFormData(['status']);
                 }),
 
@@ -81,7 +81,7 @@ class EditPost extends EditRecord
                 ->form([Forms\Components\Textarea::make('notes')->label('Editor notes')])
                 ->action(function (array $data) use ($service) {
                     $service->approve($this->record, auth()->user(), $data['notes'] ?? null);
-                    Notification::make()->success()->title('Approved')->send();
+                    Notification::make()->success()->title(__('Approved'))->send();
                     $this->refreshFormData(['status', 'editor_notes']);
                 }),
 
@@ -90,7 +90,7 @@ class EditPost extends EditRecord
                 ->form([Forms\Components\Textarea::make('notes')->label('What needs to change?')->required()])
                 ->action(function (array $data) use ($service) {
                     $service->reject($this->record, auth()->user(), $data['notes']);
-                    Notification::make()->warning()->title('Sent back to draft')->send();
+                    Notification::make()->warning()->title(__('Sent back to draft'))->send();
                     $this->refreshFormData(['status', 'editor_notes']);
                 }),
 

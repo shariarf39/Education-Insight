@@ -14,6 +14,8 @@ use Filament\Tables\Table;
 
 class AdResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Ad::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-megaphone';
@@ -27,7 +29,7 @@ class AdResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\TextInput::make('title')->required()->helperText('Internal name / advertiser'),
+            Forms\Components\TextInput::make('title')->required()->helperText(__('Internal name / advertiser')),
             Forms\Components\Select::make('ad_position_id')->label('Position')->relationship('position', 'name')->required()->preload(),
             Forms\Components\ToggleButtons::make('type')->options(['image' => 'Image banner', 'code' => 'AdSense / HTML code'])->default('image')->inline()->live()->required(),
             Forms\Components\ToggleButtons::make('device')->options(['all' => 'All devices', 'desktop' => 'Desktop only', 'mobile' => 'Mobile only'])->default('all')->inline(),
@@ -36,10 +38,10 @@ class AdResource extends Resource
             Forms\Components\TextInput::make('url')->label('Click-through URL')->url()->visible(fn (Get $get) => $get('type') === 'image'),
             Forms\Components\Textarea::make('code')->label('Ad code (AdSense / third-party HTML)')->rows(6)->columnSpanFull()
                 ->visible(fn (Get $get) => $get('type') === 'code')->required(fn (Get $get) => $get('type') === 'code')
-                ->helperText('Only paste code from trusted ad networks — it is rendered as-is.'),
+                ->helperText(__('Only paste code from trusted ad networks — it is rendered as-is.')),
             Forms\Components\DateTimePicker::make('starts_at')->native(false)->seconds(false),
             Forms\Components\DateTimePicker::make('ends_at')->native(false)->seconds(false)->after('starts_at'),
-            Forms\Components\TextInput::make('priority')->numeric()->default(0)->helperText('Higher priority ads are preferred when rotating.'),
+            Forms\Components\TextInput::make('priority')->numeric()->default(0)->helperText(__('Higher priority ads are preferred when rotating.')),
             Forms\Components\Toggle::make('is_active')->default(true)->inline(false),
         ])->columns(2);
     }

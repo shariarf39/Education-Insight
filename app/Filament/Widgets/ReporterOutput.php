@@ -3,29 +3,47 @@
 namespace App\Filament\Widgets;
 
 use App\Models\User;
-use Filament\Tables;
-use Filament\Tables\Table;
-use Filament\Widgets\TableWidget as BaseWidget;
+use Filament\Widgets\ChartWidget;
 use Illuminate\Database\Eloquent\Builder;
 
-class ReporterOutput extends BaseWidget
+/** Stories published per reporter in the last 7 days. */
+class ReporterOutput extends ChartWidget
 {
-    protected static ?string $heading = 'Reporter output (last 7 days)';
+    protected static ?int $sort = 9;
 
-    protected static ?int $sort = 3;
+    protected int|string|array $columnSpan = 'full';
 
-    protected int|string|array $columnSpan = ['md' => 2, 'xl' => 1];
+    protected static ?string $maxHeight = '260px';
 
-    public function table(Table $table): Table
+    public function getHeading(): ?string
     {
-        return $table
-            ->query(User::query()->where('is_reporter', true)
-                ->withCount(['posts as week_posts' => fn (Builder $query) => $query->where('status', 'published')->where('published_at', '>=', now()->subDays(7))])
-                ->orderByDesc('week_posts'))
-            ->paginated([5])
-            ->columns([
-                Tables\Columns\TextColumn::make('name')->weight('semibold'),
-                Tables\Columns\TextColumn::make('week_posts')->label('Posts')->badge(),
-            ]);
+        return __('Reporter output (last 7 days)');
+    }
+
+    protected function getData(): array
+    {
+        $rows = User::query()->where('is_reporter', true)
+            ->withCount(['posts as week_posts' => fn (Builder $query) => $query->where('status', 'published')->where('published_at', '>=', now()->subDays(7))])
+            ->orderByDesc('week_posts')->limit(12)->get(['id', 'name', 'name_en']);
+
+        return [
+            'datasets' => [[
+                'label' => __('Posts'),
+                'data' => $rows->pluck('week_posts')->all(),
+                'backgroundColor' => $rows->keys()->map(fn ($i) => $i % 2 ? '#1B7A3A' : '#0E2A5C')->all(),
+                'borderRadius' => 6,
+            ]],
+            'labels' => $rows->map(fn ($u) => app()->getLocale() === 'bn' ? $u->name : ($u->name_en ?: $u->name))->all(),
+        ];
+    }
+
+    protected function getOptions(): array
+    {
+        return ['plugins' => ['legend' => ['display' => false]], 'scales' => ['y' => ['beginAtZero' => true, 'ticks' => ['precision' => 0]]]];
+    }
+
+    protected function getType(): string
+    {
+        return 'bar';
     }
 }

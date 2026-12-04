@@ -8,7 +8,10 @@ use Illuminate\Support\Facades\DB;
 
 class TrafficChart extends ChartWidget
 {
-    protected static ?string $heading = 'Traffic (article views)';
+    public function getHeading(): ?string
+    {
+        return __('Traffic (article views)');
+    }
 
     protected static ?int $sort = 2;
 
@@ -20,7 +23,7 @@ class TrafficChart extends ChartWidget
 
     protected function getFilters(): ?array
     {
-        return ['7' => 'Last 7 days', '30' => 'Last 30 days', '90' => 'Last 90 days'];
+        return ['7' => __('Last 7 days'), '30' => __('Last 30 days'), '90' => __('Last 90 days')];
     }
 
     protected function getData(): array
@@ -39,11 +42,12 @@ class TrafficChart extends ChartWidget
 
         return [
             'datasets' => [[
-                'label' => 'Views',
+                'label' => __('Views'),
                 'data' => $data,
                 'fill' => true,
-                'borderColor' => '#0B3C7D',
-                'backgroundColor' => 'rgba(11,60,125,0.12)',
+                'borderColor' => '#0E2A5C',
+                'pointBackgroundColor' => '#B8913A',
+                'backgroundColor' => 'rgba(27,122,58,0.10)',
                 'tension' => 0.35,
             ]],
             'labels' => $labels,

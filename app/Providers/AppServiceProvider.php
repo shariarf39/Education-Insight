@@ -53,6 +53,24 @@ class AppServiceProvider extends ServiceProvider
         Post::observe(PostObserver::class);
 
         \Illuminate\Support\Facades\View::composer('layouts.public', \App\View\Composers\LayoutComposer::class);
+
+        // Admin panel: run every label through the translator (lang/bn.json) for the English/বাংলা switch.
+        \Filament\Forms\Components\Field::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Tables\Columns\Column::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Tables\Filters\BaseFilter::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Actions\StaticAction::configureUsing(fn ($c) => $c->translateLabel());
+        \Filament\Infolists\Components\Entry::configureUsing(fn ($c) => $c->translateLabel());
+
+        // Friendlier tables: striped rows, sensible page sizes, remembered filters/search/sort.
+        \Filament\Tables\Table::configureUsing(fn (\Filament\Tables\Table $table) => $table
+            ->striped()
+            ->paginated([10, 25, 50, 100])
+            ->defaultPaginationPageOption(25)
+            ->persistFiltersInSession()
+            ->persistSearchInSession()
+            ->persistSortInSession()
+            ->deferLoading()
+            ->emptyStateDescription(null));
         \Illuminate\Support\Facades\Blade::directive('bn', fn ($e) => "<?php echo e(bn($e)); ?>");
 
         // Any change to site-structure content invalidates cached fragments.

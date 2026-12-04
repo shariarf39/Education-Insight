@@ -13,6 +13,8 @@ use Illuminate\Support\HtmlString;
 
 class PollResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = Poll::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
@@ -26,8 +28,8 @@ class PollResource extends Resource
         return $form->schema([
             Forms\Components\TextInput::make('question_bn')->label('Question (Bangla)')->required()->columnSpanFull(),
             Forms\Components\TextInput::make('question_en')->label('Question (English)')->columnSpanFull(),
-            Forms\Components\DateTimePicker::make('starts_at')->native(false)->seconds(false)->helperText('Leave empty to start immediately.'),
-            Forms\Components\DateTimePicker::make('ends_at')->native(false)->seconds(false)->after('starts_at')->helperText('Poll closes automatically.'),
+            Forms\Components\DateTimePicker::make('starts_at')->native(false)->seconds(false)->helperText(__('Leave empty to start immediately.')),
+            Forms\Components\DateTimePicker::make('ends_at')->native(false)->seconds(false)->after('starts_at')->helperText(__('Poll closes automatically.')),
             Forms\Components\Toggle::make('is_active')->default(true),
             Forms\Components\Toggle::make('is_closed')->label('Closed'),
             Forms\Components\Repeater::make('options')->relationship()->orderColumn('order')->schema([

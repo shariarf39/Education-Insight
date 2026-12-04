@@ -13,6 +13,8 @@ use Filament\Tables\Table;
 
 class BreakingNewsResource extends Resource
 {
+    use \App\Filament\Concerns\TranslatesLabels;
+
     protected static ?string $model = BreakingNews::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-bolt';
@@ -42,7 +44,7 @@ class BreakingNewsResource extends Resource
         return $table
             ->reorderable('order')
             ->defaultSort('order')
-            ->description('Breaking-flagged posts from the last 24 hours are also added to the ticker automatically.')
+            ->description(__('Breaking-flagged posts from the last 24 hours are also added to the ticker automatically.'))
             ->columns([
                 Tables\Columns\TextColumn::make('title_bn')->label('Text')->limit(80)->weight('semibold'),
                 Tables\Columns\TextColumn::make('expires_at')->dateTime('d M, h:i A')->color(fn (BreakingNews $r) => $r->expires_at?->isPast() ? 'danger' : null)->placeholder('Never'),
