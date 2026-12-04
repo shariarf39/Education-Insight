@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\ActivityResource\Pages;
+use Filament\Infolists;
+use Filament\Infolists\Infolist;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Spatie\Activitylog\Models\Activity;
+
+/** Audit log of all admin actions (read-only). */
+class ActivityResource extends Resource
+{
+    protected static ?string $model = Activity::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-check';
+
+    protected static ?string $navigationGroup = 'System';
+
+    protected static ?string $navigationLabel = 'Activity log';
+
+    protected static ?int $navigationSort = 5;
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function infolist(Infolist $infolist): Infolist
+    {
+        return $infolist->schema([
+            Infolists\Components\TextEntry::make('causer.name')->label('User'),
+            Infolists\Components\TextEntry::make('event'),
+            Infolists\Components\TextEntry::make('subject_type')->formatStateUsing(fn ($s) => class_basename($s)),
+            Infolists\Components\TextEntry::make('subject_id'),
+            Infolists\Components\TextEntry::make('created_at')->dateTime(),
+            Infolists\Components\KeyValueEntry::make('properties.old')->label('Before')->columnSpanFull(),
+            Infolists\Components\KeyValueEntry::make('properties.attributes')->label('After')->columnSpanFull(),
+        ])->columns(3);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table->defaultSort('created_at', 'desc')
+            ->modifyQueryUsing(fn ($q) => $q->with('causer'))
+            ->columns([
+                Tables\Columns\TextColumn::make('created_at')->dateTime('d M Y, h:i:s A')->sortable(),
+                Tables\Columns\TextColumn::make('causer.name')->label('User')->placeholder('System'),
+                Tables\Columns\TextColumn::make('event')->badge()->color(fn ($s) => ['created' => 'success', 'updated' => 'info', 'deleted' => 'danger'][$s] ?? 'gray'),
+                Tables\Columns\TextColumn::make('subject_type')->label('Record')->formatStateUsing(fn ($s, $record) => class_basename($s).' #'.$record->subject_id),
+                Tables\Columns\TextColumn::make('description')->limit(40),
+            ])
+            ->filters([
+                Tables\Filters\SelectFilter::make('event')->options(['created' => 'Created', 'updated' => 'Updated', 'deleted' => 'Deleted']),
+                Tables\Filters\SelectFilter::make('subject_type')->label('Record type')
+                    ->options(fn () => Activity::distinct()->pluck('subject_type')->filter()->mapWithKeys(fn ($t) => [$t => class_basename($t)])),
+                Tables\Filters\SelectFilter::make('causer_id')->label('User')->relationship('causer', 'name'),
+            ])
+            ->actions([Tables\Actions\ViewAction::make()]);
+    }
+
+    public static function getPages(): array
+    {
+        return ['index' => Pages\ManageActivities::route('/')];
+    }
+}
