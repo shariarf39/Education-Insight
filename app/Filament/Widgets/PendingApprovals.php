@@ -31,7 +31,7 @@ class PendingApprovals extends BaseWidget
             ->paginated([5])
             ->emptyStateHeading(__('Nothing waiting 🎉'))
             ->columns([
-                Tables\Columns\TextColumn::make('title_bn')->label('Headline')->limit(45)->weight('semibold')
+                Tables\Columns\TextColumn::make('title_bn')->label('Headline')->limit(32)->wrap()->weight('semibold')
                     ->url(fn (Post $r) => PostResource::getUrl('edit', ['record' => $r])),
                 Tables\Columns\TextColumn::make('author.name')->label('By'),
             ]);

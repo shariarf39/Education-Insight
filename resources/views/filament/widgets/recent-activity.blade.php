@@ -7,7 +7,7 @@
                     <span class="ei-dot" style="background: {{ $colors[$item['event']] ?? '#64748B' }}"></span>
                     <div style="flex:1;min-width:0">
                         <div class="text-sm"><strong>{{ $item['who'] }}</strong>
-                            <span class="ei-chip" style="background:#F1F5F9;color:#475569">{{ $item['event'] }} · {{ __(\Illuminate\Support\Str::lower(\Illuminate\Support\Str::headline($item['what']))) }}</span>
+                            <span class="ei-chip" style="background:#F1F5F9;color:#475569">{{ __($item['event']) }} · {{ __(\Illuminate\Support\Str::lower(\Illuminate\Support\Str::headline($item['what']))) }}</span>
                         </div>
                         <div class="text-sm text-gray-600 dark:text-gray-400" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ $item['name'] }}</div>
                     </div>

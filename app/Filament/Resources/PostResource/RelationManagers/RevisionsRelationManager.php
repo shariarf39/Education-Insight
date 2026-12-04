@@ -18,6 +18,11 @@ class RevisionsRelationManager extends RelationManager
 
     protected static ?string $title = 'Revision history';
 
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __('Revision history');
+    }
+
     protected static ?string $icon = 'heroicon-o-clock';
 
     public function isReadOnly(): bool

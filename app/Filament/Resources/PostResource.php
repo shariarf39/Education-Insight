@@ -148,7 +148,7 @@ class PostResource extends Resource
                         ->visible(fn (Get $get) => in_array($get('status'), [Post::STATUS_SCHEDULED, Post::STATUS_PUBLISHED, Post::STATUS_ARCHIVED], true)),
                     Forms\Components\Textarea::make('editor_notes')->rows(2)->helperText(__('Internal notes between reporter and editor.')),
                     Forms\Components\Placeholder::make('meta')->hiddenLabel()->visibleOn('edit')
-                        ->content(fn (?Post $record) => $record ? 'Author: '.($record->author?->name ?? '—').' · Views: '.number_format($record->views_count).' · Updated: '.$record->updated_at?->diffForHumans() : ''),
+                        ->content(fn (?Post $record) => $record ? __('Author').': '.($record->author?->name ?? '—').' · '.__('Views').': '.Bangla::number(number_format($record->views_count)).' · '.__('Updated at').': '.Bangla::ago($record->updated_at) : ''),
                 ]),
                 Forms\Components\Section::make(__('Classification'))->schema([
                     Forms\Components\Select::make('primary_category_id')->label('Primary category')->required()->native(false)->searchable()->preload()

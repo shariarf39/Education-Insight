@@ -3,6 +3,17 @@
 Admin panel: `https://your-site/ei-panel` (your administrator may have changed this address).
 Log in with your email and password. If two-factor authentication (2FA) is on, enter the 6-digit code from your authenticator app.
 
+**Language:** the admin panel opens in Bangla. Use the **বাং | EN** switch in the top bar (or the avatar menu) to change language. Your choice is remembered for the session.
+
+**Dashboard at a glance**
+- A greeting with today's English, Bangla (বঙ্গাব্দ) and Hijri dates.
+- One-click shortcuts: write news, breaking ticker, notice, result, job circular, homepage builder, comments, ads.
+- Today's numbers, the traffic chart and views by section.
+- Top articles and stories waiting for review.
+- Upcoming deadlines, recent activity, and system status. System status shows whether the cron scheduler is running, the queue backlog and the last backup.
+
+**Notifications (bell icon):** editors are notified when a reporter submits a story for review. Reporters are notified when their story is approved, sent back or published. Click **Open post** to jump straight to it.
+
 ---
 
 ## 1. Publishing a news story

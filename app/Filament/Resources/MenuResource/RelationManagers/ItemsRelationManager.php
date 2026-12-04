@@ -21,6 +21,11 @@ class ItemsRelationManager extends RelationManager
 
     protected static ?string $title = 'Menu items';
 
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __('Menu items');
+    }
+
     public function isReadOnly(): bool
     {
         return false;

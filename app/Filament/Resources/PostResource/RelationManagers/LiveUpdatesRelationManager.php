@@ -16,6 +16,11 @@ class LiveUpdatesRelationManager extends RelationManager
 
     protected static ?string $title = 'Live blog updates';
 
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __('Live blog updates');
+    }
+
     protected static ?string $icon = 'heroicon-o-signal';
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
