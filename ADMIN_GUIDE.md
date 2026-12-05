@@ -100,6 +100,26 @@ Pasting from Word or other websites is cleaned automatically: unsafe code, odd f
 
 Turn on the **Live blog** flag and save. A **Live blog updates** table appears under the form. Click **Add update** for each new entry, and pin important ones. Readers' pages refresh every 30 seconds.
 
+### Importing posts from the Facebook page
+
+**News → Import from Facebook** brings in new posts from the newsroom's own Facebook page through the official Graph API.
+
+- The first line of the Facebook text becomes the headline. If that line is long, its first sentence is used.
+- The rest of the text becomes the story body, with links made clickable.
+- The post photo becomes the featured image.
+- The Facebook link is saved as the story's source.
+- Posts without text are skipped, and a post is never imported twice.
+- Imported posts are saved as **drafts** by default. Check the headline, category and image, then publish.
+
+**One-time setup:** the page admin follows the steps in **Settings → Facebook**. They create a Meta app, generate a page access token, and put `FACEBOOK_PAGE_ID` and `FACEBOOK_PAGE_TOKEN` in `.env`, then run `php artisan config:cache`.
+
+**Settings → Facebook** also sets:
+- the default category and author for imported posts;
+- whether imported posts are saved as drafts or published immediately;
+- automatic hourly import, which needs the scheduler (cron) running on the server.
+
+From the command line: `php artisan portal:import-facebook --limit=50` (add `--publish` to publish immediately).
+
 ## 2. Editing the homepage
 
 Go to **Homepage & Menus → Homepage builder**.

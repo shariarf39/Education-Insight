@@ -155,27 +155,28 @@ class FacebookImporter
      */
     public function splitHeadline(string $message): array
     {
-        $message = str_replace(["
-", ""], "
-", trim($message));
-        $lines = preg_split('/
-+/u', $message);
+        $message = str_replace(["\r\n", "\r"], "\n", trim($message));
+        $lines = preg_split('/\n+/u', $message);
         $first = trim($lines[0]);
-        $rest = trim(implode("
-", array_slice($lines, 1)));
+        $rest = trim(implode("\n", array_slice($lines, 1)));
 
         if (mb_strlen($first) <= 120) {
-            return [rtrim($first, '।. '), $rest];
+            return [$this->cleanTitle($first), $rest];
         }
 
         // Long first line: use its first sentence (Bangla dari "।", ".", "!" or "?") if that fits…
         if (preg_match('/^(.{20,120}?[।.!?])\s+(.+)$/us', $first, $m)) {
-            return [rtrim(trim($m[1]), '।. '), trim($m[2]."
-".$rest)];
+            return [$this->cleanTitle($m[1]), trim($m[2]."\n".$rest)];
         }
 
         // …otherwise shorten the headline and keep the whole text as the body.
-        return [rtrim(Str::limit($first, 110, ''), ' ,;:-').'…', $message];
+        return [$this->cleanTitle(Str::limit($first, 110, '')).'…', $message];
+    }
+
+    /** Trim trailing punctuation/space (multibyte-safe; rtrim() would split Bangla bytes). */
+    protected function cleanTitle(string $title): string
+    {
+        return preg_replace('/[\s।.,;:\-]+$/u', '', trim($title));
     }
 
     /** Plain Facebook text → safe HTML paragraphs with clickable links. */

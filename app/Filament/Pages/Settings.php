@@ -40,7 +40,7 @@ class Settings extends Page implements HasForms
     {
         $all = app(SettingService::class)->all();
         $all['result_quick_links'] = json_decode((string) ($all['result_quick_links'] ?? '[]'), true) ?: [];
-        foreach (['epaper_enabled', 'comments_auto_approve', 'maintenance_mode', 'weather_enabled', 'transliterate_slugs'] as $bool) {
+        foreach (['epaper_enabled', 'comments_auto_approve', 'maintenance_mode', 'weather_enabled', 'transliterate_slugs', 'facebook_auto_import'] as $bool) {
             $all[$bool] = ($all[$bool] ?? '0') === '1';
         }
         $this->form->fill($all);
@@ -107,6 +107,30 @@ class Settings extends Page implements HasForms
                     Forms\Components\TextInput::make('facebook_app_id')->label('Facebook App ID'),
                     Forms\Components\Placeholder::make('env_note')->hiddenLabel()->columnSpanFull()
                         ->content('Secrets (OneSignal, Turnstile, Google login, mail) are configured in the .env file, never in the database.'),
+                ]),
+                Forms\Components\Tabs\Tab::make(__('Facebook'))->icon('heroicon-o-arrow-down-tray')->columns(2)->schema([
+                    Forms\Components\Placeholder::make('fb_status')->label(__('Connection'))->columnSpanFull()
+                        ->content(function () {
+                            $fb = app(\App\Services\FacebookImporter::class);
+                            $last = \Illuminate\Support\Facades\Cache::get('facebook_last_import');
+                            $state = $fb->isConfigured()
+                                ? '<span style="color:#1B7A3A;font-weight:700">● '.e(__('Connected')).'</span>'
+                                : '<span style="color:#D7263D;font-weight:700">● '.e(__('Not connected')).'</span>';
+                            $page = e((string) config('services.facebook.page_id') ?: '—');
+                            $lastLine = $last ? e(__('Last import: :date · :n new', ['date' => \App\Support\Bangla::short(\Illuminate\Support\Carbon::parse($last['at'])), 'n' => \App\Support\Bangla::number($last['imported'] ?? 0)])) : e(__('No import yet'));
+
+                            return new \Illuminate\Support\HtmlString("{$state} &nbsp;·&nbsp; ".e(__('Page ID')).": <code>{$page}</code><br><span style=\"color:#64748B\">{$lastLine}</span>");
+                        }),
+                    Forms\Components\Select::make('facebook_import_category_id')->label(__('Default category for imported posts'))
+                        ->options(fn () => \App\Filament\Resources\PostResource::categoryOptions())->searchable(),
+                    Forms\Components\Select::make('facebook_import_author_id')->label(__('Author of imported posts'))
+                        ->options(fn () => \App\Models\User::where('type', 'staff')->orderBy('name')->pluck('name', 'id')->all())->searchable(),
+                    Forms\Components\Radio::make('facebook_import_status')->label(__('Save imported posts as'))
+                        ->options(['draft' => __('Draft (review before publishing)'), 'published' => __('Publish immediately')])->default('draft'),
+                    Forms\Components\Toggle::make('facebook_auto_import')->label(__('Import new Facebook posts automatically every hour'))->inline(false)
+                        ->helperText(__('Needs the scheduler (cron) running on the server.')),
+                    Forms\Components\Placeholder::make('fb_guide')->label(__('How to connect (one time, by the page admin)'))->columnSpanFull()
+                        ->content(new \Illuminate\Support\HtmlString(view('filament.settings.facebook-guide')->render())),
                 ]),
                 Forms\Components\Tabs\Tab::make(__('Maintenance'))->icon('heroicon-o-wrench-screwdriver')->schema([
                     Forms\Components\Toggle::make('maintenance_mode')->label('Maintenance mode (public site shows a maintenance page; staff can still browse)'),

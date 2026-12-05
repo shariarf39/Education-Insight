@@ -88,9 +88,14 @@
 
             {{-- Featured media --}}
             <figure class="mt-2">
+                @php($fbVideo = ! $videoId && $post->featured_video_url && preg_match('~^https://(www\.|m\.)?facebook\.com/~', $post->featured_video_url) ? $post->featured_video_url : null)
                 @if ($videoId)
                     <div class="aspect-video overflow-hidden rounded-xl bg-black">
                         <iframe src="https://www.youtube-nocookie.com/embed/{{ $videoId }}" title="{{ $post->title }}" class="h-full w-full" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                @elseif ($fbVideo)
+                    <div class="aspect-video overflow-hidden rounded-xl bg-black">
+                        <iframe src="https://www.facebook.com/plugins/video.php?href={{ urlencode($fbVideo) }}&show_text=false&width=820" title="{{ $post->title }}" class="h-full w-full" style="border:none;overflow:hidden" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                 @elseif ($post->getFirstMedia('featured'))
                     <img src="{{ $post->imageUrl('large') }}" srcset="{{ $post->imageSrcset() }}" sizes="(min-width:1024px) 820px, 100vw"
