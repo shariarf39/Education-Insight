@@ -47,7 +47,7 @@ class RoleResource extends Resource
         return $form->schema([
             Forms\Components\TextInput::make('name')->required()->unique(ignoreRecord: true)
                 ->disabled(fn (?Role $record) => $record?->name === 'Super Admin'),
-            Forms\Components\Section::make(__('Permission matrix'))->description(__('Super Admin always has every permission.'))
+            Forms\Components\Section::make(__('Permission matrix'))->icon('heroicon-o-shield-check')->description(__('Super Admin always has every permission.'))
                 ->schema($sections)->columns(3),
         ]);
     }

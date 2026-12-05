@@ -47,7 +47,7 @@ class BreakingNewsResource extends Resource
             ->description(__('Breaking-flagged posts from the last 24 hours are also added to the ticker automatically.'))
             ->columns([
                 Tables\Columns\TextColumn::make('title_bn')->label('Text')->limit(80)->weight('semibold'),
-                Tables\Columns\TextColumn::make('expires_at')->dateTime('d M, h:i A')->color(fn (BreakingNews $r) => $r->expires_at?->isPast() ? 'danger' : null)->placeholder('Never'),
+                Tables\Columns\TextColumn::make('expires_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->color(fn (BreakingNews $r) => $r->expires_at?->isPast() ? 'danger' : null)->placeholder('Never'),
                 Tables\Columns\ToggleColumn::make('is_active'),
             ])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])

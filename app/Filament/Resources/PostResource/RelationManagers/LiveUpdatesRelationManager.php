@@ -48,7 +48,7 @@ class LiveUpdatesRelationManager extends RelationManager
             ->description(__('Entries appear on the article page and auto-refresh for readers every 30 seconds.'))
             ->columns([
                 Tables\Columns\IconColumn::make('is_pinned')->boolean()->label('Pinned'),
-                Tables\Columns\TextColumn::make('created_at')->dateTime('h:i A, d M'),
+                Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state)),
                 Tables\Columns\TextColumn::make('title')->limit(40),
                 Tables\Columns\TextColumn::make('body')->html()->limit(80),
                 Tables\Columns\TextColumn::make('user.name')->label('By'),

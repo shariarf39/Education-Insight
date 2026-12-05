@@ -62,7 +62,7 @@ class MediaResource extends Resource
                 Tables\Columns\TextColumn::make('custom_properties.alt')->label('Alt text')->placeholder('— missing —')->limit(30)->toggleable(),
                 Tables\Columns\TextColumn::make('mime_type')->label('Type')->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('size')->formatStateUsing(fn ($state) => number_format($state / 1024, 0).' KB')->sortable(),
-                Tables\Columns\TextColumn::make('created_at')->since()->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::ago($state))->sortable(),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('model_type')->label('Used by')->options(fn () => Media::distinct()->pluck('model_type')->mapWithKeys(fn ($t) => [$t => class_basename($t)])),

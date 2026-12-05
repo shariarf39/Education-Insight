@@ -46,7 +46,7 @@ class RoutineResource extends Resource
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->weight('semibold'),
             Tables\Columns\TextColumn::make('routine_type')->badge(),
             Tables\Columns\TextColumn::make('exam'),
-            Tables\Columns\TextColumn::make('published_date')->date('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('published_date')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state))->sortable(),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])
             ->bulkActions([Tables\Actions\DeleteBulkAction::make()]);

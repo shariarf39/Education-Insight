@@ -66,7 +66,7 @@ class Post extends Model implements HasMedia
         'seo_description', 'seo_keywords', 'is_breaking', 'is_featured', 'is_lead', 'is_trending', 'is_live',
         'hide_from_homepage', 'allow_comments', 'is_sponsored', 'status', 'editor_notes', 'published_at',
         'author_id', 'approved_by', 'reading_time',
-        'highlights', 'source_name', 'source_url', 'correction_note', 'corrected_at', 'related_ids',
+        'highlights', 'source_name', 'source_url', 'facebook_post_id', 'correction_note', 'corrected_at', 'related_ids',
     ];
 
     protected $casts = [

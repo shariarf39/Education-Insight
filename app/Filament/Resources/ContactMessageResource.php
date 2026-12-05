@@ -56,7 +56,7 @@ class ContactMessageResource extends Resource
             Tables\Columns\TextColumn::make('name')->searchable()->weight(fn (ContactMessage $r) => $r->is_read ? null : 'bold'),
             Tables\Columns\TextColumn::make('subject')->limit(50)->searchable(),
             Tables\Columns\TextColumn::make('email'),
-            Tables\Columns\TextColumn::make('created_at')->since()->sortable(),
+            Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::ago($state))->sortable(),
         ])->actions([
             Tables\Actions\ViewAction::make()->after(fn (ContactMessage $r) => $r->update(['is_read' => true])),
             Tables\Actions\Action::make('reply')->icon('heroicon-o-envelope')->url(fn (ContactMessage $r) => 'mailto:'.$r->email.'?subject=Re: '.rawurlencode((string) $r->subject)),

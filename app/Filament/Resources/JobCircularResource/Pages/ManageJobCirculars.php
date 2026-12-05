@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManageJobCirculars extends ManageRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = JobCircularResource::class;
 
     protected function getHeaderActions(): array

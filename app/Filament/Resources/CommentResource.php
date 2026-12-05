@@ -53,7 +53,7 @@ class CommentResource extends Resource
                 Tables\Columns\TextColumn::make('post.title_bn')->label('On')->limit(40)->url(fn (Comment $r) => $r->post?->url('bn'), true),
                 Tables\Columns\TextColumn::make('status')->badge()->color(fn ($state) => ['approved' => 'success', 'pending' => 'warning', 'spam' => 'danger'][$state] ?? 'gray'),
                 Tables\Columns\TextColumn::make('ip')->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('created_at')->since()->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::ago($state))->sortable(),
             ])
             ->filters([Tables\Filters\SelectFilter::make('status')->options(Comment::STATUSES)->default('pending')])
             ->actions([

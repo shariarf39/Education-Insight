@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManageComments extends ManageRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = CommentResource::class;
 
     protected function getHeaderActions(): array

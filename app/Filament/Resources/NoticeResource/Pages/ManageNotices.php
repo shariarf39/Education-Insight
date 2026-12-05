@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManageNotices extends ManageRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = NoticeResource::class;
 
     protected function getHeaderActions(): array

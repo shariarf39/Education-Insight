@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManagePolls extends ManageRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = PollResource::class;
 
     protected function getHeaderActions(): array

@@ -41,10 +41,10 @@ class CalendarEventResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('starts_on')->columns([
-            Tables\Columns\TextColumn::make('starts_on')->date('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('starts_on')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state))->sortable(),
             Tables\Columns\TextColumn::make('title_bn')->label('Event')->searchable()->weight('semibold'),
             Tables\Columns\TextColumn::make('event_type')->badge()->formatStateUsing(fn ($state) => CalendarEvent::TYPES[$state] ?? $state),
-            Tables\Columns\TextColumn::make('ends_on')->date('d M Y'),
+            Tables\Columns\TextColumn::make('ends_on')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state)),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->filters([
             Tables\Filters\SelectFilter::make('event_type')->options(CalendarEvent::TYPES),

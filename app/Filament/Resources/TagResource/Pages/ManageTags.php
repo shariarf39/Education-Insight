@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ManageRecords;
 
 class ManageTags extends ManageRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = TagResource::class;
 
     protected function getHeaderActions(): array

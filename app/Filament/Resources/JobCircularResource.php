@@ -51,10 +51,10 @@ class JobCircularResource extends Resource
         return $table->defaultSort('deadline', 'asc')->columns([
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->limit(60)->weight('semibold')->description(fn (JobCircular $r) => $r->organisation),
             Tables\Columns\TextColumn::make('job_type')->badge()->formatStateUsing(fn ($state) => JobCircular::TYPES[$state] ?? $state),
-            Tables\Columns\TextColumn::make('vacancies'),
-            Tables\Columns\TextColumn::make('deadline')->date('d M Y')->sortable()
+            Tables\Columns\TextColumn::make('vacancies')->formatStateUsing(fn ($state) => \App\Support\Bangla::number($state)),
+            Tables\Columns\TextColumn::make('deadline')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state))->sortable()
                 ->color(fn (JobCircular $r) => ($d = $r->daysLeft()) === null ? null : ($d < 0 ? 'gray' : ($d <= 3 ? 'danger' : 'success')))
-                ->description(fn (JobCircular $r) => ($d = $r->daysLeft()) === null ? null : ($d < 0 ? 'Expired' : "{$d} days left")),
+                ->description(fn (JobCircular $r) => ($d = $r->daysLeft()) === null ? null : ($d < 0 ? __('Expired') : ($d === 0 ? __('Last day') : \App\Support\Bangla::number($d).' '.__('days left')))),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->filters([
             Tables\Filters\SelectFilter::make('job_type')->options(JobCircular::TYPES),

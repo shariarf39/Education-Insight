@@ -46,7 +46,7 @@ class PollResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('question_bn')->label('Question')->searchable()->weight('semibold')->wrap(),
                 Tables\Columns\TextColumn::make('total_votes')->label('Votes')->numeric()->sortable(),
-                Tables\Columns\TextColumn::make('ends_at')->dateTime('d M Y, h:i A')->placeholder('Open-ended'),
+                Tables\Columns\TextColumn::make('ends_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->placeholder('Open-ended'),
                 Tables\Columns\IconColumn::make('open')->state(fn (Poll $r) => $r->isOpen())->boolean(),
                 Tables\Columns\ToggleColumn::make('is_active'),
             ])

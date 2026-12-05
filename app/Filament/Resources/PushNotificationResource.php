@@ -54,7 +54,7 @@ class PushNotificationResource extends Resource
             Tables\Columns\TextColumn::make('title')->weight('semibold'),
             Tables\Columns\TextColumn::make('message')->limit(60),
             Tables\Columns\TextColumn::make('status')->badge()->color(fn ($state) => ['sent' => 'success', 'failed' => 'danger'][$state] ?? 'gray'),
-            Tables\Columns\TextColumn::make('sent_at')->dateTime('d M, h:i A')->placeholder('—'),
+            Tables\Columns\TextColumn::make('sent_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->placeholder('—'),
             Tables\Columns\TextColumn::make('user.name')->label('By'),
         ])->actions([
             Tables\Actions\Action::make('send')->icon('heroicon-o-paper-airplane')->color('success')->requiresConfirmation()

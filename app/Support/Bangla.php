@@ -18,6 +18,8 @@ class Bangla
 
     public const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 
+    public const MONTHS_SHORT = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
+
     public const DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
 
     public const BANGLA_MONTHS = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
@@ -76,6 +78,34 @@ class Bangla
         };
 
         return $period.' '.self::digits($date->format('g:i'));
+    }
+
+    /** Compact date + time for admin tables: "৪ ডিসে ২০২৬, রাত ১০:৪৫" / "04 Dec 2026, 10:45 PM". */
+    public static function short(CarbonInterface|string|null $date, ?string $locale = null): string
+    {
+        if (! $date) {
+            return '';
+        }
+        $date = $date instanceof CarbonInterface ? $date : Carbon::parse($date);
+        if (($locale ?? app()->getLocale()) !== 'bn') {
+            return $date->format('d M Y, h:i A');
+        }
+        $month = self::MONTHS_SHORT[$date->month - 1];
+
+        return self::digits($date->day).' '.$month.' '.self::digits($date->year).', '.self::time($date);
+    }
+
+    /** Compact date for admin tables: "৪ ডিসে ২০২৬" / "04 Dec 2026". */
+    public static function shortDate(CarbonInterface|string|null $date, ?string $locale = null): string
+    {
+        if (! $date) {
+            return '';
+        }
+        $date = $date instanceof CarbonInterface ? $date : Carbon::parse($date);
+
+        return ($locale ?? app()->getLocale()) === 'bn'
+            ? self::digits($date->day).' '.self::MONTHS_SHORT[$date->month - 1].' '.self::digits($date->year)
+            : $date->format('d M Y');
     }
 
     /** Localised date for either language. */

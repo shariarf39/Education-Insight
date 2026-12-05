@@ -48,7 +48,7 @@ class GalleryResource extends Resource
         return $table->defaultSort('published_at', 'desc')->columns([
             Tables\Columns\SpatieMediaLibraryImageColumn::make('photos')->collection('photos')->conversion('thumb')->limit(3)->stacked()->circular(),
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->weight('semibold'),
-            Tables\Columns\TextColumn::make('published_at')->dateTime('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('published_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->sortable(),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()]);
     }

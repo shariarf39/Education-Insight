@@ -68,13 +68,24 @@ class AppServiceProvider extends ServiceProvider
 
         // Friendlier tables: striped rows, sensible page sizes, remembered filters/search/sort.
         \Filament\Tables\Table::configureUsing(fn (\Filament\Tables\Table $table) => $table
-            ->striped()
             ->paginated([10, 25, 50, 100])
             ->defaultPaginationPageOption(10)
             ->persistFiltersInSession()
             ->persistSearchInSession()
             ->persistSortInSession()
-            ->emptyStateDescription(null));
+            ->filtersTriggerAction(fn ($action) => $action->button()->label(__('Filters')))
+            ->emptyStateIcon('heroicon-o-inbox-stack')
+            ->emptyStateHeading(fn () => __('Nothing here yet'))
+            ->emptyStateDescription(fn () => __('Use the “New” button above to add the first item.')));
+
+        // Compact row actions: icon buttons with tooltips (cleaner, modern tables).
+        foreach ([\Filament\Tables\Actions\EditAction::class, \Filament\Tables\Actions\ViewAction::class, \Filament\Tables\Actions\DeleteAction::class,
+            \Filament\Tables\Actions\RestoreAction::class, \Filament\Tables\Actions\ForceDeleteAction::class, \Filament\Tables\Actions\ReplicateAction::class] as $rowAction) {
+            $rowAction::configureUsing(fn ($action) => $action->iconButton()->tooltip(fn ($action) => $action->getLabel()));
+        }
+        // "New …" buttons get a plus icon; modals slide in from the side for comfortable editing.
+        \Filament\Actions\CreateAction::configureUsing(fn ($action) => $action->icon('heroicon-m-plus'));
+        \Filament\Tables\Actions\CreateAction::configureUsing(fn ($action) => $action->icon('heroicon-m-plus'));
         \Illuminate\Support\Facades\Blade::directive('bn', fn ($e) => "<?php echo e(bn($e)); ?>");
 
         // Any change to site-structure content invalidates cached fragments.

@@ -12,6 +12,8 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditPost extends EditRecord
 {
+    use Concerns\WriterTools;
+
     protected static string $resource = PostResource::class;
 
     public ?string $lockedByName = null;
@@ -63,6 +65,8 @@ class EditPost extends EditRecord
         $service = app(PostService::class);
 
         return [
+            $this->headerSaveAction('save', __('Save changes')),
+            $this->focusModeAction(),
             Actions\Action::make('preview')->icon('heroicon-o-eye')->color('gray')
                 ->url(fn () => $this->record->url('bn').($this->record->isPublished() ? '' : '?preview=1'), shouldOpenInNewTab: true),
 
@@ -116,6 +120,11 @@ class EditPost extends EditRecord
                 Actions\DeleteAction::make(),
             ]),
         ];
+    }
+
+    protected function getSaveFormAction(): Actions\Action
+    {
+        return parent::getSaveFormAction()->label(__('Save changes'))->icon('heroicon-m-check');
     }
 
     protected function mutateFormDataBeforeSave(array $data): array

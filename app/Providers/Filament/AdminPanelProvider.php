@@ -96,6 +96,7 @@ class AdminPanelProvider extends PanelProvider
             // Topbar: quick actions + language switch
             ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE, fn () => view('filament.hooks.topbar-actions'))
             // Sidebar footer: help + version
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.hooks.mobile-script'))
             ->renderHook(PanelsRenderHook::SIDEBAR_NAV_END, fn () => view('filament.hooks.sidebar-footer'))
             // Branded login page
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn () => '<p class="ei-login-note">'.e(__('For reporters, editors and administrators only.')).'</p>')

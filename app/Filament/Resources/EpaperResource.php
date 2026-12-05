@@ -40,7 +40,7 @@ class EpaperResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->defaultSort('date', 'desc')->columns([
-            Tables\Columns\TextColumn::make('date')->date('d M Y')->sortable()->weight('semibold'),
+            Tables\Columns\TextColumn::make('date')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state))->sortable()->weight('semibold'),
             Tables\Columns\TextColumn::make('title'),
             Tables\Columns\TextColumn::make('pages_count')->label('Pages')->state(fn (Epaper $r) => $r->getMedia('pages')->count()),
             Tables\Columns\ToggleColumn::make('is_published'),

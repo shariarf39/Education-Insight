@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListMenus extends ListRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = MenuResource::class;
 
     protected function getHeaderActions(): array

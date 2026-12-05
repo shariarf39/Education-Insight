@@ -9,7 +9,21 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreatePost extends CreateRecord
 {
+    use Concerns\WriterTools;
+
     protected static string $resource = PostResource::class;
+
+    protected static bool $canCreateAnother = false;
+
+    protected function getHeaderActions(): array
+    {
+        return [$this->focusModeAction(), $this->headerSaveAction('create', __('Save story'))];
+    }
+
+    protected function getCreateFormAction(): \Filament\Actions\Action
+    {
+        return parent::getCreateFormAction()->label(__('Save story'))->icon('heroicon-m-check');
+    }
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {

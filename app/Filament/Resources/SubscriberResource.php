@@ -42,7 +42,7 @@ class SubscriberResource extends Resource
             Tables\Columns\TextColumn::make('email')->searchable()->copyable(),
             Tables\Columns\TextColumn::make('name')->searchable(),
             Tables\Columns\IconColumn::make('is_active')->boolean(),
-            Tables\Columns\TextColumn::make('created_at')->label('Subscribed')->dateTime('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('created_at')->label('Subscribed')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->sortable(),
         ])->filters([Tables\Filters\TernaryFilter::make('is_active')->default(true)])
             ->headerActions([
                 Tables\Actions\Action::make('export')->label('Export CSV')->icon('heroicon-o-arrow-down-tray')

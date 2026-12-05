@@ -48,7 +48,7 @@ class NoticeResource extends Resource
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->limit(70)->weight('semibold'),
             Tables\Columns\TextColumn::make('notice_type')->badge()->formatStateUsing(fn ($state) => Notice::TYPES[$state] ?? $state),
             Tables\Columns\TextColumn::make('organisation')->toggleable(),
-            Tables\Columns\TextColumn::make('notice_date')->date('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('notice_date')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state))->sortable(),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->filters([Tables\Filters\SelectFilter::make('notice_type')->options(Notice::TYPES)])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])

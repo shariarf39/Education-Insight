@@ -35,7 +35,7 @@ class RevisionsRelationManager extends RelationManager
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                Tables\Columns\TextColumn::make('created_at')->label('When')->dateTime('d M Y, h:i:s A'),
+                Tables\Columns\TextColumn::make('created_at')->label('When')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state)),
                 Tables\Columns\TextColumn::make('user.name')->label('By'),
                 Tables\Columns\TextColumn::make('note')->badge()->color(fn (PostRevision $r) => $r->is_autosave ? 'warning' : 'gray'),
                 Tables\Columns\TextColumn::make('data.title_bn')->label('Headline')->limit(60),

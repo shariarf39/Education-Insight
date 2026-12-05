@@ -48,7 +48,7 @@ class CategoryResource extends Resource
                 SpatieMediaLibraryFileUpload::make('thumbnail')->collection('thumbnail')->image()->imageEditor()->helperText(__('Shown in the mega-menu.')),
                 Forms\Components\TextInput::make('order')->numeric()->default(0),
             ]),
-            Forms\Components\Section::make(__('Visibility & SEO'))->columns(3)->schema([
+            Forms\Components\Section::make(__('Visibility & SEO'))->icon('heroicon-o-eye')->columns(3)->schema([
                 Forms\Components\Toggle::make('is_active')->default(true),
                 Forms\Components\Toggle::make('show_in_menu')->default(true),
                 Forms\Components\Toggle::make('show_on_homepage')->default(true),

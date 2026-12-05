@@ -37,7 +37,7 @@ class LoginHistoryResource extends Resource
         return $table->defaultSort('created_at', 'desc')
             ->modifyQueryUsing(fn ($query) => $query->with('user'))
             ->columns([
-                Tables\Columns\TextColumn::make('created_at')->dateTime('d M Y, h:i:s A')->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->sortable(),
                 Tables\Columns\TextColumn::make('user.name')->searchable(),
                 Tables\Columns\IconColumn::make('successful')->boolean(),
                 Tables\Columns\TextColumn::make('ip')->searchable(),

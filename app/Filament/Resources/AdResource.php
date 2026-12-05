@@ -58,7 +58,7 @@ class AdResource extends Resource
                 Tables\Columns\TextColumn::make('impressions')->numeric()->sortable(),
                 Tables\Columns\TextColumn::make('clicks')->numeric()->sortable(),
                 Tables\Columns\TextColumn::make('ctr')->label('CTR')->state(fn (Ad $r) => $r->ctr().'%'),
-                Tables\Columns\TextColumn::make('ends_at')->dateTime('d M Y')->placeholder('No end')
+                Tables\Columns\TextColumn::make('ends_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->placeholder('No end')
                     ->color(fn (Ad $r) => $r->ends_at?->isPast() ? 'danger' : null),
                 Tables\Columns\ToggleColumn::make('is_active'),
             ])

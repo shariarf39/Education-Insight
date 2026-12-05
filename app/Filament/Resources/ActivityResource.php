@@ -48,7 +48,7 @@ class ActivityResource extends Resource
         return $table->defaultSort('created_at', 'desc')
             ->modifyQueryUsing(fn ($query) => $query->with('causer'))
             ->columns([
-                Tables\Columns\TextColumn::make('created_at')->dateTime('d M Y, h:i:s A')->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->sortable(),
                 Tables\Columns\TextColumn::make('causer.name')->label('User')->placeholder('System'),
                 Tables\Columns\TextColumn::make('event')->badge()->color(fn ($state) => ['created' => 'success', 'updated' => 'info', 'deleted' => 'danger'][$state] ?? 'gray'),
                 Tables\Columns\TextColumn::make('subject_type')->label('Record')->formatStateUsing(fn ($state, $record) => class_basename($state).' #'.$record->subject_id),

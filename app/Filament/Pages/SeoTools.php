@@ -52,16 +52,16 @@ class SeoTools extends Page implements HasForms
         ])->map(fn ($url, $label) => "<li><strong>{$label}:</strong> <a href=\"{$url}\" target=\"_blank\" class=\"text-primary-600 underline\">{$url}</a></li>")->implode('');
 
         return $form->statePath('data')->schema([
-            Forms\Components\Section::make(__('Default meta (used when an editor leaves SEO fields blank)'))->schema([
+            Forms\Components\Section::make(__('Default meta (used when an editor leaves SEO fields blank)'))->icon('heroicon-o-document-magnifying-glass')->schema([
                 Forms\Components\TextInput::make('default_seo_title')->maxLength(70),
                 Forms\Components\Textarea::make('default_seo_description')->maxLength(160),
                 Forms\Components\TextInput::make('default_seo_keywords'),
             ]),
-            Forms\Components\Section::make(__('robots.txt'))->schema([
+            Forms\Components\Section::make(__('robots.txt'))->icon('heroicon-o-command-line')->schema([
                 Forms\Components\Textarea::make('robots_txt')->rows(10)->extraInputAttributes(['class' => 'font-mono'])
                     ->helperText(__('{APP_URL} is replaced with the site URL.')),
             ]),
-            Forms\Components\Section::make(__('Sitemaps, feeds & structured data'))->schema([
+            Forms\Components\Section::make(__('Sitemaps, feeds & structured data'))->icon('heroicon-o-map')->schema([
                 Forms\Components\Placeholder::make('links')->hiddenLabel()->content(new HtmlString("<ul class='space-y-1 text-sm'>{$links}</ul>")),
                 Forms\Components\Placeholder::make('schema')->hiddenLabel()->content('Structured data emitted automatically: NewsArticle, BreadcrumbList, NewsMediaOrganization, WebSite + SearchAction, VideoObject, JobPosting, Person. Organisation details come from Settings → General.'),
             ]),

@@ -21,8 +21,10 @@ class EditorConfig
             'statusbar' => true,
             'elementpath' => false,
             'branding' => false,
-            'toolbar_mode' => 'wrap',
-            'min_height' => 520,
+            'toolbar_mode' => 'sliding',   // one compact row; extra tools open from the ⋯ button
+            'toolbar_sticky' => true,
+            'toolbar_sticky_offset' => 60,
+            'min_height' => 680,
             'autoresize_bottom_margin' => 40,
             'browser_spellcheck' => true,
             'contextmenu' => 'link image table',

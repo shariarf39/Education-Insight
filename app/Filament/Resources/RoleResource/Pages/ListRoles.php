@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListRoles extends ListRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = RoleResource::class;
 
     protected function getHeaderActions(): array

@@ -22,6 +22,11 @@ class PostService
     /** Normalise fields before save: slug, sanitised HTML, reading time. */
     public function prepare(Post $post): void
     {
+        foreach (['title_bn', 'title_en', 'shoulder_bn', 'shoulder_en'] as $field) {
+            if (filled($post->{$field})) {
+                $post->{$field} = trim(preg_replace('/\s+/u', ' ', $post->{$field}));
+            }
+        }
         if (blank($post->slug)) {
             $post->slug = Bangla::slug($post->title_bn, (bool) setting('transliterate_slugs', false));
         } else {

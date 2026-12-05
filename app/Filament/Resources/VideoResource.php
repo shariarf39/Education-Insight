@@ -46,7 +46,7 @@ class VideoResource extends Resource
         return $table->defaultSort('published_at', 'desc')->columns([
             Tables\Columns\ImageColumn::make('thumb')->label('')->state(fn (Video $r) => $r->thumbnail())->width(96)->height(54),
             Tables\Columns\TextColumn::make('title_bn')->label('Title')->searchable()->weight('semibold')->limit(60),
-            Tables\Columns\TextColumn::make('published_at')->dateTime('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('published_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::short($state))->sortable(),
             Tables\Columns\ToggleColumn::make('is_featured'),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])

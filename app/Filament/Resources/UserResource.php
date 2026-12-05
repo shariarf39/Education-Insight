@@ -33,7 +33,7 @@ class UserResource extends Resource
     public static function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\Section::make(__('Account'))->columns(2)->schema([
+            Forms\Components\Section::make(__('Account'))->icon('heroicon-o-user-circle')->columns(2)->schema([
                 Forms\Components\TextInput::make('name')->label('Name (Bangla)')->required(),
                 Forms\Components\TextInput::make('name_en')->label('Name (English)'),
                 Forms\Components\TextInput::make('email')->email()->required()->unique(ignoreRecord: true),
@@ -49,7 +49,7 @@ class UserResource extends Resource
                     ->visible(fn () => auth()->user()->can('update_role')),
                 Forms\Components\Toggle::make('is_active')->default(true)->inline(false),
             ]),
-            Forms\Components\Section::make(__('Reporter profile'))->columns(2)->schema([
+            Forms\Components\Section::make(__('Reporter profile'))->icon('heroicon-o-identification')->columns(2)->schema([
                 Forms\Components\Toggle::make('is_reporter')->label('Show as reporter / writer (byline, profile page)')->columnSpanFull(),
                 SpatieMediaLibraryFileUpload::make('avatar')->collection('avatar')->image()->avatar()->imageEditor()->circleCropper(),
                 Forms\Components\Group::make([
@@ -74,7 +74,7 @@ class UserResource extends Resource
                 Tables\Columns\TextColumn::make('type')->badge()->color(fn ($state) => $state === 'staff' ? 'primary' : 'gray'),
                 Tables\Columns\IconColumn::make('is_reporter')->boolean()->label('Reporter'),
                 Tables\Columns\IconColumn::make('2fa')->label('2FA')->state(fn (User $r) => $r->hasTwoFactorEnabled())->boolean(),
-                Tables\Columns\TextColumn::make('last_login_at')->since()->sortable()->placeholder('Never'),
+                Tables\Columns\TextColumn::make('last_login_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::ago($state))->sortable()->placeholder('Never'),
                 Tables\Columns\ToggleColumn::make('is_active'),
             ])
             ->filters([

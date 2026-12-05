@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Storage;
 
 class ManageMedia extends ManageRecords
 {
+    use \App\Filament\Concerns\HasPageDescription;
+
     protected static string $resource = MediaResource::class;
 
     protected function getHeaderActions(): array

@@ -50,7 +50,7 @@ class ResultResource extends Resource
             Tables\Columns\TextColumn::make('exam')->badge()->formatStateUsing(fn ($state) => Result::EXAMS[$state] ?? $state),
             Tables\Columns\TextColumn::make('year'),
             Tables\Columns\TextColumn::make('pass_rate')->suffix('%'),
-            Tables\Columns\TextColumn::make('result_date')->date('d M Y')->sortable(),
+            Tables\Columns\TextColumn::make('result_date')->formatStateUsing(fn ($state) => \App\Support\Bangla::shortDate($state))->sortable(),
             Tables\Columns\ToggleColumn::make('is_active'),
         ])->filters([Tables\Filters\SelectFilter::make('exam')->options(Result::EXAMS)])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])

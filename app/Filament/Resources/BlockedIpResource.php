@@ -37,7 +37,7 @@ class BlockedIpResource extends Resource
         return $table->columns([
             Tables\Columns\TextColumn::make('ip')->searchable(),
             Tables\Columns\TextColumn::make('reason'),
-            Tables\Columns\TextColumn::make('created_at')->since(),
+            Tables\Columns\TextColumn::make('created_at')->formatStateUsing(fn ($state) => \App\Support\Bangla::ago($state)),
         ])->actions([Tables\Actions\DeleteAction::make()->label('Unblock')]);
     }
 
