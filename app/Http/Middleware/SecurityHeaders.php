@@ -25,7 +25,8 @@ class SecurityHeaders
         if (! $request->is(config('portal.admin_path').'*', 'livewire/*') && ! app()->isLocal()) {
             $response->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'",
-                "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://connect.facebook.net https://challenges.cloudflare.com https://cdn.onesignal.com https://*.adtrafficquality.google",
+                // 'unsafe-eval' is required by Alpine.js (it compiles x-show / x-data expressions at runtime).
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://connect.facebook.net https://challenges.cloudflare.com https://cdn.onesignal.com https://*.adtrafficquality.google",
                 "style-src 'self' 'unsafe-inline'",
                 "img-src 'self' data: blob: https:",
                 "font-src 'self' data:",
