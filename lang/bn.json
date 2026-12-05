@@ -471,5 +471,19 @@
     "Draft autosaved at": "খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত:",
     "stored as a revision; click Save to apply.": "সংশোধন হিসেবে রাখা হয়েছে; প্রয়োগ করতে সংরক্ষণ চাপুন।",
     "Autosave is on: a draft revision is stored every 30 seconds while you edit.": "অটোসেভ চালু: সম্পাদনার সময় প্রতি ৩০ সেকেন্ডে একটি খসড়া সংশোধন সংরক্ষিত হয়।",
-    "Forgot password?": "পাসওয়ার্ড ভুলে গেছেন?"
+    "Forgot password?": "পাসওয়ার্ড ভুলে গেছেন?",
+    "Key points (এক নজরে)": "এক নজরে (মূল পয়েন্ট)",
+    "One short point per line": "প্রতিটি লাইনে একটি সংক্ষিপ্ত পয়েন্ট",
+    "Add key point": "পয়েন্ট যোগ করুন",
+    "Shown in a highlighted \"At a glance\" box at the top of the story.": "সংবাদের শুরুতে \"এক নজরে\" বক্সে দেখাবে।",
+    "Related stories (hand-picked)": "সংশ্লিষ্ট সংবাদ (নিজে বাছাই)",
+    "Shown first under \"Read more\". Leave empty for automatic suggestions.": "\"আরও পড়ুন\" অংশে প্রথমে দেখাবে। ফাঁকা রাখলে স্বয়ংক্রিয়ভাবে বাছাই হবে।",
+    "Source & corrections": "সূত্র ও সংশোধনী",
+    "Source name": "সূত্রের নাম",
+    "Source link": "সূত্রের লিংক",
+    "e.g. Ministry of Education press release": "যেমন: শিক্ষা মন্ত্রণালয়ের প্রেস বিজ্ঞপ্তি",
+    "Correction note (public)": "সংশোধনী (পাঠকেরা দেখবেন)",
+    "If the story was corrected after publishing, explain what changed. It is shown to readers.": "প্রকাশের পর সংবাদে কোনো সংশোধন হলে কী বদলানো হয়েছে লিখুন। এটি পাঠকেরা দেখবেন।",
+    "Corrected at": "সংশোধনের সময়",
+    "Highlights": "এক নজরে"
 }

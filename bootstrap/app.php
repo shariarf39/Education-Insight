@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'locale' => SetLocale::class,
             '2fa' => EnsureTwoFactorVerified::class,
+            'page.cache' => \App\Http\Middleware\CachePublicPage::class,
         ]);
         $middleware->trustProxies(at: '*');
     })

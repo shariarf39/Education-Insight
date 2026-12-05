@@ -24,6 +24,7 @@ class HomeController extends Controller
             'jsonLd' => [Seo::organization(), Seo::website()],
         ]);
 
+
         return view('public.home', compact('sections', 'seo'));
     }
 

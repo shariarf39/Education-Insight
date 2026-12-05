@@ -115,5 +115,5 @@ $public = function () use ($reserved) {
         ->where('category', "(?!(?:$reserved)(?![^/]))[^/]+")->name('category');
 };
 
-Route::prefix('en')->name('en.')->middleware('locale:en')->group($public);
-Route::middleware('locale:bn')->group($public);
+Route::prefix('en')->name('en.')->middleware(['locale:en', 'page.cache'])->group($public);
+Route::middleware(['locale:bn', 'page.cache'])->group($public);

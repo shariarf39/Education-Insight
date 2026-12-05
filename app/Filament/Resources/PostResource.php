@@ -90,6 +90,10 @@ class PostResource extends Resource
                                 ->inline(false),
                         ]),
                         Forms\Components\Textarea::make('excerpt_bn')->label('Summary / excerpt')->rows(2)->maxLength(500)->live(onBlur: true),
+                        Forms\Components\Repeater::make('highlights')->label('Key points (এক নজরে)')
+                            ->simple(Forms\Components\TextInput::make('point')->required()->maxLength(220)->placeholder(__('One short point per line')))
+                            ->addActionLabel(__('Add key point'))->maxItems(6)->reorderable()->collapsible()->defaultItems(0)
+                            ->helperText(__('Shown in a highlighted "At a glance" box at the top of the story.')),
                         TinyEditor::make('body_bn')->label('Body')->profile('news')->fileAttachmentsDisk('public')->fileAttachmentsDirectory('editor')
                             ->minHeight(480)->required()->columnSpanFull(),
                     ]),
@@ -169,6 +173,20 @@ class PostResource extends Resource
                     Forms\Components\Select::make('reporters')->relationship('reporters', 'name', fn (Builder $query) => $query->where('type', 'staff'))
                         ->multiple()->preload()->searchable()->default(fn () => auth()->user()?->is_reporter ? [auth()->id()] : []),
                     Forms\Components\TextInput::make('location')->label('Dateline / location')->placeholder('ঢাকা'),
+                    Forms\Components\Select::make('related_ids')->label('Related stories (hand-picked)')->multiple()->searchable()->maxItems(4)
+                        ->getSearchResultsUsing(fn (string $search, ?Post $record) => Post::published()->when($record, fn ($q) => $q->whereKeyNot($record->id))
+                            ->where(fn ($q) => $q->where('title_bn', 'like', "%{$search}%")->orWhere('title_en', 'like', "%{$search}%"))
+                            ->latest('published_at')->limit(20)->pluck('title_bn', 'id'))
+                        ->getOptionLabelsUsing(fn (array $values) => Post::whereIn('id', $values)->pluck('title_bn', 'id')->all())
+                        ->helperText(__('Shown first under "Read more". Leave empty for automatic suggestions.')),
+                ]),
+                Forms\Components\Section::make(__('Source & corrections'))->collapsible()->collapsed(fn (?Post $record) => ! ($record?->source_name || $record?->correction_note))->schema([
+                    Forms\Components\TextInput::make('source_name')->label('Source name')->placeholder(__('e.g. Ministry of Education press release'))->maxLength(255),
+                    Forms\Components\TextInput::make('source_url')->label('Source link')->url()->maxLength(500),
+                    Forms\Components\Textarea::make('correction_note')->label('Correction note (public)')->rows(2)
+                        ->helperText(__('If the story was corrected after publishing, explain what changed. It is shown to readers.')),
+                    Forms\Components\DateTimePicker::make('corrected_at')->label('Corrected at')->seconds(false)->native(false)
+                        ->visible(fn (Get $get) => filled($get('correction_note'))),
                 ]),
                 Forms\Components\Section::make(__('Flags'))->columns(2)->schema(
                     collect(Post::FLAGS)->map(fn ($label, $field) => Forms\Components\Toggle::make($field)->label(__($label))
@@ -176,7 +194,7 @@ class PostResource extends Resource
                         ->disabled(fn () => in_array($field, ['is_breaking', 'is_lead', 'is_featured'], true) && ! auth()->user()?->can('publish_post')))
                         ->values()->all()
                 ),
-            ])->columnSpan(['lg' => 1])->extraAttributes(['class' => 'ei-sticky', 'style' => 'align-self: start']),
+            ])->columnSpan(['lg' => 1]),
         ])->columns(3);
     }
 

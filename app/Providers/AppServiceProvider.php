@@ -61,15 +61,19 @@ class AppServiceProvider extends ServiceProvider
         \Filament\Actions\StaticAction::configureUsing(fn ($c) => $c->translateLabel());
         \Filament\Infolists\Components\Entry::configureUsing(fn ($c) => $c->translateLabel());
 
+        // Newsroom editor (TinyMCE "news" profile): article-like canvas, styles, colours, captions…
+        \AmidEsfahani\FilamentTinyEditor\TinyEditor::configureUsing(function (\AmidEsfahani\FilamentTinyEditor\TinyEditor $editor) {
+            $editor->setCustomConfigs(fn () => (fn () => $this->profile)->call($editor) === 'news' ? \App\Support\EditorConfig::news() : []);
+        });
+
         // Friendlier tables: striped rows, sensible page sizes, remembered filters/search/sort.
         \Filament\Tables\Table::configureUsing(fn (\Filament\Tables\Table $table) => $table
             ->striped()
             ->paginated([10, 25, 50, 100])
-            ->defaultPaginationPageOption(25)
+            ->defaultPaginationPageOption(10)
             ->persistFiltersInSession()
             ->persistSearchInSession()
             ->persistSortInSession()
-            ->deferLoading()
             ->emptyStateDescription(null));
         \Illuminate\Support\Facades\Blade::directive('bn', fn ($e) => "<?php echo e(bn($e)); ?>");
 

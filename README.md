@@ -46,6 +46,19 @@ The project is set up to run at **http://localhost/Client_project/Education_Insi
 - Livewire's script and update URLs get the sub-folder prefix automatically (`App\Http\Middleware\SubfolderLivewireFix`).
 - At a domain root (production), set `APP_URL` and `ASSET_URL` to the domain and rebuild. Nothing else changes.
 
+### Performance checklist
+
+- **OPcache must be on.** XAMPP ships with it off: enable `zend_extension=opcache` and `opcache.enable=1` in `php.ini`, then restart Apache. This alone makes pages 3–5× faster.
+- **Apache:** enable `mod_deflate`, `mod_expires` and `mod_headers`. `public/.htaccess` already holds the gzip and 1-year asset-cache rules.
+- **Build caches:**
+  ```bash
+  php artisan config:cache && php artisan event:cache && php artisan view:cache && php artisan filament:optimize
+  ```
+  Re-run `php artisan config:cache` after **every** `.env` change. To clear everything, use `php artisan optimize:clear`.
+- ⚠️ **Do not run `php artisan route:cache`, and don't use `php artisan optimize`, because it includes route caching.** The compiled route matcher breaks the category catch-all routes, and the homepage returns 500.
+- **Full-page cache:** anonymous visitors get cached HTML for 2 minutes. The response header shows `X-Page-Cache: HIT/MISS`. Publishing or editing anything clears it immediately. Logged-in users, previews, search and pages showing flash messages are never cached.
+- **Admin:** SPA navigation (no full reload between pages, except editor screens) and 10 rows per table page by default.
+
 ### Demo photos
 
 `php artisan portal:fetch-demo-photos` downloads Creative-Commons photos from Wikimedia Commons, grouped by topic. `db:seed` runs it automatically. Each photo's author and licence are saved to `storage/app/demo-assets/photos/credits.json` and shown as the article's photo credit. If there's no internet, the seeders fall back to generated illustrations. Replace demo photos with your own before launch.

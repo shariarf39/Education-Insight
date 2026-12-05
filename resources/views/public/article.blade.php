@@ -101,10 +101,47 @@
                 @endif
             </figure>
 
+            {{-- At a glance (key points) --}}
+            @php($points = collect($post->highlights ?? [])->map(fn ($p) => is_array($p) ? ($p['point'] ?? '') : $p)->filter()->values())
+            @if ($points->isNotEmpty() && (is_bn() || blank($post->body_en)))
+                <aside class="mt-6 overflow-hidden rounded-2xl border border-teal/25 bg-gradient-to-br from-teal/5 to-gold/5 dark:border-teal/40 dark:from-teal/10 dark:to-transparent" aria-label="{{ t('এক নজরে', 'At a glance') }}">
+                    <h2 class="flex items-center gap-2 bg-teal px-5 py-2.5 text-base font-bold text-white">
+                        <x-ui-icon name="bolt" class="h-4 w-4 text-gold-light"/>{{ t('এক নজরে', 'At a glance') }}
+                    </h2>
+                    <ul class="space-y-2.5 px-5 py-4">
+                        @foreach ($points as $point)
+                            <li class="flex gap-3 leading-relaxed text-ink-700 dark:text-slate-200">
+                                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold"></span><span>{{ $point }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </aside>
+            @endif
+
             {{-- Body --}}
             <div class="article-body mt-6" data-article-text>
                 {!! $rendered !!}
             </div>
+
+            {{-- Source & corrections --}}
+            @if ($post->source_name || $post->source_url)
+                <p class="mt-6 flex flex-wrap items-center gap-2 border-t border-ink-200 pt-4 text-sm text-ink-500 dark:border-slate-800">
+                    <span class="font-semibold text-ink-700 dark:text-slate-300">{{ t('সূত্র', 'Source') }}:</span>
+                    @if ($post->source_url)
+                        <a href="{{ $post->source_url }}" target="_blank" rel="noopener nofollow" class="text-teal underline underline-offset-2 hover:text-brand">{{ $post->source_name ?: parse_url($post->source_url, PHP_URL_HOST) }} ↗</a>
+                    @else
+                        <span>{{ $post->source_name }}</span>
+                    @endif
+                </p>
+            @endif
+            @if ($post->correction_note)
+                <div class="mt-6 rounded-xl border-l-4 border-gold bg-gold/10 px-5 py-4 text-sm" role="note">
+                    <p class="font-bold text-ink dark:text-white">{{ t('সংশোধনী', 'Correction') }}
+                        @if ($post->corrected_at)<span class="font-normal text-ink-500">· {{ local_date($post->corrected_at, true) }}</span>@endif
+                    </p>
+                    <p class="mt-1 text-ink-700 dark:text-slate-300">{{ $post->correction_note }}</p>
+                </div>
+            @endif
 
             {{-- Live blog --}}
             @if ($post->is_live)

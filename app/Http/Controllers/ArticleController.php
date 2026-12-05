@@ -38,12 +38,18 @@ class ArticleController extends Controller
         }
 
         $related = ContentCache::remember('related:'.$post->id, 900, function () use ($post) {
-            $tagIds = $post->tags->pluck('id');
+            // Hand-picked stories first (in the editor's order), then automatic suggestions.
+            $picked = collect($post->related_ids ?? [])->map(fn ($id) => (int) $id)->filter()->values();
+            $manual = $picked->isEmpty() ? collect() : Post::published()->card()->whereIn('id', $picked)->get()
+                ->sortBy(fn ($p) => $picked->search($p->id))->values();
 
-            return Post::published()->card()->whereKeyNot($post->id)
+            $tagIds = $post->tags->pluck('id');
+            $auto = Post::published()->card()->whereKeyNot($post->id)->whereNotIn('id', $manual->pluck('id'))
                 ->where(fn ($q) => $q->where('primary_category_id', $post->primary_category_id)
                     ->when($tagIds->isNotEmpty(), fn ($q) => $q->orWhereHas('tags', fn ($t) => $t->whereIn('tags.id', $tagIds))))
-                ->latest('published_at')->limit(6)->get();
+                ->latest('published_at')->limit(max(0, 6 - $manual->count()))->get();
+
+            return $manual->concat($auto)->values();
         });
 
         $previous = Post::published()->select('id', 'title_bn', 'title_en', 'slug', 'slug_en', 'primary_category_id')->with('primaryCategory:id,slug')

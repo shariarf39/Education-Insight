@@ -36,10 +36,18 @@ return [
         // News article bodies from the rich text editor: tables, blockquotes, images, embeds.
         'news' => [
             'HTML.Doctype'             => 'HTML 4.01 Transitional',
-            'HTML.Allowed'             => 'h2,h3,h4,h5,div[class],b,strong,i,em,u,s,sub,sup,a[href|title|target|rel],ul,ol,li,p[style],br,hr,span[style],'
-                .'img[width|height|alt|src|title],blockquote[class|cite],table[class],thead,tbody,tr,th[colspan|rowspan],td[colspan|rowspan],caption,'
-                .'figure,figcaption,iframe[src|width|height|frameborder|allowfullscreen|allow|title],pre,code',
-            'CSS.AllowedProperties'    => 'font-weight,font-style,text-decoration,color,background-color,text-align,padding-left',
+            'HTML.Allowed'             => 'h2[style|class|id],h3[style|class|id],h4[style|class|id],h5[style],div[class|style],b,strong,i,em,u,s,sub,sup,mark,'
+                .'a[href|title|target|rel],ul[class|style],ol[class|style],li[style],p[style|class],br,hr,span[style|class],'
+                .'img[width|height|alt|src|title|class|style],blockquote[class|cite|style],'
+                .'table[class|style|border],thead,tbody,tfoot,tr[style],th[colspan|rowspan|style|scope],td[colspan|rowspan|style],caption,colgroup,col[style],'
+                .'figure[class|style],figcaption,iframe[src|width|height|frameborder|allowfullscreen|allow|title],pre,code',
+            'CSS.AllowedProperties'    => 'font-weight,font-style,font-size,text-decoration,color,background-color,text-align,line-height,'
+                .'padding-left,margin-left,width,height,vertical-align,border-collapse,float',
+            'CSS.MaxImgLength'         => null,
+            'HTML.MaxImgLength'        => null,
+            // Only our own style classes may be used (no arbitrary classes from pasted content).
+            'Attr.AllowedClasses'      => ['ei-lead', 'ei-highlight', 'ei-small', 'ei-box', 'ei-box-info', 'ei-box-success', 'ei-box-warning',
+                'ei-box-danger', 'ei-pullquote', 'ei-keypoints', 'ei-table-striped', 'image', 'ei-img-full', 'ei-img-left', 'ei-img-right'],
             'Attr.AllowedFrameTargets' => ['_blank'],
             'HTML.SafeIframe'          => true,
             'URI.SafeIframeRegexp'     => '%^(https?:)?//(www\.youtube(?:-nocookie)?\.com/embed/|player\.vimeo\.com/video/|www\.facebook\.com/plugins/|platform\.twitter\.com/|www\.google\.com/maps/embed)%',

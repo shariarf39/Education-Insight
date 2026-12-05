@@ -1,0 +1,55 @@
+/* TinyMCE content area — mirrors the published article so editors see what readers will see. */
+@font-face { font-family: 'Hind Siliguri'; font-weight: 400; src: url('../fonts/hind-siliguri-bengali-400-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 600; src: url('../fonts/hind-siliguri-bengali-600-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 700; src: url('../fonts/hind-siliguri-bengali-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 400; src: url('../fonts/hind-siliguri-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 700; src: url('../fonts/hind-siliguri-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Noto Serif Bengali'; font-weight: 400; src: url('../fonts/noto-serif-bengali-bengali-400-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Serif Bengali'; font-weight: 700; src: url('../fonts/noto-serif-bengali-bengali-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+
+body {
+    font-family: 'Noto Serif Bengali', 'Hind Siliguri', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #1E293B;
+    max-width: 780px;
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+    background: #fff;
+}
+h2, h3, h4 { font-family: 'Hind Siliguri', sans-serif; color: #0E2A5C; line-height: 1.35; margin: 1.6em 0 .6em; }
+h2 { font-size: 1.55em; border-left: 4px solid #B8913A; padding-left: .6em; }
+h3 { font-size: 1.3em; }
+h4 { font-size: 1.1em; color: #1B7A3A; }
+p { margin: 0 0 1.1em; }
+a { color: #1B7A3A; text-decoration: underline; text-underline-offset: 3px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: .3em 0; }
+li::marker { color: #B8913A; }
+hr { border: 0; border-top: 2px dashed #E2E8F0; margin: 2em 0; }
+img { max-width: 100%; height: auto; border-radius: 10px; }
+figure.image { margin: 1.5em 0; display: table; }
+figure.image img { display: block; }
+figure.image figcaption { font-family: 'Hind Siliguri', sans-serif; font-size: .8em; color: #64748B; padding-top: .45em; border-bottom: 1px solid #E2E8F0; padding-bottom: .45em; }
+iframe { max-width: 100%; border-radius: 10px; }
+
+blockquote { margin: 1.5em 0; padding: .9em 1.2em; border-left: 4px solid #0E2A5C; background: #F4F6FA; border-radius: 0 10px 10px 0; color: #334155; }
+
+/* ---- Ready-made styles (Formats ▸ Styles) ---- */
+p.ei-lead { font-family: 'Hind Siliguri', sans-serif; font-size: 1.22em; font-weight: 600; color: #0E2A5C; line-height: 1.7; }
+.ei-highlight, mark { background: #FFF1B8; color: inherit; padding: .05em .25em; border-radius: 3px; }
+.ei-small { font-size: .85em; color: #64748B; }
+.ei-box { margin: 1.5em 0; padding: 1em 1.25em; border-radius: 12px; border-left: 5px solid; }
+.ei-box > :last-child { margin-bottom: 0; }
+.ei-box-info { background: #EEF4FC; border-color: #1C78C8; }
+.ei-box-success { background: #EAF6EE; border-color: #1B7A3A; }
+.ei-box-warning { background: #FFF7E6; border-color: #B8913A; }
+.ei-box-danger { background: #FDECEE; border-color: #D7263D; }
+blockquote.ei-pullquote { border: 0; border-top: 3px solid #B8913A; border-bottom: 3px solid #B8913A; background: none; border-radius: 0; text-align: center; font-family: 'Hind Siliguri', sans-serif; font-size: 1.35em; font-weight: 600; color: #0E2A5C; padding: 1em 1.5em; }
+ul.ei-keypoints { list-style: none; padding: 1em 1.25em; background: #F4F6FA; border-radius: 12px; border: 1px solid #E2E8F0; }
+ul.ei-keypoints li { padding-left: 1.6em; position: relative; }
+ul.ei-keypoints li::before { content: '✔'; position: absolute; left: 0; color: #1B7A3A; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-family: 'Hind Siliguri', sans-serif; font-size: .9em; }
+table td, table th { border: 1px solid #E2E8F0; padding: .55em .75em; }
+table th, table thead td { background: #0E2A5C; color: #fff; font-weight: 600; }
+table.ei-table-striped tbody tr:nth-child(even) td { background: #F8FAFC; }

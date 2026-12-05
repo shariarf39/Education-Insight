@@ -47,8 +47,8 @@ return [
 
         // Newsroom profile: headings, tables, blockquote, images (uploaded to storage), YouTube/Facebook/X embeds.
         'news' => [
-            'plugins' => 'autoresize advlist autolink link image lists charmap preview anchor searchreplace wordcount visualblocks code fullscreen media table',
-            'toolbar' => 'undo redo | blocks | bold italic underline strikethrough | alignleft aligncenter alignright | numlist bullist | blockquote table hr | link image media | removeformat code fullscreen',
+            'plugins' => 'autoresize advlist autolink link image lists charmap preview anchor searchreplace wordcount visualblocks code fullscreen media table quickbars emoticons help',
+            'toolbar' => 'undo redo | blocks styles | bold italic underline strikethrough | forecolor backcolor | fontsize lineheight | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | blockquote hr | link image media table | charmap emoticons | removeformat searchreplace | preview code fullscreen',
             'upload_directory' => 'editor',
         ],
 

@@ -42,6 +42,40 @@ Log in with your email and password. If two-factor authentication (2FA) is on, e
      - *Trending*, *Live blog*, *Hide from homepage*, *Allow comments* and *Sponsored* do what their names say.
 7. Click **Create**.
 
+### Formatting a story professionally
+
+The editor shows the story with the website's fonts, so it looks exactly as readers will see it.
+
+**Basic formatting tools**
+- **Blocks:** Paragraph / H2 / H3 / H4. Use H2 for section titles inside the story; it gets a gold bar on the site.
+- **Text colour / highlight:** use the brand palette (navy, green, gold, red, blue). These colours stay readable in dark mode too.
+- **Font size and line height** for occasional emphasis. Keep the body at its default size.
+- **Images:** Insert image ▸ tick **Show caption** to add a caption under the photo. You can place images full-width, left or right.
+- **Tables:** use the first row as the header (it turns navy). Choose **Striped** for long tables.
+- **Quick toolbar:** select any text to get bold, colours, link, H2/H3 and quote buttons.
+- **Word count:** shown at the bottom of the editor.
+
+**Styles menu: ready-made blocks**
+| Style | Use it for |
+|---|---|
+| লিড অনুচ্ছেদ (Lead paragraph) | The first paragraph: larger, navy |
+| তথ্য বক্স — নীল | "Know this" information |
+| সফল/গুরুত্বপূর্ণ বক্স — সবুজ | Good news, key facts |
+| সতর্কতা বক্স — সোনালি | Warnings, deadlines |
+| জরুরি বক্স — লাল | Urgent alerts |
+| বড় উদ্ধৃতি (Pull quote) | A strong quote, centred with gold lines |
+| মূল পয়েন্ট তালিকা | A checklist with ✔ marks (select a bullet list first) |
+| হাইলাইট | A yellow marker on a phrase |
+
+**Story details (right-hand panel and Bangla tab)**
+- **এক নজরে (key points):** up to 6 short points, shown in a green box at the top of the story.
+- **Related stories:** pick up to 4 stories to show first under "আরও পড়ুন".
+- **সূত্র ও সংশোধনী:**
+  - Source name and link: shown after the story.
+  - Correction note: if you fix a published story, explain the change here. It is shown publicly with the date.
+
+Pasting from Word or other websites is cleaned automatically: unsafe code, odd fonts and foreign styles are removed.
+
 ### Workflow and statuses
 
 | Status | Who | Meaning |

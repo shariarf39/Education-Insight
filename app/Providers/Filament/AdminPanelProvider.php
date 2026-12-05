@@ -62,6 +62,12 @@ class AdminPanelProvider extends PanelProvider
             ->collapsedSidebarWidth('4.75rem')
             ->maxContentWidth(MaxWidth::Full)
             ->unsavedChangesAlerts()
+            // SPA navigation: page changes swap only the content (no full reload of CSS/JS).
+            // Screens with the TinyMCE editor always do a full load so the editor initialises cleanly.
+            ->spa()
+            ->spaUrlExceptions(fn (): array => collect(['posts', 'pages', 'notices', 'job-circulars', 'results'])
+                ->flatMap(fn ($r) => [url(config('portal.admin_path').'/'.$r.'/*'), url(config('portal.admin_path').'/'.$r)])
+                ->all())
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
