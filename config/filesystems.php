@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Off: its signed /storage/{path} route shadowed the public uploads (403 on hosts without the symlink).
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

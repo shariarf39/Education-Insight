@@ -27,6 +27,15 @@ use Illuminate\Support\Facades\Route;
 | Non-localised endpoints
 |--------------------------------------------------------------------------
 */
+// Uploaded images normally come straight from the public/storage symlink. Shared hosting often lacks
+// that link (or blocks symlink()), so serve those files through Laravel as a fallback.
+Route::get('storage/{path}', function (string $path) {
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    abort_if(str_contains($path, '..') || ! $disk->exists($path), 404);
+
+    return response()->file($disk->path($path), ['Cache-Control' => 'public, max-age=31536000, immutable']);
+})->where('path', '.*')->name('storage.fallback');
+
 Route::get('robots.txt', [SeoController::class, 'robots']);
 Route::get('sitemap.xml', [SeoController::class, 'sitemapIndex'])->name('sitemap');
 Route::get('sitemap-news.xml', [SeoController::class, 'newsSitemap'])->name('sitemap.news');

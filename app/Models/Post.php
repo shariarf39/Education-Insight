@@ -104,9 +104,20 @@ class Post extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->fit(Fit::Crop, 400, 225)->format('webp')->performOnCollections('featured')->nonQueued();
-        $this->addMediaConversion('medium')->fit(Fit::Crop, 800, 450)->format('webp')->performOnCollections('featured')->nonQueued();
-        $this->addMediaConversion('large')->width(1280)->format('webp')->performOnCollections('featured')->nonQueued();
+        // Some shared hosts ship GD without WebP: fall back to JPEG there instead of failing the upload.
+        $format = self::webpSupported() ? 'webp' : 'jpg';
+        $this->addMediaConversion('thumb')->fit(Fit::Crop, 400, 225)->format($format)->performOnCollections('featured')->nonQueued();
+        $this->addMediaConversion('medium')->fit(Fit::Crop, 800, 450)->format($format)->performOnCollections('featured')->nonQueued();
+        $this->addMediaConversion('large')->width(1280)->format($format)->performOnCollections('featured')->nonQueued();
+    }
+
+    public static function webpSupported(): bool
+    {
+        if (config('media-library.image_driver', 'gd') === 'imagick') {
+            return class_exists(\Imagick::class) && \Imagick::queryFormats('WEBP') !== [];
+        }
+
+        return function_exists('imagewebp') && (gd_info()['WebP Support'] ?? false);
     }
 
     /* ---------------- Relations ---------------- */
@@ -248,8 +259,9 @@ class Post extends Model implements HasMedia
 
     public function imageUrl(string $conversion = 'medium'): string
     {
-        $url = $this->getFirstMediaUrl('featured', $conversion);
-        if (! $url && $this->featured_video_url && ($id = Video::parseYoutubeId($this->featured_video_url))) {
+        // getAvailableUrl() falls back to the next size / the original when a conversion was never generated.
+        $url = $this->getFirstMedia('featured')?->getAvailableUrl([$conversion, 'medium', 'large', 'thumb']) ?? '';
+        if (! $url &&$this->featured_video_url && ($id = Video::parseYoutubeId($this->featured_video_url))) {
             return "https://i.ytimg.com/vi/{$id}/hqdefault.jpg";
         }
 
@@ -276,7 +288,9 @@ class Post extends Model implements HasMedia
 
     public function ogImageUrl(): string
     {
-        return $this->getFirstMediaUrl('og') ?: $this->getFirstMediaUrl('featured', 'large') ?: asset('images/og-default.png');
+        return $this->getFirstMediaUrl('og')
+            ?: $this->getFirstMedia('featured')?->getAvailableUrl(['large', 'medium'])
+            ?: asset('images/og-default.png');
     }
 
     public function metaTitle(): string

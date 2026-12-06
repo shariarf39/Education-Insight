@@ -43,7 +43,7 @@ class Category extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->fit(Fit::Crop, 320, 180)->format('webp')->nonQueued();
+        $this->addMediaConversion('thumb')->fit(Fit::Crop, 320, 180)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->nonQueued();
     }
 
     public function parent(): BelongsTo
@@ -139,6 +139,6 @@ class Category extends Model implements HasMedia
 
     public function thumbUrl(): ?string
     {
-        return $this->getFirstMediaUrl('thumbnail', 'thumb') ?: null;
+        return $this->getFirstMedia('thumbnail')?->getAvailableUrl(['thumb']) ?: null;
     }
 }

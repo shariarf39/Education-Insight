@@ -5,7 +5,7 @@
         @foreach ($data['galleries'] as $gallery)
             <a href="{{ $gallery->url() }}" class="group relative overflow-hidden rounded-xl {{ $loop->first ? 'col-span-2 row-span-2' : '' }}">
                 <div class="{{ $loop->first ? 'aspect-square md:aspect-auto md:h-full' : 'aspect-[4/3]' }} bg-ink-200 dark:bg-slate-800">
-                    <img src="{{ $loop->first ? ($gallery->getFirstMediaUrl('photos', 'large') ?: $gallery->coverUrl()) : $gallery->coverUrl() }}" alt="{{ $gallery->title }}" class="img-cover" loading="lazy">
+                    <img src="{{ $loop->first ? ($gallery->getFirstMedia('photos')?->getAvailableUrl(['large']) ?: $gallery->coverUrl()) : $gallery->coverUrl() }}" alt="{{ $gallery->title }}" class="img-cover" loading="lazy">
                 </div>
                 <span class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></span>
                 <span class="absolute left-3 top-3 badge bg-black/60 text-white"><x-ui-icon name="photo" class="h-3.5 w-3.5"/>{{ bn($gallery->getMedia('photos')->count()) }}</span>

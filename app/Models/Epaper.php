@@ -23,6 +23,6 @@ class Epaper extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->width(300)->format('webp')->performOnCollections('pages')->nonQueued();
+        $this->addMediaConversion('thumb')->width(300)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->performOnCollections('pages')->nonQueued();
     }
 }

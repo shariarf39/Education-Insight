@@ -13,7 +13,7 @@
             @if ($post->tags->isNotEmpty())<news:keywords>{{ $post->tags->pluck('name_bn')->implode(', ') }}</news:keywords>@endif
         </news:news>
         @if ($post->getFirstMediaUrl('featured'))
-        <image:image><image:loc>{{ $post->getFirstMediaUrl('featured', 'large') }}</image:loc></image:image>
+        <image:image><image:loc>{{ $post->getFirstMedia('featured')->getAvailableUrl(['large']) }}</image:loc></image:image>
         @endif
     </url>
 @endforeach

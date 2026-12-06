@@ -74,7 +74,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->fit(Fit::Crop, 160, 160)->format('webp')->nonQueued();
+        $this->addMediaConversion('thumb')->fit(Fit::Crop, 160, 160)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->nonQueued();
     }
 
     public function canAccessPanel(Panel $panel): bool
@@ -89,7 +89,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasMedia
 
     public function avatarUrl(): string
     {
-        return $this->getFirstMediaUrl('avatar', 'thumb')
+        return $this->getFirstMedia('avatar')?->getAvailableUrl(['thumb'])
             ?: 'https://ui-avatars.com/api/?background=0B3C7D&color=fff&name='.urlencode($this->name_en ?: 'EI');
     }
 

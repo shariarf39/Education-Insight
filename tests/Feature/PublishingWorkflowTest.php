@@ -139,6 +139,42 @@ class PublishingWorkflowTest extends TestCase
         $this->assertSame(1, $post->revisions()->count());
     }
 
+    public function test_featured_image_uploaded_in_create_form_is_saved_and_shown(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $editor = $this->staff('Editor');
+        $category = Category::factory()->create();
+
+        \Livewire\Livewire::actingAs($editor)
+            ->test(\App\Filament\Resources\PostResource\Pages\CreatePost::class)
+            ->fillForm([
+                'title_bn' => 'ছবিসহ নতুন খবর',
+                'slug' => 'news-with-image',
+                'body_bn' => '<p>খবরের মূল অংশ।</p>',
+                'primary_category_id' => $category->id,
+                'status' => Post::STATUS_PUBLISHED,
+                'featured' => [\Illuminate\Http\UploadedFile::fake()->image('photo.jpg', 1200, 800)],
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $post = Post::where('slug', 'news-with-image')->firstOrFail();
+        $media = $post->getFirstMedia('featured');
+        $this->assertNotNull($media, 'featured image was not attached');
+        $this->assertTrue($media->hasGeneratedConversion('medium'));
+        $this->assertStringNotContainsString('placeholder', $post->imageUrl());
+    }
+
+    public function test_storage_fallback_route_serves_public_files_only(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('99/photo.jpg', 'img-bytes');
+
+        $this->get('/storage/99/photo.jpg')->assertOk();
+        $this->get('/storage/99/missing.jpg')->assertNotFound();
+        $this->get('/storage/../.env')->assertNotFound();
+    }
+
     public function test_post_lock_detects_other_editor(): void
     {
         $a = $this->staff('Editor');

@@ -23,8 +23,8 @@ class MediaAsset extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->width(400)->format('webp')->nonQueued();
-        $this->addMediaConversion('medium')->width(800)->format('webp')->nonQueued();
+        $this->addMediaConversion('thumb')->width(400)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->nonQueued();
+        $this->addMediaConversion('medium')->width(800)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->nonQueued();
     }
 
     public function user(): BelongsTo

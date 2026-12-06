@@ -38,8 +38,8 @@ class Gallery extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->fit(Fit::Crop, 480, 320)->format('webp')->nonQueued();
-        $this->addMediaConversion('large')->width(1280)->format('webp')->nonQueued();
+        $this->addMediaConversion('thumb')->fit(Fit::Crop, 480, 320)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->nonQueued();
+        $this->addMediaConversion('large')->width(1280)->format(\App\Models\Post::webpSupported() ? 'webp' : 'jpg')->nonQueued();
     }
 
     public function scopeVisible(Builder $q): Builder
@@ -49,7 +49,7 @@ class Gallery extends Model implements HasMedia
 
     public function coverUrl(): string
     {
-        return $this->getFirstMediaUrl('photos', 'thumb') ?: asset('images/placeholder.svg');
+        return $this->getFirstMedia('photos')?->getAvailableUrl(['thumb', 'large']) ?: asset('images/placeholder.svg');
     }
 
     public function url(): string

@@ -168,7 +168,7 @@ class PostResource extends Resource
                         ->customProperties(fn (Get $get) => ['alt' => $get('featured_alt')])
                         ->helperText(__('Converted automatically to WebP in 400/800/1280px sizes.')),
                     Forms\Components\TextInput::make('featured_alt')->label('Image alt text')->dehydrated(false)
-                        ->requiredWith('featured')->maxLength(250)
+                        ->maxLength(250)->placeholder(__('Optional: the headline is used if empty'))
                         ->afterStateHydrated(fn ($component, ?Post $record) => $component->state($record?->getFirstMedia('featured')?->getCustomProperty('alt'))),
                     Forms\Components\TextInput::make('image_caption')->label('Caption')->maxLength(255),
                     Forms\Components\TextInput::make('image_credit')->label('Photo credit')->maxLength(255),

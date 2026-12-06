@@ -2,7 +2,7 @@
 
 @php
     $photos = $gallery->getMedia('photos');
-    $images = $photos->map(fn ($m) => ['src' => $m->getUrl('large') ?: $m->getUrl(), 'caption' => $m->getCustomProperty('caption') ?: ''])->values();
+    $images = $photos->map(fn ($m) => ['src' => $m->getAvailableUrl(['large']), 'caption' => $m->getCustomProperty('caption') ?: ''])->values();
 @endphp
 
 @section('content')
@@ -15,7 +15,7 @@
         @foreach ($photos as $i => $photo)
             <figure class="mb-4 break-inside-avoid">
                 <button @click="open({{ $i }})" class="block w-full overflow-hidden rounded-xl" aria-label="Open photo {{ $i + 1 }}">
-                    <img src="{{ $photo->getUrl('thumb') ?: $photo->getUrl() }}" alt="{{ $photo->getCustomProperty('caption') ?: $gallery->title }}" class="w-full transition hover:scale-[1.02]" loading="lazy">
+                    <img src="{{ $photo->getAvailableUrl(['thumb', 'large']) }}" alt="{{ $photo->getCustomProperty('caption') ?: $gallery->title }}" class="w-full transition hover:scale-[1.02]" loading="lazy">
                 </button>
                 @if ($photo->getCustomProperty('caption'))<figcaption class="mt-1 text-sm text-ink-500">{{ $photo->getCustomProperty('caption') }}</figcaption>@endif
             </figure>

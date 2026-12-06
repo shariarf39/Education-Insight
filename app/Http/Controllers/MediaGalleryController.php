@@ -56,7 +56,7 @@ class MediaGalleryController extends Controller
         return view('public.gallery', [
             'gallery' => $gallery,
             'more' => Gallery::visible()->with('media')->whereKeyNot($gallery->id)->latest('published_at')->limit(4)->get(),
-            'seo' => Seo::make(['title' => $gallery->title, 'description' => $gallery->description, 'image' => $gallery->getFirstMediaUrl('photos', 'large')]),
+            'seo' => Seo::make(['title' => $gallery->title, 'description' => $gallery->description, 'image' => $gallery->getFirstMedia('photos')?->getAvailableUrl(['large'])]),
         ]);
     }
 

@@ -27,7 +27,7 @@
             <div class="order-2 flex gap-3 overflow-x-auto lg:order-1 lg:col-span-2 lg:max-h-[80vh] lg:flex-col lg:overflow-y-auto">
                 @foreach ($pages as $i => $p)
                     <button @click="page = {{ $i }}" class="shrink-0 overflow-hidden rounded-lg ring-2" :class="page === {{ $i }} ? 'ring-brand' : 'ring-transparent'" aria-label="Page {{ $i + 1 }}">
-                        <img src="{{ $p->getUrl('thumb') ?: $p->getUrl() }}" alt="" class="w-24 lg:w-full" loading="lazy">
+                        <img src="{{ $p->getAvailableUrl(['thumb']) }}" alt="" class="w-24 lg:w-full" loading="lazy">
                         <span class="block bg-ink-50 py-1 text-xs dark:bg-slate-800">{{ t('পৃষ্ঠা', 'Page') }} {{ bn($i + 1) }}</span>
                     </button>
                 @endforeach
