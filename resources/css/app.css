@@ -1,6 +1,5 @@
 /* Self-hosted fonts (Bangla + Latin subsets are loaded on demand via unicode-range) */
 @import '@fontsource/hind-siliguri/400.css';
-@import '@fontsource/hind-siliguri/500.css';
 @import '@fontsource/hind-siliguri/600.css';
 @import '@fontsource/hind-siliguri/700.css';
 @import '@fontsource/noto-serif-bengali/400.css';
@@ -34,6 +33,10 @@
     .section-title { @apply relative flex items-center gap-3 text-xl font-bold text-ink dark:text-white; }
     .section-title::before { content: ''; @apply inline-block h-6 w-1.5 rounded-full bg-gradient-to-b from-teal to-gold; }
     .headline-link { @apply transition-colors hover:text-teal dark:hover:text-gold; }
+    /* Per-post headline colour (Post::titleColorClass/Style): --tc light, --tc-dark for dark mode. */
+    .tc, .tc .headline-link { color: var(--tc) !important; }
+    .dark .tc, .dark .tc .headline-link { color: var(--tc-dark, var(--tc)) !important; }
+    .tc .headline-link:hover, .tc.headline-link:hover { @apply underline decoration-2 underline-offset-4; }
     .badge { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-semibold; }
     .badge-live { @apply badge bg-accent text-white; }
     .badge-teal { @apply badge bg-teal/10 text-teal; }

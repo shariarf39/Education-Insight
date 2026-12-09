@@ -1,6 +1,6 @@
 @php
     $hex = fn ($h) => implode(' ', sscanf($h ?: '#000000', '#%02x%02x%02x'));
-    $logo = setting('logo') ? storage_url(setting('logo')) : asset('images/logo-header.png');
+    $logo = setting('logo') ? storage_url(setting('logo')) : asset('images/logo-header.webp');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
@@ -26,7 +26,7 @@
 <div class="grid min-h-screen lg:grid-cols-2">
     {{-- Brand panel --}}
     <aside class="relative hidden overflow-hidden lg:block">
-        <img src="{{ asset('images/auth-bg.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover">
+        <img src="{{ asset('images/auth-bg.webp') }}" alt="" class="absolute inset-0 h-full w-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-br from-brand-900/95 via-brand/90 to-teal/85"></div>
         <div class="relative flex h-full flex-col justify-between p-12 text-white">
             <a href="{{ lroute('home') }}" class="inline-block self-start rounded-2xl bg-white px-5 py-3 shadow-lg">

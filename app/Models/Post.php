@@ -60,7 +60,19 @@ class Post extends Model implements HasMedia
         'seo_title', 'seo_description', 'seo_keywords', 'image_caption', 'image_credit', 'location',
     ];
 
+    /** Headline colour presets: key => [label, light-mode colour, dark-mode colour]. */
+    public const TITLE_COLORS = [
+        'red' => ['Red', '#C8102E', '#F87171'],
+        'navy' => ['Navy', '#0E2A5C', '#93C5FD'],
+        'blue' => ['Blue', '#1C78C8', '#60A5FA'],
+        'green' => ['Green', '#1B7A3A', '#4ADE80'],
+        'orange' => ['Orange', '#C2410C', '#FB923C'],
+        'purple' => ['Purple', '#7E22CE', '#C084FC'],
+        'gold' => ['Gold', '#9A7424', '#E3C27A'],
+    ];
+
     protected $fillable = [
+        'title_color',
         'title_bn', 'title_en', 'shoulder_bn', 'shoulder_en', 'slug', 'slug_en', 'excerpt_bn', 'excerpt_en', 'body_bn', 'body_en',
         'primary_category_id', 'featured_video_url', 'image_caption', 'image_credit', 'location', 'seo_title',
         'seo_description', 'seo_keywords', 'is_breaking', 'is_featured', 'is_lead', 'is_trending', 'is_live',
@@ -198,7 +210,7 @@ class Post extends Model implements HasMedia
 
     public function scopeCard(Builder $q): Builder
     {
-        return $q->select(['id', 'title_bn', 'title_en', 'shoulder_bn', 'slug', 'excerpt_bn', 'excerpt_en', 'primary_category_id',
+        return $q->select(['id', 'title_bn', 'title_en', 'title_color', 'shoulder_bn', 'slug', 'excerpt_bn', 'excerpt_en', 'primary_category_id',
             'published_at', 'is_live', 'is_breaking', 'featured_video_url', 'views_count', 'status'])
             ->with(['primaryCategory:id,name_bn,name_en,slug,parent_id,color', 'media']);
     }
@@ -266,6 +278,31 @@ class Post extends Model implements HasMedia
         }
 
         return $url ?: asset('images/placeholder.svg');
+    }
+
+    /** [light, dark] colours of the headline, or null for the theme default. */
+    public function titleColors(): ?array
+    {
+        $value = (string) $this->title_color;
+        if (isset(self::TITLE_COLORS[$value])) {
+            return array_slice(self::TITLE_COLORS[$value], 1, 2);
+        }
+
+        return preg_match('/^#[0-9a-fA-F]{6}$/', $value) ? [$value, $value] : null;
+    }
+
+    /** CSS class for a coloured headline ('' when none). Use together with titleColorStyle(). */
+    public function titleColorClass(): string
+    {
+        return $this->titleColors() ? 'tc' : '';
+    }
+
+    /** Inline style attribute carrying the headline colours (values are validated hex only). */
+    public function titleColorStyle(): \Illuminate\Support\HtmlString
+    {
+        $colors = $this->titleColors();
+
+        return new \Illuminate\Support\HtmlString($colors ? ' style="--tc:'.$colors[0].';--tc-dark:'.$colors[1].'"' : '');
     }
 
     public function imageSrcset(): string

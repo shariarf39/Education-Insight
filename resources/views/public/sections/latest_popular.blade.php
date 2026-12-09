@@ -15,7 +15,7 @@
                     <ol class="divide-y divide-ink-200 dark:divide-slate-800" x-show="items === null">
                         @foreach ($data['latest']->skip(ceil($data['latest']->count() / 2)) as $post)
                             <li class="flex gap-3 py-3"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
-                                <div><a href="{{ $post->url() }}" class="headline-link font-semibold leading-snug">{{ $post->title }}</a>
+                                <div><a href="{{ $post->url() }}" class="headline-link font-semibold leading-snug {{ $post->titleColorClass() }}"{{ $post->titleColorStyle() }}>{{ $post->title }}</a>
                                 <p class="text-xs text-ink-500">{{ ago($post->published_at) }}</p></div></li>
                         @endforeach
                     </ol>
@@ -41,7 +41,7 @@
                         @foreach ($list as $post)
                             <li class="flex gap-3 py-3">
                                 <span class="w-8 shrink-0 text-3xl font-bold leading-none text-ink-200 dark:text-slate-700">{{ bn($loop->iteration) }}</span>
-                                <a href="{{ $post->url() }}" class="headline-link font-semibold leading-snug">{{ $post->title }}</a>
+                                <a href="{{ $post->url() }}" class="headline-link font-semibold leading-snug {{ $post->titleColorClass() }}"{{ $post->titleColorStyle() }}>{{ $post->title }}</a>
                             </li>
                         @endforeach
                     </ol>

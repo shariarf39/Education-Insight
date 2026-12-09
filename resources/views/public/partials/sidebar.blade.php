@@ -7,7 +7,7 @@
             @foreach ($mostRead as $p)
                 <li class="flex gap-3 py-3">
                     <span class="w-7 shrink-0 text-2xl font-bold leading-none text-ink-200 dark:text-slate-700">{{ bn($loop->iteration) }}</span>
-                    <a href="{{ $p->url() }}" class="headline-link font-semibold leading-snug">{{ $p->title }}</a>
+                    <a href="{{ $p->url() }}" class="headline-link font-semibold leading-snug {{ $p->titleColorClass() }}"{{ $p->titleColorStyle() }}>{{ $p->title }}</a>
                 </li>
             @endforeach
         </ol>

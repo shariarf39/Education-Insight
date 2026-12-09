@@ -52,10 +52,37 @@ class AdminPanelSmokeTest extends TestCase
 
         $this->actingAs($this->staff('Editor'))
             ->get(\App\Filament\Resources\PostResource::getUrl('edit', ['record' => $post]))
-            ->assertOk()->assertSee('সংশোধনের ইতিহাস'); // admin defaults to Bangla
+            ->assertOk()->assertSee('Revision history'); // admin defaults to English
 
-        $this->withSession(['admin_locale' => 'en'])
+        $this->withSession(['admin_locale' => 'bn'])
             ->get(\App\Filament\Resources\PostResource::getUrl('edit', ['record' => $post]))
-            ->assertOk()->assertSee('Revision history');
+            ->assertOk()->assertSee('সংশোধনের ইতিহাস');
+    }
+
+    public function test_sidebar_groups_start_collapsed_on_the_dashboard(): void
+    {
+        $this->seedRoles();
+        $this->actingAs($this->staff('Super Admin'));
+
+        // Dashboard: no group is active, so every group is in the collapsed list.
+        $html = $this->get(Filament::getPanel('admin')->getUrl())->assertOk()->getContent();
+        $this->assertStringContainsString('ei-nav-key', $html);
+        preg_match("/setItem\('collapsedGroups', JSON\.stringify\((.*?)\)\);/s", $html, $m);
+        $collapsed = json_decode($m[1] ?? 'null', true) ?? $this->fail('collapse list missing');
+        $this->assertContains('News', $collapsed);
+        $this->assertContains('System', $collapsed);
+    }
+
+    public function test_sidebar_keeps_the_current_pages_group_open(): void
+    {
+        // Separate test: Filament memoises the navigation per app instance, so one request per test.
+        $this->seedRoles();
+        $this->actingAs($this->staff('Super Admin'));
+
+        $html =$this->get(\App\Filament\Resources\PostResource::getUrl())->assertOk()->getContent();
+        preg_match("/setItem\('collapsedGroups', JSON\.stringify\((.*?)\)\);/s", $html, $m);
+        $collapsed = json_decode($m[1], true);
+        $this->assertNotContains('News', $collapsed);
+        $this->assertContains('Media', $collapsed);
     }
 }

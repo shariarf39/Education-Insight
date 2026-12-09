@@ -3,7 +3,7 @@
     $seo ??= \App\Support\Seo::make();
     $locale = app()->getLocale();
     $hex = fn ($h) => implode(' ', sscanf($h ?: '#000000', '#%02x%02x%02x'));
-    $logo = setting('logo') ? storage_url(setting('logo')) : asset('images/logo-header.png');
+    $logo = setting('logo') ? storage_url(setting('logo')) : asset('images/logo-header.webp');
     $logoDark = setting('logo_dark') ? storage_url(setting('logo_dark')) : $logo;
     $altUrlBn = $seo->alternates['bn'] ?? route('home');
     $altUrlEn = $seo->alternates['en'] ?? route('en.home');
@@ -217,7 +217,7 @@
         <aside class="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col overflow-y-auto bg-white shadow-xl dark:bg-slate-900"
                x-show="mobileOpen" x-transition:enter="transition duration-200" x-transition:enter-start="-translate-x-full" x-transition:leave="transition duration-150" x-transition:leave-end="-translate-x-full">
             <div class="flex items-center justify-between border-b p-4 dark:border-slate-800">
-                <span class="rounded-lg dark:bg-white dark:px-2 dark:py-1"><img src="{{ $logo }}" alt="{{ site_name() }}" class="h-10 w-auto"></span>
+                <span class="rounded-lg dark:bg-white dark:px-2 dark:py-1"><img src="{{ $logo }}" alt="{{ site_name() }}" class="h-10 w-auto" loading="lazy"></span>
                 <button class="icon-btn" @click="mobileOpen = false" aria-label="Close"><x-ui-icon name="x"/></button>
             </div>
             <div class="space-y-1 border-b p-4 text-xs text-ink-500 dark:border-slate-800">

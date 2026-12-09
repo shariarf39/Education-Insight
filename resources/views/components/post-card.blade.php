@@ -3,6 +3,8 @@
     $url = $post->url();
     $isVideo = (bool) $post->featured_video_url;
     $loading = $eager ? 'eager' : 'lazy';
+    $tcClass = $post->titleColorClass();   // optional per-post headline colour
+    $tcStyle = $post->titleColorStyle();
 @endphp
 
 @switch($variant)
@@ -16,7 +18,7 @@
             </a>
             <div class="mt-4">
                 @if ($post->shoulder)<p class="mb-1 text-sm font-semibold text-accent">{{ $post->shoulder }}</p>@endif
-                <{{ $headingTag }} class="text-2xl font-bold leading-snug md:text-3xl"><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
+                <{{ $headingTag }} class="text-2xl font-bold leading-snug md:text-3xl {{ $tcClass }}"{{ $tcStyle }}><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
                 <p class="mt-2 line-clamp-3 text-ink-700 dark:text-slate-300">{{ $post->excerpt }}</p>
                 <p class="mt-2 text-xs text-ink-500"><time datetime="{{ $post->published_at?->toIso8601String() }}">{{ ago($post->published_at) }}</time></p>
             </div>
@@ -41,7 +43,7 @@
             </a>
             <div class="min-w-0 flex-1">
                 @if ($post->primaryCategory)<a href="{{ $post->primaryCategory->url() }}" class="text-xs font-semibold text-teal">{{ $post->primaryCategory->name }}</a>@endif
-                <{{ $headingTag }} class="mt-0.5 line-clamp-2 font-semibold leading-snug sm:text-lg"><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
+                <{{ $headingTag }} class="mt-0.5 line-clamp-2 font-semibold leading-snug sm:text-lg {{ $tcClass }}"{{ $tcStyle }}><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
                 @if ($excerpt)<p class="mt-1 hidden line-clamp-2 text-sm text-ink-500 sm:block">{{ $post->excerpt }}</p>@endif
                 <p class="mt-1 text-xs text-ink-500"><time datetime="{{ $post->published_at?->toIso8601String() }}">{{ ago($post->published_at) }}</time></p>
             </div>
@@ -53,13 +55,13 @@
             <a href="{{ $url }}" class="block aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-ink-200 dark:bg-slate-800">
                 <img src="{{ $post->imageUrl('thumb') }}" alt="{{ $post->imageAlt() }}" class="img-cover" loading="lazy" width="400" height="225">
             </a>
-            <{{ $headingTag }} class="line-clamp-3 text-[15px] font-semibold leading-snug"><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
+            <{{ $headingTag }} class="line-clamp-3 text-[15px] font-semibold leading-snug {{ $tcClass }}"{{ $tcStyle }}><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
         </article>
         @break
 
     @case('title')
         <article class="py-2.5">
-            <{{ $headingTag }} class="font-semibold leading-snug"><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
+            <{{ $headingTag }} class="font-semibold leading-snug {{ $tcClass }}"{{ $tcStyle }}><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
         </article>
         @break
 
@@ -72,7 +74,7 @@
                 @if ($post->is_live)<span class="absolute left-2 top-2 badge-live">● {{ t('লাইভ', 'LIVE') }}</span>@endif
             </a>
             <div class="mt-3 flex-1">
-                <{{ $headingTag }} class="line-clamp-3 text-lg font-semibold leading-snug"><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
+                <{{ $headingTag }} class="line-clamp-3 text-lg font-semibold leading-snug {{ $tcClass }}"{{ $tcStyle }}><a href="{{ $url }}" class="headline-link">{{ $post->title }}</a></{{ $headingTag }}>
                 @if ($excerpt)<p class="mt-1.5 line-clamp-2 text-sm text-ink-500 dark:text-slate-400">{{ $post->excerpt }}</p>@endif
                 <p class="mt-1.5 text-xs text-ink-500"><time datetime="{{ $post->published_at?->toIso8601String() }}">{{ ago($post->published_at) }}</time></p>
             </div>

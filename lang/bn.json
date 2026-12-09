@@ -574,5 +574,17 @@
     "Source": "সূত্র",
     "Imported from Facebook on :date. Check the headline, category and image before publishing.": "ফেসবুক থেকে আনা হয়েছে (:date)। প্রকাশের আগে শিরোনাম, বিভাগ ও ছবি দেখে নিন।",
     "Facebook is not connected yet. Add FACEBOOK_PAGE_ID and FACEBOOK_PAGE_TOKEN to the .env file.": "ফেসবুক এখনো সংযুক্ত নয়। .env ফাইলে FACEBOOK_PAGE_ID ও FACEBOOK_PAGE_TOKEN যোগ করুন।",
-    "Facebook returned an error: :message": "ফেসবুক ত্রুটি জানিয়েছে: :message"
+    "Facebook returned an error: :message": "ফেসবুক ত্রুটি জানিয়েছে: :message",
+    "Headline color": "শিরোনামের রং",
+    "Default": "ডিফল্ট",
+    "Custom color…": "নিজের পছন্দের রং…",
+    "Custom color": "নিজের পছন্দের রং",
+    "Shown on the website wherever this headline appears.": "ওয়েবসাইটে যেখানেই এই শিরোনাম দেখাবে, এই রঙে দেখাবে।",
+    "Red": "লাল",
+    "Navy": "নেভি",
+    "Blue": "নীল",
+    "Green": "সবুজ",
+    "Orange": "কমলা",
+    "Purple": "বেগুনি",
+    "Gold": "সোনালি"
 }

@@ -38,7 +38,7 @@
                     @if ($post->is_sponsored)<span class="badge bg-amber-100 text-amber-800">{{ t('স্পন্সরড', 'Sponsored') }}</span>@endif
                 </div>
                 @if ($post->shoulder)<p class="mt-4 font-semibold text-accent">{{ $post->shoulder }}</p>@endif
-                <h1 class="mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl md:leading-tight dark:text-white">{{ $post->title }}</h1>
+                <h1 class="mt-2 text-3xl font-bold leading-tight text-ink md:text-4xl md:leading-tight dark:text-white {{ $post->titleColorClass() }}"{{ $post->titleColorStyle() }}>{{ $post->title }}</h1>
 
                 {{-- Byline --}}
                 <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-ink-200 py-4 dark:border-slate-800">

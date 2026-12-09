@@ -165,6 +165,41 @@ class PublishingWorkflowTest extends TestCase
         $this->assertStringNotContainsString('placeholder', $post->imageUrl());
     }
 
+    public function test_headline_color_is_saved_from_the_form_and_rendered(): void
+    {
+        $editor = $this->staff('Editor');
+        $category = Category::factory()->create();
+
+        \Livewire\Livewire::actingAs($editor)
+            ->test(\App\Filament\Resources\PostResource\Pages\CreatePost::class)
+            ->fillForm([
+                'title_bn' => 'রঙিন শিরোনাম',
+                'slug' => 'colored-headline',
+                'body_bn' => '<p>খবর।</p>',
+                'primary_category_id' => $category->id,
+                'title_color' => 'custom',
+                'title_color_custom' => '#AA3300',
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $post = Post::where('slug', 'colored-headline')->firstOrFail();
+        $this->assertSame('#AA3300', $post->title_color);
+        $this->assertSame('tc', $post->titleColorClass());
+        $this->assertSame(' style="--tc:#AA3300;--tc-dark:#AA3300"', (string) $post->titleColorStyle());
+
+        $post->title_color = 'red';
+        $this->assertSame(' style="--tc:#C8102E;--tc-dark:#F87171"', (string) $post->titleColorStyle());
+
+        // Anything else (e.g. an injection attempt) is ignored.
+        $post->title_color = 'red;background:url(x)';
+        $this->assertSame('', $post->titleColorClass());
+        $this->assertSame('', (string) $post->titleColorStyle());
+
+        $post->update(['title_color' => 'green', 'status' => Post::STATUS_PUBLISHED, 'published_at' => now()->subMinute()]);
+        $this->get($post->url())->assertOk()->assertSee('--tc:#1B7A3A', false);
+    }
+
     public function test_storage_fallback_route_serves_public_files_only(): void
     {
         \Illuminate\Support\Facades\Storage::fake('public');

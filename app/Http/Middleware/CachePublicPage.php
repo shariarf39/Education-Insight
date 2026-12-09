@@ -21,7 +21,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class CachePublicPage
 {
-    public const TTL = 120;
+    // Any content change bumps ContentCache::version() and so invalidates pages instantly;
+    // the TTL only bounds how stale relative times ("5 minutes ago") can get.
+    public const TTL = 600;
 
     protected const TOKEN = '__EI_CSRF_TOKEN__';
 

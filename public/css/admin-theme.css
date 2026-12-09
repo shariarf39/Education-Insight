@@ -181,7 +181,7 @@ html:not(.dark) .fi-ta-row td { border-color: #EEF2F7 !important; }
     background:
         radial-gradient(1200px 600px at 10% 10%, rgba(184, 145, 58, .25), transparent 60%),
         linear-gradient(135deg, rgba(6, 20, 46, .94), rgba(14, 42, 92, .88) 45%, rgba(27, 122, 58, .82)),
-        url('../images/auth-bg.jpg') center / cover no-repeat !important;
+        url('../images/auth-bg.webp') center / cover no-repeat !important;
 }
 .fi-simple-main { border-top: 4px solid var(--ei-gold); border-radius: 22px !important; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6) !important; }
 .fi-simple-main .fi-logo { height: 3.6rem !important; }

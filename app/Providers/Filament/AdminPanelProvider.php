@@ -42,8 +42,8 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->profile(isSimple: false)
             ->brandName('Education Insight 24/7')
-            ->brandLogo(fn () => asset('images/logo-header.png'))
-            ->darkModeBrandLogo(fn () => asset('images/logo-header.png'))
+            ->brandLogo(fn () => asset('images/logo-header.webp'))
+            ->darkModeBrandLogo(fn () => asset('images/logo-header.webp'))
             ->brandLogoHeight('3rem')
             ->favicon(fn () => asset('images/favicon.png'))
             ->colors([
@@ -73,11 +73,12 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->globalSearchFieldKeyBindingSuffix()
             ->navigationGroups([
-                NavigationGroup::make(fn () => __('News')),
-                NavigationGroup::make(fn () => __('Homepage & Menus')),
-                NavigationGroup::make(fn () => __('Education')),
-                NavigationGroup::make(fn () => __('Media')),
-                NavigationGroup::make(fn () => __('Engagement')),
+                // All groups start closed; see resources/views/filament/hooks/nav-state.blade.php.
+                NavigationGroup::make(fn () => __('News'))->collapsed(),
+                NavigationGroup::make(fn () => __('Homepage & Menus'))->collapsed(),
+                NavigationGroup::make(fn () => __('Education'))->collapsed(),
+                NavigationGroup::make(fn () => __('Media'))->collapsed(),
+                NavigationGroup::make(fn () => __('Engagement'))->collapsed(),
                 NavigationGroup::make(fn () => __('Monetisation'))->collapsed(),
                 NavigationGroup::make(fn () => __('SEO'))->collapsed(),
                 NavigationGroup::make(fn () => __('Users'))->collapsed(),
@@ -92,7 +93,9 @@ class AdminPanelProvider extends PanelProvider
                     ->url(fn () => route('admin.locale', app()->getLocale() === 'bn' ? 'en' : 'bn')),
             ])
             // Theme stylesheet (plain CSS, no build step needed)
-            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn () => '<link rel="stylesheet" href="'.asset('css/admin-theme.css').'?v='.@filemtime(public_path('css/admin-theme.css')).'">')
+            // Reset sidebar group state per login / language before Alpine reads it
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.hooks.nav-state'))
+            ->renderHook(PanelsRenderHook::STYLES_AFTER,fn () => '<link rel="stylesheet" href="'.asset('css/admin-theme.css').'?v='.@filemtime(public_path('css/admin-theme.css')).'">')
             // Topbar: quick actions + language switch
             ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE, fn () => view('filament.hooks.topbar-actions'))
             // Sidebar footer: help + version

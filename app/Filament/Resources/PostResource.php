@@ -51,6 +51,25 @@ class PostResource extends Resource
         return 'warning';
     }
 
+    /** Small colour dot shown before each headline-colour option. */
+    protected static function swatch(string $background): string
+    {
+        return '<span style="display:inline-block;width:.9rem;height:.9rem;border-radius:9999px;vertical-align:-.12rem;margin-right:.5rem;'
+            .'box-shadow:0 0 0 1px rgba(0,0,0,.15);background:'.e($background).'"></span>';
+    }
+
+    /** Light-mode colour for previewing the headline in the editor, or null. */
+    protected static function titleColorPreview(Get $get): ?string
+    {
+        $key = (string) $get('title_color');
+        if (isset(Post::TITLE_COLORS[$key])) {
+            return Post::TITLE_COLORS[$key][1];
+        }
+        $custom = (string) $get('title_color_custom');
+
+        return $key === 'custom' && preg_match('/^#[0-9a-fA-F]{6}$/', $custom) ? $custom : null;
+    }
+
     /** Statuses the current user may set. */
     public static function allowedStatuses(): array
     {
@@ -81,7 +100,9 @@ class PostResource extends Resource
                             ->extraInputAttributes(['class' => 'ei-shoulder-input']),
                         Forms\Components\Textarea::make('title_bn')->hiddenLabel()->required()->maxLength(255)->rows(1)
                             ->placeholder(__('Write the headline…'))
-                            ->extraInputAttributes(['class' => 'ei-headline-input'])
+                            // The headline box previews the chosen headline colour.
+                            ->extraInputAttributes(fn (Get $get) => ['class' => 'ei-headline-input']
+                                + (($c = self::titleColorPreview($get)) ? ['style' => 'color:'.$c] : []), merge: true)
                             ->live(onBlur: true)
                             ->hint(fn (?string $state) => Bangla::number(mb_strlen((string) $state)).' '.__('characters').' · '.__('ideal 50–90'))
                             ->afterStateUpdated(function (Set $set, Get $get, ?string $state, string $operation) {
@@ -89,6 +110,22 @@ class PostResource extends Resource
                                     $set('slug', Bangla::slug((string) $state, (bool) $get('transliterate')));
                                 }
                             }),
+                        Forms\Components\Grid::make(['default' => 1, 'md' => 4])->schema([
+                            Forms\Components\Select::make('title_color')->label(__('Headline color'))->native(false)->live()
+                                ->placeholder(__('Default'))->allowHtml()->columnSpan(['md' => 2])
+                                ->options(fn () => collect(Post::TITLE_COLORS)->map(fn ($c) => self::swatch($c[1]).e(__($c[0])))
+                                    ->put('custom', self::swatch('conic-gradient(red,orange,yellow,green,blue,purple,red)').e(__('Custom color…')))->all())
+                                ->afterStateHydrated(fn ($component, ?string $state) => $component->state(
+                                    $state && ! isset(Post::TITLE_COLORS[$state]) ? 'custom' : $state))
+                                ->dehydrateStateUsing(fn (?string $state, Get $get) => $state === 'custom' ? ($get('title_color_custom') ?: null) : $state)
+                                ->helperText(__('Shown on the website wherever this headline appears.')),
+                            Forms\Components\ColorPicker::make('title_color_custom')->label(__('Custom color'))->dehydrated(false)->live()
+                                ->regex('/^#[0-9a-fA-F]{6}$/')->columnSpan(['md' => 2])
+                                ->visible(fn (Get $get) => $get('title_color') === 'custom')
+                                ->required(fn (Get $get) => $get('title_color') === 'custom')
+                                ->afterStateHydrated(fn ($component, ?Post $record) => $component->state(
+                                    $record && preg_match('/^#[0-9a-fA-F]{6}$/', (string) $record->title_color) ? $record->title_color : null)),
+                        ]),
                         Forms\Components\Grid::make(['default' => 1, 'md' => 4])->extraAttributes(['class' => 'ei-slug-row'])->schema([
                             Forms\Components\TextInput::make('slug')->label('URL slug')->required()->maxLength(160)->columnSpan(['md' => 3])
                                 ->prefix(fn () => parse_url(url('/'), PHP_URL_HOST).'/…/')
